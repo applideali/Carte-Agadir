@@ -1,6 +1,6 @@
 # Etat des travaux — Carte Agadir (front, PRD v6.2)
 
-Document volatile et chiffre. Mis a jour a chaque jalon. Derniere mise a jour : 7 decembre 2026 (Youssef). Local uniquement, rien chez ASF ni chez un tiers. Absorbe l'ancien ETAT-NUIT.md.
+Document volatile et chiffre. Mis a jour a chaque jalon. Derniere mise a jour : 7 decembre 2026 (Youssef ; section Performance ajoutee par Hicham). Local uniquement, rien chez ASF ni chez un tiers. Absorbe l'ancien ETAT-NUIT.md.
 
 ## Tests (derniere passe complete, 7 dec apres les lots 3, 6, 9 et le premier lot guidelines UI)
 
@@ -29,7 +29,7 @@ Carte et marqueurs (F2.3, AC-01), langue detectee et memorisee (F1.3, AC-16) ave
 
 ## Non prouve
 
-- 3 s en 4G, deuxieme ouverture en 1 s : mesures emulees seulement. Poids JS de la carte : 603 556 o gzip niveau 9 worker inclus (reference interne m2/m7) ; 355 Ko Lighthouse brotli sans worker. Deux methodes non comparables entre elles ; pour suivre une evolution, toujours la meme methode.
+- 3 s en 4G, deuxieme ouverture en 1 s : mesures emulees seulement. Etat au 7 dec : carte visible a 7,4 s a froid sur le profil emule, 3 s non atteignable par les octets seuls ; detail, methode et audit en annexe de docs/adr/2026-12-07-performance-carte.md (decision ouverte). Poids JS de la carte : 603 556 o gzip niveau 9 worker inclus (reference interne m2/m7) ; 355 Ko Lighthouse brotli sans worker. Deux methodes non comparables entre elles ; pour suivre une evolution, toujours la meme methode.
 - GPS reel, vrai refus de permission iOS, vrais appareils, Safari, iOS. Ouverture reelle de Plans/Google Maps/Waze. Mode de deplacement par defaut de Plans (iOS avant 18.4) : non trouve.
 - Lecteur d'ecran. Contraste des pictogrammes et pastilles (1.4.11), non couvert par axe-core. Police tifinagh sur un telephone qui n'en a pas.
 - Captures de reference : creees par la machine, non relues.
@@ -70,6 +70,13 @@ Carte et marqueurs (F2.3, AC-01), langue detectee et memorisee (F1.3, AC-16) ave
 - Guidelines UI (7 dec) : docs/UI-GUIDELINES.md (v2, CONFORME Hicham) est la reference ; 49 regles U-01 a U-49. Premier lot d'application : tokens --space-*, --text-*, --z-*, --scrim* ; garde-fou automatique src/styles/ui-guidelines.test.ts (U-01, U-06, U-23, U-28, U-34, U-36, U-45 + exceptions datees dans tests/ui-exceptions.json, echeances 14 et 21 dec, la liste ne peut que diminuer) ; capitales retirees (legende, titre de section recherche) ; couleurs en dur de la galerie en variables ; 13 z-index en tokens ; boutons "Voir sur la carte" et "Retirer mes favoris" conformes U-05 ; anneau :focus-visible 2 px (U-26) ; prefers-reduced-motion (U-39). Reste en migration lot par lot : 24 espacements et 16 tailles de texte hors echelle (exceptions datees), zone tactile des marqueurs 32 px (exception datee, zone invisible 44 px prevue), tokens --shadow-* et --radius-* a creer (U-46).
 - Lot finition D1-D5 (7 dec, retour PM apres passe visuelle) : legende AR empilee au-dessus du bouton localiser a gauche (elle couvrait l'epingle Culture, U-12/U-38) ; pastilles de categories defilent bord a bord (marge de coupe retiree du conteneur, U-02/U-12) ; sections de la page Plus espacees de 24 px (U-03) ; titre "Recents" aligne sur le bord des lignes de resultat (U-07) ; titres d'ecran Plus et Favoris en 22 px gras 700 (U-34 a U-38) ; pastilles de langue a 44 px mesures en prod FR et AR (U-17), test e2e U-17 etendu a Plus avec selecteur corrige (l'ancien ne correspondait a rien, passage vacieux possible). Prouve : tsc, vitest 195, e2e cibles (a11y-gabarit 11, f1 14, transverses 13, ac06 7, ac06b 2, ac07 5, ac13 1, ac14 11, smoke 7, t0 5), visuel fr+ar 18/18 (instantanes regeneres, toujours en attente de relecture humaine), verification visuelle sur captures prod. Question donnee signalee au PM : "Agadir Marina" (plages) et "Marina d'Agadir" (pratique) sont deux documents Sanity distincts a 305 m, probablement le meme lieu reel ; dedoublonnage a l'import non declenche (regles : nom exact ou moins de 50 m) ; decision de donnee, pas de bug. Question produit pour Ali : deux boutons Partager sur la fiche, rien change.
 - D6 (7 dec, retour PM, RESOLU) : sur Plus, l'etat vide "Aucun favori enregistre" etait indente de 16 px par rapport au titre de section Favoris (U-07). Cause : le padding 8/16 du bouton .pl-clear s'appliquait aussi au texte vide. Correctif : padding retire du texte seul (.pl-clear-empty), bouton inchange. Test e2e d'alignement texte-titre ajoute en fr et ar (rouge avant, vert apres).
+
+## Performance de la carte (7 dec, DEFI OUVERT, a trancher par Ali)
+
+- Mesure emulee a froid (slow 4G 1,6 Mbit/s, CPU x4, preview fzlimwb1b) : fond de carte visible 7,4 s, marqueur tapable 7,5 a 8,0 s, 923 Ko dont JS 455 et polices 332. Deuxieme visite avec service worker : 1,8 s (local). Fiche a froid sans photo : LCP 648 ms. Detail : annexe de docs/adr/2026-12-07-performance-carte.md.
+- Leviers connus : QR direct moins 0,45 s (local), fusion Medium et Italic moins 0,5 s, service worker apres idle environ 0 mesure, decoupage de MapScreen non mesure. Le gain "moins 2,9 s" par elagage des polices arabe et tifinagh est INVALIDE (plages necessaires).
+- Decisions attendues d'Ali : definition de "visible", profil, QR (carte, carte centree, fiche), image fixe, fusion des polices, etat de la carte au retour, plan Vercel Pro (prix non releve), go D et F, langues. Voir l'ADR.
+- Non mesure : vrai telephone, iPhone, vraie 4G, photos, decoupage, style allege.
 
 ## Point d'arret (7 dec, pause d'Ali)
 

@@ -92,7 +92,7 @@ carte/
   astro.config.mjs, package.json, playwright.config.ts, tsconfig.json, vitest.config.ts, components.json, README.md
   config/        categories.json, categories.provisional.json, languages.json, zones.json, services.json, sanity.json, iconNames.ts (dans src/config)
   data/          lieux_agadir.json, lieux_agadir.csv, lieux_demo.json, ATTRIBUTION.txt
-  docs/          ARCHITECTURE.md (ce fichier), ETAT.md, TESTS.md, adr/ (une decision par fichier date)
+  docs/          ARCHITECTURE.md (ce fichier, structure stable), ETAT.md (etat chiffre, volatile), JOURNAL-PWA.md (journal brut PWA), TESTS.md, UI-GUIDELINES.md, adr/ (une decision par fichier date, index dans adr/README.md)
   e2e/           specs Playwright par code AC + gabarits visuels (snapshots par langue et largeur)
   public/        agadir.pmtiles, tuiles vectorielles, fonts/, sprites/
   scripts/       import-sanity.mjs, import-excel.mjs, import-demo.mjs, geocode-excel.mjs, lib/ (config, text, geo, price, placeDocs, sanityClient)
@@ -118,3 +118,8 @@ carte/
 ## 7. Justifications stables (detail dans docs/adr/)
 
 Les arbitrages techniques et leurs sources (ilots, Nano Stores, shadcn, stockage maison, geopoint, zones, regles d'import, sept langues, poids JS) sont documentes une decision par fichier dans docs/adr/, avec statut (acceptee, en attente d'Ali, remplacee). Les arbitrages ouverts y sont listes : PWA, exemple+tarifs, deploiement Studio, normalisation zgh, affichage des services.
+
+Index et statut de chaque ADR : docs/adr/README.md. Regle : chaque decision = un ADR date dans docs/adr/ avec une ligne "Statut :" ; le Google Doc du dossier Cartes est la version lisible pour Ali et renvoie vers l'ADR ; l'index est mis a jour dans le meme commit que l'ADR.
+
+### Performance de la carte (ADR 2026-12-07-performance-carte, OUVERT)
+Etat : fond de carte visible a 7,4 s a froid sur le profil emule (slow 4G 1,6 Mbit/s, CPU x4), contre 3 s au PRD (AC-01, Propose). Le goulot est la bande passante : JavaScript de la carte 455 Ko et polices 332 Ko sur 923 Ko. Aucun choix de structure n'est change par cet ADR. Contraintes d'architecture qui en decoulent, tant qu'Ali n'a pas tranche : ne rien ajouter sur le chemin du premier rendu de la carte (MapScreen, style, polices) sans mesure ; le chemin du QR reste a deux sauts (307, racine) jusqu'a decision ; les donnees des lieux sont serialisees dans le HTML de chaque langue (a revoir vers 2 000 lieux, voir l'annexe de l'ADR performance). Mesures, methode et audit classe : annexe du meme ADR.

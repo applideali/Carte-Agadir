@@ -76,3 +76,10 @@ Releve des faits, sans enjolivement. Heures UTC.
   - fzlimwb1b (AVEC crossorigin=use-credentials) : installabilityErrors = [] (aucune). getAppManifest renvoie le manifeste.
   - Icones 192, 512, maskable, apple-touch-icon : 200 image/png sur les deux (requetes avec cookies de session).
 - Limite : c'est Chrome bureau, pas Android. La fabrication d'un WebAPK sur Android passe par un serveur de Google qui recupere manifeste et icones SANS cookie : derriere la SSO Vercel, ca peut encore echouer meme avec use-credentials. [Non prouve] sur Android ; a tester par Ali. Une URL non protegee (domaine custom ou protection des previsualisations coupee) est le seul test fiable de l'installation Android.
+
+## 15:25 a 17:05 mesures de performance, effet sur la PWA (Hicham, mesures de Youssef)
+- Service worker enregistre au chargement : register desactive 8 154 ms, retarde apres marker-tappable 8 237 ms, ecart environ 0 (local). La mesure "actif au chargement" (4,5 s) est INVALIDE : le bridage reseau du navigateur ne s'applique pas aux requetes du service worker, le precache n'est pas bride. La concurrence precache/carte a froid reste [Deduit], non mesuree ; correction sans risque proposee : enregistrer apres le premier idle de la carte (ADR performance, option D).
+- Deuxieme visite avec service worker (local) : fond de carte 1,8 s, 71 Ko de reseau. Fiche en deuxieme visite : 160 a 244 ms, 0 octet. Hors ligne : enveloppe /fr/ sans fond de carte (pmtiles non precache) ; /ar/ non visite : echec.
+- Installation Android confirmee par Ali sur la preview fzlimwb1b apres crossorigin="use-credentials" (rapportee par Ali via Main).
+- Le defi de performance a froid (7,4 s contre 3 s) est ouvert : docs/adr/2026-12-07-performance-carte.md et son annexe.
+
