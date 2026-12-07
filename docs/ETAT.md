@@ -4,7 +4,7 @@ Document volatile et chiffre. Mis a jour a chaque jalon. Derniere mise a jour : 
 
 ## Tests (derniere passe complete, 7 dec apres les lots 3, 6, 9 et le premier lot guidelines UI)
 
-- tsc racine sans erreur ; Vitest 195 tests ; astro build 478 pages ; Playwright 105 tests E2E (Chrome systeme, iPhone emule), dont 18 captures de non-regression, creees par la machine et toujours non relues par un humain. Le garde-fou des guidelines UI (src/styles/ui-guidelines.test.ts, 8 tests) fait partie de la suite.
+- tsc racine sans erreur ; Vitest 195 tests ; astro build 478 pages ; Playwright 106 tests E2E (Chrome systeme, iPhone emule), dont 18 captures de non-regression, creees par la machine et toujours non relues par un humain. Le garde-fou des guidelines UI (src/styles/ui-guidelines.test.ts, 8 tests) fait partie de la suite.
 - Logs : /tmp/ag/test-all-r123.log (etape par etape : vitest-r123.log, build-r123.log, pw-r123-a.log a d.log).
 - Preuve fail-fast (point securite d'Hicham) : build reel lance avec config/sanity.json pointant vers un projet inexistant = echec net (code 1, "Sanity : erreur HTTP 404", zero page HTML produite ; log /tmp/ag/build-failfast.log). Le cas reseau coupe ("Sanity injoignable") est couvert par le test de contrat de l'adaptateur (places.contract.test.ts). Jamais de site vide publie.
 - Relancer : `npm run test:all`. Playwright demarre son serveur sur dist/. Chrome systeme requis (CHROME_PATH pour changer).
@@ -69,6 +69,39 @@ Carte et marqueurs (F2.3, AC-01), langue detectee et memorisee (F1.3, AC-16) ave
 - T4 (panneau de filtres riche) : decision d'Ali du 7 dec, proposition documentee "a venir, hors version actuelle" par le PM (filtres, ecran, champs Sanity open-closed, comportement a donnees vides) ; rien construit, rien ne change dans l'app.
 - Guidelines UI (7 dec) : docs/UI-GUIDELINES.md (v2, CONFORME Hicham) est la reference ; 49 regles U-01 a U-49. Premier lot d'application : tokens --space-*, --text-*, --z-*, --scrim* ; garde-fou automatique src/styles/ui-guidelines.test.ts (U-01, U-06, U-23, U-28, U-34, U-36, U-45 + exceptions datees dans tests/ui-exceptions.json, echeances 14 et 21 dec, la liste ne peut que diminuer) ; capitales retirees (legende, titre de section recherche) ; couleurs en dur de la galerie en variables ; 13 z-index en tokens ; boutons "Voir sur la carte" et "Retirer mes favoris" conformes U-05 ; anneau :focus-visible 2 px (U-26) ; prefers-reduced-motion (U-39). Reste en migration lot par lot : 24 espacements et 16 tailles de texte hors echelle (exceptions datees), zone tactile des marqueurs 32 px (exception datee, zone invisible 44 px prevue), tokens --shadow-* et --radius-* a creer (U-46).
 - Lot finition D1-D5 (7 dec, retour PM apres passe visuelle) : legende AR empilee au-dessus du bouton localiser a gauche (elle couvrait l'epingle Culture, U-12/U-38) ; pastilles de categories defilent bord a bord (marge de coupe retiree du conteneur, U-02/U-12) ; sections de la page Plus espacees de 24 px (U-03) ; titre "Recents" aligne sur le bord des lignes de resultat (U-07) ; titres d'ecran Plus et Favoris en 22 px gras 700 (U-34 a U-38) ; pastilles de langue a 44 px mesures en prod FR et AR (U-17), test e2e U-17 etendu a Plus avec selecteur corrige (l'ancien ne correspondait a rien, passage vacieux possible). Prouve : tsc, vitest 195, e2e cibles (a11y-gabarit 11, f1 14, transverses 13, ac06 7, ac06b 2, ac07 5, ac13 1, ac14 11, smoke 7, t0 5), visuel fr+ar 18/18 (instantanes regeneres, toujours en attente de relecture humaine), verification visuelle sur captures prod. Question donnee signalee au PM : "Agadir Marina" (plages) et "Marina d'Agadir" (pratique) sont deux documents Sanity distincts a 305 m, probablement le meme lieu reel ; dedoublonnage a l'import non declenche (regles : nom exact ou moins de 50 m) ; decision de donnee, pas de bug. Question produit pour Ali : deux boutons Partager sur la fiche, rien change.
+- D6 (7 dec, retour PM, RESOLU) : sur Plus, l'etat vide "Aucun favori enregistre" etait indente de 16 px par rapport au titre de section Favoris (U-07). Cause : le padding 8/16 du bouton .pl-clear s'appliquait aussi au texte vide. Correctif : padding retire du texte seul (.pl-clear-empty), bouton inchange. Test e2e d'alignement texte-titre ajoute en fr et ar (rouge avant, vert apres).
+
+## Point d'arret (7 dec, pause d'Ali)
+
+Ou nous nous sommes arretes : tout ce que le PRD v6.2 specifie et qui etait constructible sans nouvelle decision est livre, teste et deploye en prod (HEAD cf7a1e0, carte-agadir.vercel.app). Passe visuelle du PM validee ecran par ecran en FR et AR ; les 6 defauts de finition (D1-D6) sont corriges et reverifies. Suites vertes : tsc, Vitest 195, Playwright 106, visuel fr+ar 18/18, build 478 pages. Docs (ARCHITECTURE, ADR, ETAT) actualises au meme commit.
+
+Decisions en attente d'Ali (liste exhaustive, rien de construit sans elles) :
+1. Doublon Marina : "Agadir Marina" (plages, osm-10) et "Marina d'Agadir" (pratique, x-demo-marina-agadir), deux fiches a 305 m, probablement le meme lieu reel. Fusionner, n'en garder qu'une, ou laisser les deux.
+2. Photos de demo : importer ou non des photos de demonstration pour prouver la galerie visuellement (posee le 7 dec, sans reponse). 0 photo dans Sanity : la galerie n'est pas prouvee avec de vraies photos.
+3. Deux boutons Partager sur la fiche (icone ronde + bouton des actions) : n'en garder qu'un ?
+4. T4 (panneau de filtres riche) : proposition PM documentee "a venir, hors version actuelle", a trancher.
+5. Porte 2 (incontournables) : liste editoriale a choisir, aucune donnee.
+6. Porte 4 (ma journee / circuits, F2.2) : trace complet "a decider", rien de construit.
+7. PWA / mode hors ligne : bloque la preuve du "meme sans reseau" du PRD (favoris, cache).
+8. QR perime (F1.2) : comportement non construit, le lien ?cat= n'est pas ecrit au PRD.
+9. QR par lieu : decision restee ouverte.
+10. Bouton "Tout effacer" des recherches recentes : non construit, non demande ; la liste tourne toute seule (5 max).
+11. Repo GitHub applideali/Carte-Agadir : public ou prive.
+12. Deploiement du Studio Sanity : build tue localement (2 Go), options dans ADR 2026-12-07-deploiement-studio.
+13. Domaine client.
+14. Comptage loi 09-08.
+15. Acces gestionnaire.
+16. Duree d'affichage du message "Langue detectee" : a decider.
+
+Restes techniques connus (pas des decisions, suivis ici pour la reprise) :
+- Traductions de/ru/pl/ar/zgh provisoires, a valider par un locuteur natif (inclut le titre de section "Decider" en arabe).
+- Marqueurs 32 px : zone tactile invisible 44 px prevue, exception datee dans tests/ui-exceptions.json (echeances 14 et 21 dec) ; migration guidelines lot par lot (24 espacements, 16 tailles de texte, tokens --shadow-* et --radius-* a creer).
+- U-43 : balisage lang/dir des noms latins dans les pages arabes, pas encore applique.
+- Instantanes visuels regeneres a chaque lot, toujours en attente de relecture humaine.
+- Classe utilitaire .uppercase inutilisee dans le bundle, a nettoyer un jour (pas une violation).
+- Valeurs de travail a confirmer : 3 caracteres, 500 ms, 6 suggestions, zoom 14, delai 20 s avant "carte en echec", mode de deplacement vide (liste dans docs/TESTS.md).
+- AC-17 et AC-39 : aucun critere dans le PRD v6.2, non testes.
+- "Restaurants" (T0) contre "Restauration" (pastille) : contradiction du PRD, rien change.
 
 ## Blocages
 
