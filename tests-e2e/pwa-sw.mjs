@@ -5,6 +5,8 @@ const origin = process.argv[2] ?? "http://localhost:4175"
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] })
 const ctx = await browser.newContext()
 const page = await ctx.newPage()
+// Previsualisation protegee : le secret vient de l'environnement (PWA_BYPASS), jamais du depot.
+if (process.env.PWA_BYPASS) await page.goto(origin + "/?x-vercel-protection-bypass=" + process.env.PWA_BYPASS + "&x-vercel-set-bypass-cookie=samesitenone", { waitUntil: "load" })
 await page.goto(origin + "/fr/", { waitUntil: "load" })
 const reg = await page.evaluate(async () => {
   const r = await navigator.serviceWorker.ready
