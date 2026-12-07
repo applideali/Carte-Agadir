@@ -3,7 +3,7 @@ import BottomNav from "../../components/BottomNav.astro"
 import type { Lang } from "../../domain/types"
 import { LANGS } from "../../config/languages"
 import { categoryLabel } from "../../domain/categories"
-import { jsonPlaceRepository } from "../../adapters/jsonPlaces"
+import { placeRepository } from "../../adapters/placeSource"
 import { ACTIVE_CATEGORIES, CATEGORY_DEFS } from "../../config/categories"
 import Base from "../../layouts/Base.astro"
 import { CategoryDot } from "../../islands/categoryIcons"
@@ -12,7 +12,7 @@ import { countByCategory } from "../../usecases/places"
 
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })) }
 const lang = Astro.params.lang as Lang
-const counts = await countByCategory(jsonPlaceRepository, CATEGORY_DEFS)
+const counts = await countByCategory(placeRepository, CATEGORY_DEFS)
 ---
 <Base lang={lang} title={`${t(lang, "chooseCategory")} · ${t(lang, "appName")}`}>
   <main class="t0">

@@ -11,7 +11,7 @@ Document volatile et chiffre. Mis a jour a chaque jalon. Derniere mise a jour : 
 ## Donnees (7 dec)
 
 - Sanity t8syjk0l, dataset production : 165 documents (20 OSM + 145 Excel), 105 zone agadir dont 49 positionnes, 60 zone souss-massa dont 39 positionnes, 77 sans position, 36 tarifs a relire, 11 geocodages ecartes, 3 quasi-doublons signales non importes, 7 zones rectifiees, 1 ligne d'en-tete "VILLE" ignoree. La feuille Restaurants contient deux tableaux (40 Agadir + 7 Souss Massa avec colonne VILLE). Preuves : /tmp/import-proof-2026-12-07.md et import-excel-report.json.
-- Le front lit encore le fichier local (20 lieux) au moment de cette mise a jour ; bascule Sanity acceptee (ADR), mise en oeuvre en cours.
+- Le front lit Sanity depuis le 7 dec (ADR 2026-12-07-bascule-sanity) : 49 lieux agadir positionnes affiches, les 20 OSM restent marques exemple. Build : 373 pages. Snapshots 768 px regeneres (46 lieux dans la zone visible), toujours non relus par un humain.
 - Depot public : github.com/applideali/Carte-Agadir (visibilite publique signalee a Ali, en attente de sa decision).
 
 ## Couverture PRD prouvee (local + emulation Chrome)

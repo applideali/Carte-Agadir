@@ -1,7 +1,7 @@
 ---
 import { Accessibility, ArrowLeft, Bus, Check, Clock, Heart, Image as ImageIcon, Route, Share2, Star } from "lucide-react"
 import BottomNav from "../../../components/BottomNav.astro"
-import { jsonPlaceRepository } from "../../../adapters/jsonPlaces"
+import { placeRepository } from "../../../adapters/placeSource"
 import { DEFAULT_LANG, LANGUAGES } from "../../../config/languages"
 import { bidiSafe, nameIsLatinInArabicPage } from "../../../lib/bidi"
 import { formatDayMonth } from "../../../lib/format"
@@ -22,11 +22,11 @@ import { previewLine } from "../../../lib/mapProps"
 import { statusLine } from "../../../lib/ficheStatus"
 
 export async function getStaticPaths() {
-  const all = inActiveCategories(await jsonPlaceRepository.all(), CATEGORY_DEFS)
+  const all = inActiveCategories(await placeRepository.all(), CATEGORY_DEFS)
   return LANGS.flatMap((lang) => all.map((p) => ({ params: { lang, id: p.id } })))
 }
 const lang = Astro.params.lang as Lang
-const fiche = (await getFiche(jsonPlaceRepository, Astro.params.id as string, lang, new Date()))!
+const fiche = (await getFiche(placeRepository, Astro.params.id as string, lang, new Date()))!
 const p = fiche.place
 const icons = { hours: Clock, price: Star, visitDuration: Route, accessibility: Accessibility, howToGet: Bus } as const
 const keyLabel = { hours: "hours", price: "price", visitDuration: "visitDuration", accessibility: "accessibility", howToGet: "howToGet" } as const

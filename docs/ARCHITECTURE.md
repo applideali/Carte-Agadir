@@ -49,7 +49,7 @@ MapScreen compose : useMapInstance (creation/destruction MapLibre, style, erreur
 - Fichier `data/lieux_agadir.json` : 20 lieux OpenStreetMap (licence ODbL, attribution dans data/ATTRIBUTION.txt).
 - Projet Sanity `t8syjk0l` "Carte Agadir" (organisation personnelle d'Ali, dataset `production` public, plan Growth Trial 30 jours sans carte, retour automatique au plan Free vers le 6 jan 2027 — doc officielle growth-plan-trial). Donnees publiques publiees seulement. Identifiant projet : config/sanity.json, lu par le site, le Studio et les scripts.
 - Un document Sanity = un lieu (`_type: "place"`). Position = type officiel `geopoint`. Champ `zone` : la carte Agadir ne lit que `zone == "agadir"` et `defined(location)`. Les 20 OSM sont marques `example: true`.
-- Le point de composition qui choisit la source (fichier ou Sanity) : ADR 2026-12-07-bascule-sanity.
+- Source lue par les pages : src/adapters/placeSource.ts, point unique de composition. Sanity par defaut ; PUBLIC_PLACE_SOURCE=file force le fichier local (ADR 2026-12-07-bascule-sanity).
 
 ### Adaptateur et contrat (src/adapters/sanity/)
 - Lecture publique au build sur `api.sanity.io` (pas de CDN : donnee publiee la plus fraiche). Aucun jeton dans le front.
@@ -91,7 +91,7 @@ carte/
   public/        agadir.pmtiles, tuiles vectorielles, fonts/, sprites/
   scripts/       import-sanity.mjs, import-excel.mjs, geocode-excel.mjs, lib/ (config, text, geo, price, placeDocs, sanityClient)
   src/
-    adapters/    jsonPlaces.ts, sanity/ (config, doc, query, parse, repository, serialize), localFavorites.ts, localLanguage.ts, places.contract.test.ts
+    adapters/    placeSource.ts (composition), jsonPlaces.ts, sanity/ (config, doc, query, parse, repository, serialize), localFavorites.ts, localLanguage.ts, places.contract.test.ts
     components/  BottomNav.astro, ui/ (badge, button, card, drawer, select — shadcn copie)
     config/      categories.ts, iconNames.ts, languages.ts, services.ts
     domain/      categories, language, languages, plural, text, geo, fiche, filters, mapView, search, types (+ tests)
