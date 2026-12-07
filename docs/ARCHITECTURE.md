@@ -24,7 +24,7 @@ Le premier rendu client est identique au rendu serveur : valeur par defaut ou pr
 
 ### Les etats (src/state)
 - `lang.ts` : langue de la page, direction derivee. Ecrite au montage (depuis l'URL) et au choix de l'utilisateur, qui la memorise.
-- `favorites.ts` : favoris (AC-14). Lus apres le montage, ecrits au toucher via toggleFavorite.
+- `favorites.ts` : favoris (AC-14). Lus apres le montage, ecrits au toucher via toggleFavorite, vides depuis les reglages via clearFavorites (AC-13). Les recherches recentes ne sont pas un store : elles ne concernent que la recherche, logique pure dans src/lib/recentSearches.ts (5 max, choix de suggestion seuls, jamais la frappe).
 - `filters.ts` : categories actives (T3, T4, T6). Non memorisees entre visites.
 - `offline.ts` : hors connexion (S3). Evenements du navigateur, apres le montage.
 
@@ -38,7 +38,7 @@ config/categories.json est la source unique. Couleurs injectees en variables CSS
 Un seul composant, src/islands/StateNotice.tsx : icone, titre, texte, boutons, sans texte en dur (cles de messages). URL inconnue : src/pages/404.astro (mecanisme natif Astro, un bloc par langue active, langue memorisee relue par src/lib/langScript.ts).
 
 ### Styles
-src/styles/ : un fichier par composant ou zone (base, topbar, markers, sheet, bottombar, fiche, sheet-list, legend, categories, state, language, search, home), importes par app.css. Aucune couleur en dur : uniquement les variables de theme.css (contraste teste).
+src/styles/ : un fichier par composant ou zone (base, topbar, markers, sheet, bottombar, fiche, sheet-list, legend, categories, state, language, search, home), importes par app.css. Aucune couleur en dur : uniquement les variables de theme.css (contraste teste). La reference visuelle est docs/UI-GUIDELINES.md (regles U-01 a U-49) : echelles fermees en tokens (--space-*, --text-*, --z-*, --scrim*), proprietes logiques uniquement, garde-fou automatique src/styles/ui-guidelines.test.ts avec exceptions datees dans tests/ui-exceptions.json (la liste ne peut que diminuer).
 
 ### Ecran carte (src/islands/map/)
 MapScreen compose : useMapInstance (creation/destruction MapLibre, style, erreur), useMapMarkers (source geojson, marqueurs HTML, zone visible), useGeolocation (bouton localiser), SearchBar, FilterBar, BottomSheet, LanguagePopover. Le pont window.__map n'existe que sous automation (navigator.webdriver), pour les tests e2e. Le contrat de props (MapPlace, MapLabels) vit dans src/lib/mapContract.ts.

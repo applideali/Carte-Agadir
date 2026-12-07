@@ -2,9 +2,9 @@
 
 Document volatile et chiffre. Mis a jour a chaque jalon. Derniere mise a jour : 7 decembre 2026 (Youssef). Local uniquement, rien chez ASF ni chez un tiers. Absorbe l'ancien ETAT-NUIT.md.
 
-## Tests (dernier test:all, 7 dec apres reserves R1-R3 d'Hicham)
+## Tests (derniere passe complete, 7 dec apres les lots 3, 6, 9 et le premier lot guidelines UI)
 
-- tsc racine + studio sans erreur ; Vitest 159 tests (dont 8 nouveaux sur scripts/lib/importRules.mjs) ; astro build 471 pages ; Playwright 87 tests E2E (Chrome systeme, iPhone emule), dont 18 captures de non-regression regeneres le 7 dec apres l'import demo, non relues par un humain.
+- tsc racine sans erreur ; Vitest 195 tests ; astro build 478 pages ; Playwright 105 tests E2E (Chrome systeme, iPhone emule), dont 18 captures de non-regression, creees par la machine et toujours non relues par un humain. Le garde-fou des guidelines UI (src/styles/ui-guidelines.test.ts, 8 tests) fait partie de la suite.
 - Logs : /tmp/ag/test-all-r123.log (etape par etape : vitest-r123.log, build-r123.log, pw-r123-a.log a d.log).
 - Preuve fail-fast (point securite d'Hicham) : build reel lance avec config/sanity.json pointant vers un projet inexistant = echec net (code 1, "Sanity : erreur HTTP 404", zero page HTML produite ; log /tmp/ag/build-failfast.log). Le cas reseau coupe ("Sanity injoignable") est couvert par le test de contrat de l'adaptateur (places.contract.test.ts). Jamais de site vide publie.
 - Relancer : `npm run test:all`. Playwright demarre son serveur sur dist/. Chrome systeme requis (CHROME_PATH pour changer).
@@ -43,7 +43,7 @@ Carte et marqueurs (F2.3, AC-01), langue detectee et memorisee (F1.3, AC-16) ave
 
 ## Ecarts PRD connus (reels, a traiter)
 
-- Favoris : persistes (localStorage derriere FavoritesStore, tests AC-14), mais AUCUN ecran Favoris : l'onglet de la barre du bas est desactive (aria-disabled), aucune page /favoris/. Le PRD montre "Mes favoris" (pages 15 et 23, F4.1 Version 1).
+- RESOLU le 7 dec (lot front 3) : l'ecran Favoris existe, voir son entree ci-dessous.
 - Lot front 2 (7 dec) : galerie creditee (F3.2/AC-23), forme validee par Ali (voice 08:46) : bande defilante au doigt, compteur k/N + credit sur chaque photo (ou "Crédit : à renseigner"), plein ecran au toucher avec zoom borne 1-4 (boutons +/-, pincement natif), plafond 6 photos (proposition PM, le PRD ne fixe aucun nombre), premiere image chargee avec la page, autres a la demande. domain/gallery.ts (plafond, filtre url vide) + ilot Gallery + logique pure lib/galleryView.ts. NON PROUVE avec de vraies photos : 0 photo dans Sanity au 7 dec, le rendu reel attend les photos du client ; l'etat "Photo non communiquée" sans photo est prouve (e2e ac23 + instantanes visuels). Clefs i18n zoomIn/zoomOut : de/ru/pl/ar/zgh PROVISOIRES.
 - Lot front 2 : 3D non construite (classement PRD "plus tard", confirme par Ali le 7 dec) ; le champ model3d existant reste inchange.
 - Lot front 3 (7 dec) : ecran Favoris (G1, F4.1/AC-14) : page /favoris/ "Mes favoris (N)", liste des lieux gardes (stockage local, sans compte), etat vide avec mode d'emploi, bouton "Voir sur la carte", onglet Favoris active dans la barre du bas. NON PROUVE : "meme sans reseau" du PRD, car le cache hors ligne depend de la PWA (decision d'Ali toujours ouverte) ; la liste est bien enregistree sur l'appareil. i18n (myFavorites, favoritesEmpty*, seeOnMap) : de/ru/pl/ar/zgh PROVISOIRES.
@@ -53,7 +53,7 @@ Carte et marqueurs (F2.3, AC-01), langue detectee et memorisee (F1.3, AC-16) ave
 - - RESOLU le 7 dec (lot front 1) : Partager (AC-15) construit, feuille systeme native + repli copie du lien ("Lien copié"), e2e des deux chemins.
 - Portes 2 (incontournables) et 4 (ma journee) : grisees, sans lien ni texte (pas de donnees, circuits F2.2 "a valider"). "A la une" non fait. Porte 1 : mene a la carte sans tri par distance.
 - Message "Langue detectee" : reste jusqu'au choix, revient a chaque visite sans choix. Duree a decider.
-- Recherche : "Recents" non code (donnee personnelle) ; ordre des suggestions lieux, categories, adresses (le mockup est illustratif) ; normalisation arabe partielle (ta marbuta et pluriels non traites), amazigh non normalise.
+- RESOLU le 7 dec (lot front 6) : "Recents" code, voir son entree ci-dessous. Reste : ordre des suggestions lieux, categories, adresses (le mockup est illustratif) ; normalisation arabe partielle (ta marbuta et pluriels non traites), amazigh non normalise.
 - Filtres : panneau T4 complet non construit, non defini. Les futurs filtres seront de la config.
 - "Voir N lieux" compte toute la carte, le bandeau compte la zone visible : les deux peuvent differer.
 - "Restaurants" (T0) contre "Restauration" (pastille) : contradiction du PRD, rien change.
@@ -61,6 +61,13 @@ Carte et marqueurs (F2.3, AC-01), langue detectee et memorisee (F1.3, AC-16) ave
 - QR perime redirige (F1.2, PRD #2) : non construit. Le lien ?cat= n'est pas ecrit au PRD.
 - Valeurs de travail a confirmer : 3 caracteres, 500 ms, 6 suggestions, zoom 14, delai 20 s avant "carte en echec", mode de deplacement vide (liste dans docs/TESTS.md).
 - 7 langues au lieu du PRD P1 : ecart volontaire (ADR 2026-12-06-sept-langues).
+
+- Lot front 6 (7 dec) : recherches recentes (T2, go explicite d'Ali, qui leve la reserve "donnee personnelle" : rien ne quitte l'appareil). Section "Recents" au focus de la recherche quand la saisie est vide ; seul un choix de suggestion est garde (lieu ou categorie), jamais la frappe ; 5 max (MAX_RECENTS=5, valeur de travail), dedoublonne par kind+id, plus recent en tete ; cle localStorage agadir.recherches.v1, aucun envoi serveur ; lecture defensive (JSON corrompu ignore). src/lib/recentSearches.ts (pur, 4 tests) + panneau dans MapScreen. Non construit : bouton d'effacement des recents (non demande ; la liste tourne toute seule). Point faible connu : le libelle garde est fige au moment du choix (un renommage Sanity n'y est pas reflete). i18n recentSearches : de/ru/pl/ar/zgh PROVISOIRES.
+- Lot front 9 (7 dec) : Reglages F4.5/AC-13. La page Plus regroupe langue (existait) et "Retirer mes favoris (N)" : un toucher vide la liste gardee sur l'appareil (clearFavorites, test AC-13). R12/R15 du PRD restent "a decider" : rien construit.
+- Tri par distance (7 dec, verifie) : la liste est triee par distance depuis la position du visiteur quand la geolocalisation est active, depuis le centre de la carte sinon (domain/mapView.visibleRows). Aucun chantier restant sans nouvelle exigence.
+- Portes 2 (incontournables) et 4 (ma journee / circuits, F2.2) : toujours bloquees, meme traitement que le T4 : pas de base PRD sans nouvelle decision (incontournables = liste editoriale a choisir, aucune donnee ; circuits = "a decider, trace complet / Non trouve"). Rien construit.
+- T4 (panneau de filtres riche) : decision d'Ali du 7 dec, proposition documentee "a venir, hors version actuelle" par le PM (filtres, ecran, champs Sanity open-closed, comportement a donnees vides) ; rien construit, rien ne change dans l'app.
+- Guidelines UI (7 dec) : docs/UI-GUIDELINES.md (v2, CONFORME Hicham) est la reference ; 49 regles U-01 a U-49. Premier lot d'application : tokens --space-*, --text-*, --z-*, --scrim* ; garde-fou automatique src/styles/ui-guidelines.test.ts (U-01, U-06, U-23, U-28, U-34, U-36, U-45 + exceptions datees dans tests/ui-exceptions.json, echeances 14 et 21 dec, la liste ne peut que diminuer) ; capitales retirees (legende, titre de section recherche) ; couleurs en dur de la galerie en variables ; 13 z-index en tokens ; boutons "Voir sur la carte" et "Retirer mes favoris" conformes U-05 ; anneau :focus-visible 2 px (U-26) ; prefers-reduced-motion (U-39). Reste en migration lot par lot : 24 espacements et 16 tailles de texte hors echelle (exceptions datees), zone tactile des marqueurs 32 px (exception datee, zone invisible 44 px prevue), tokens --shadow-* et --radius-* a creer (U-46).
 
 ## Blocages
 
