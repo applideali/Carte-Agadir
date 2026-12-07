@@ -8,11 +8,11 @@
  */
 import { atom, computed } from "nanostores"
 import { localLanguage } from "../adapters/localLanguage"
-import { DEFAULT_LANG } from "../config/languages"
+import { DEFAULT_LANG, LANGUAGES } from "../config/languages"
 import { dirOf } from "../domain/language"
 
 export const $lang = atom<string>(DEFAULT_LANG)
-export const $dir = computed($lang, (code) => dirOf(code))
+export const $dir = computed($lang, (code) => dirOf(code, LANGUAGES))
 
 /** A appeler apres le montage : aligne le store sur la langue de l'URL. N'ecrit pas dans le stockage. */
 export function syncLang(code: string): void {

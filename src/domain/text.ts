@@ -1,5 +1,4 @@
 import type { Lang, Localized, Place } from "./types"
-import { LANGUAGES } from "../config/languages"
 import type { LanguageSet } from "./languages"
 
 /** Texte dans la langue, sinon null. Aucun texte invente : pas de repli silencieux vers une autre langue. */
@@ -26,7 +25,7 @@ export function normalize(s: string): string {
 }
 
 /** Regle OSM du nom : name:<champ> s'il existe, sinon name s'il contient deja de l'arabe, sinon name tel quel. Jamais de traduction. */
-export function displayName(p: Pick<Place, "name">, lang: Lang, langs: LanguageSet = LANGUAGES): string {
+export function displayName(p: Pick<Place, "name">, lang: Lang, langs: LanguageSet): string {
   const field = langs.get(lang)?.nameField
   const local = field ? p.name[field]?.trim() : ""
   return local || p.name.latin

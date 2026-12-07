@@ -5,11 +5,12 @@ import type { Lang } from "../domain/types"
 import { dirOf } from "../domain/language"
 import { categoryCssVars } from "../lib/categoryCss"
 import { CATEGORY_DEFS } from "../config/categories"
+import { LANGUAGES } from "../config/languages"
 interface Props { lang: Lang; title: string }
 const { lang, title } = Astro.props
 ---
 <!doctype html>
-<html lang={lang} dir={dirOf(lang)}>
+<html lang={lang} dir={dirOf(lang, LANGUAGES)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

@@ -30,9 +30,22 @@ test("T0 : en arabe, les cartes de categories sont des liens rtl vers la carte f
   const first = page.locator(".t0-card a, a.t0-card").first()
   await expect(first).toHaveAttribute("href", /\/ar\/\?cat=/)
 })
-test("T0 : une categorie sans lieu (Pratique, 0 lieu) reste grisee et n'est pas un lien", async ({ page }) => {
+test("T0 : categorie sans lieu = grisee, sans lien ; categorie avec lieux = lien (regle lue sur les compteurs affiches)", async ({ page }) => {
+  // Depuis l'import demo du 7 dec, TOUTES les categories actives ont au moins un lieu : la branche grisee
+  // n'est plus exercee avec Pratique. Le test verifie l'invariant dans les deux sens sur les compteurs affiches.
   await page.goto("/fr/categories/")
-  const card = page.locator(".t0-card", { hasText: "Pratique" })
-  await expect(card).toHaveAttribute("aria-disabled", "true")
-  await expect(card).not.toHaveAttribute("href", /.+/)
+  const cards = page.locator(".t0-card")
+  let zero = 0
+  for (let i = 0; i < (await cards.count()); i++) {
+    const c = cards.nth(i)
+    const txt = (await c.locator("span").last().innerText()).trim()
+    if (txt.startsWith("0 ")) {
+      zero++
+      await expect(c).toHaveAttribute("aria-disabled", "true")
+      await expect(c).not.toHaveAttribute("href", /.+/)
+    } else {
+      await expect(c).toHaveAttribute("href", /\/fr\/\?cat=/)
+    }
+  }
+  test.info().annotations.push({ type: "donnees", description: `${zero} categorie(s) sans lieu sur la page` })
 })

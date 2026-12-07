@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { detectLang, dirOf, showWelcome } from "./language"
+import { LANGUAGES } from "../config/languages"
 import { displayName, normalize, pick } from "./text"
 import { distanceM, walkMinutes } from "./geo"
 import { ficheSections, verifiedBadge } from "./fiche"
@@ -12,26 +13,26 @@ const base: Place = { id: "p1", category: "hebergement", name: { latin: "Hôtel 
 
 describe("langue", () => {
   it("detecte la langue du navigateur", () => {
-    expect(detectLang(["pl-PL", "en"])).toBe("pl")
-    expect(detectLang(["de-DE", "ar-MA"])).toBe("de")
-    expect(detectLang(["es-ES", "ar-MA"])).toBe("ar")
-    expect(detectLang(["es"])).toBe("fr")
-    expect(detectLang([])).toBe("fr")
+    expect(detectLang(["pl-PL", "en"], LANGUAGES)).toBe("pl")
+    expect(detectLang(["de-DE", "ar-MA"], LANGUAGES)).toBe("de")
+    expect(detectLang(["es-ES", "ar-MA"], LANGUAGES)).toBe("ar")
+    expect(detectLang(["es"], LANGUAGES)).toBe("fr")
+    expect(detectLang([], LANGUAGES)).toBe("fr")
   })
   it("arabe de droite a gauche", () => {
-    expect(dirOf("ar")).toBe("rtl")
-    expect(dirOf("pl")).toBe("ltr")
+    expect(dirOf("ar", LANGUAGES)).toBe("rtl")
+    expect(dirOf("pl", LANGUAGES)).toBe("ltr")
   })
   it("pas de repli vers une autre langue pour les contenus", () => {
     expect(pick({ fr: "x" }, "en")).toBeNull()
     expect(pick({ fr: "x" }, "fr")).toBe("x")
   })
   it("nom : nom_ar si present en arabe, sinon nom latin, jamais traduit", () => {
-    expect(displayName(base, "ar")).toBe("فندق")
-    expect(displayName(base, "fr")).toBe("Hôtel Atlantique (exemple)")
-    expect(displayName(base, "pl")).toBe("Hôtel Atlantique (exemple)")
+    expect(displayName(base, "ar", LANGUAGES)).toBe("فندق")
+    expect(displayName(base, "fr", LANGUAGES)).toBe("Hôtel Atlantique (exemple)")
+    expect(displayName(base, "pl", LANGUAGES)).toBe("Hôtel Atlantique (exemple)")
     const noAr = { ...base, name: { latin: "Marina d'Agadir" } }
-    expect(displayName(noAr, "ar")).toBe("Marina d'Agadir")
+    expect(displayName(noAr, "ar", LANGUAGES)).toBe("Marina d'Agadir")
     expect(nameIsLatinInArabicPage(noAr, "ar")).toBe(true)
     expect(nameIsLatinInArabicPage(base, "ar")).toBe(false)
     expect(nameIsLatinInArabicPage(noAr, "fr")).toBe(false)
@@ -104,10 +105,10 @@ describe("bidi (arabe)", () => {
 })
 
 describe("regle du nom arabe (OSM)", () => {
-  it("name:ar d'abord", () => expect(displayName({ name: { latin: "Plage", ar: "شاطئ" } }, "ar")).toBe("شاطئ"))
+  it("name:ar d'abord", () => expect(displayName({ name: { latin: "Plage", ar: "شاطئ" } }, "ar", LANGUAGES)).toBe("شاطئ"))
   it("sinon name s'il contient de l'arabe : pas isole en ltr", () => {
     const p = { name: { latin: "مطعم" } }
-    expect(displayName(p, "ar")).toBe("مطعم")
+    expect(displayName(p, "ar", LANGUAGES)).toBe("مطعم")
     expect(containsArabic("مطعم")).toBe(true)
     expect(nameIsLatinInArabicPage(p, "ar")).toBe(false)
   })
@@ -140,10 +141,10 @@ describe("AC-06 : normalisation de la recherche, arabe", () => {
 })
 
 describe("AC-16 : message de bienvenue (ecran A2 du PRD) : langue detectee, pas encore choisie", () => {
-  it("affiche quand aucune langue n'est gardee et que la page est dans la langue du telephone", () => expect(showWelcome(null, ["fr-FR"], "fr")).toBe(true))
-  it("n'affiche pas quand l'utilisateur a deja choisi une langue", () => expect(showWelcome("ar", ["fr-FR"], "ar")).toBe(false))
-  it("n'affiche pas quand la page n'est pas la langue detectee (lien direct dans une autre langue)", () => expect(showWelcome(null, ["de-DE"], "fr")).toBe(false))
-  it("langue du telephone inconnue : la langue par defaut est la detectee", () => expect(showWelcome(null, ["ja-JP"], "fr")).toBe(true))
+  it("affiche quand aucune langue n'est gardee et que la page est dans la langue du telephone", () => expect(showWelcome(null, ["fr-FR"], "fr", LANGUAGES)).toBe(true))
+  it("n'affiche pas quand l'utilisateur a deja choisi une langue", () => expect(showWelcome("ar", ["fr-FR"], "ar", LANGUAGES)).toBe(false))
+  it("n'affiche pas quand la page n'est pas la langue detectee (lien direct dans une autre langue)", () => expect(showWelcome(null, ["de-DE"], "fr", LANGUAGES)).toBe(false))
+  it("langue du telephone inconnue : la langue par defaut est la detectee", () => expect(showWelcome(null, ["ja-JP"], "fr", LANGUAGES)).toBe(true))
 })
 
 describe("T0 : categorie demandee par le lien (?cat=)", () => {

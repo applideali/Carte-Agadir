@@ -5,6 +5,7 @@
       "id": "hebergement",
       "order": 1,
       "active": true,
+      "hotelFields": true,
       "sourceLabels": [
         "Hébergement"
       ],

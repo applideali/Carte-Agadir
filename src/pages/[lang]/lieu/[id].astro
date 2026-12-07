@@ -26,7 +26,7 @@ export async function getStaticPaths() {
   return LANGS.flatMap((lang) => all.map((p) => ({ params: { lang, id: p.id } })))
 }
 const lang = Astro.params.lang as Lang
-const fiche = (await getFiche(placeRepository, Astro.params.id as string, lang, new Date()))!
+const fiche = (await getFiche(placeRepository, Astro.params.id as string, lang, new Date(), LANGUAGES))!
 const p = fiche.place
 const icons = { hours: Clock, price: Star, visitDuration: Route, accessibility: Accessibility, howToGet: Bus } as const
 const keyLabel = { hours: "hours", price: "price", visitDuration: "visitDuration", accessibility: "accessibility", howToGet: "howToGet" } as const

@@ -9,12 +9,12 @@
 // - tarifs illisibles = signales "a relire", jamais traduits a la main
 // Usage : node scripts/import-excel.mjs          (essai a blanc, rapport seul)
 //         SANITY_TOKEN_FILE=/chemin node scripts/import-excel.mjs --write
-import { readFileSync, writeFileSync } from "node:fs"
+import { readFileSync } from "node:fs"
 import { SANITY as cfg, PATHS } from "./lib/config.mjs"
-import { norm, slug, lev } from "./lib/text.mjs"
-import { distMeters as dist } from "./lib/geo.mjs"
+import { norm, slug } from "./lib/text.mjs"
 import { parsePrice } from "./lib/price.mjs"
 import { sanityQuery, mutateOneByOne } from "./lib/sanityClient.mjs"
+import { findDuplicates, resolveZone, writeReport } from "./lib/importRules.mjs"
 
 const full = JSON.parse(readFileSync(PATHS.excelFull, "utf8"))
 const geo = JSON.parse(readFileSync(PATHS.geocodeCache, "utf8"))
@@ -34,7 +34,6 @@ for (const d of existing) {
   const latin = (d.name ?? []).find((n) => n._key === "latin")?.value
   if (latin) byNormName.set(norm(latin), d)
 }
-const points = existing.filter((d) => d.location && Number.isFinite(d.location.lat))
 
 const SERVICE_COLS = ["piscine", "spa", "conferences", "restaurants", "sport"]
 const oui = (v) => typeof v === "string" && /^oui/i.test(v.trim())
@@ -90,24 +89,10 @@ for (const r of full) {
     continue
   }
 
-  // quasi-doublon : nom proche (levenshtein <= 2) ou position a moins de 50 m ; signale, NON importe
-  const near = []
-  for (const d of existing) {
-    const latin = (d.name ?? []).find((n) => n._key === "latin")?.value
-    if (!latin) continue
-    const ln = norm(latin)
-    if (ln.length >= 6 && nameN.length >= 6 && (ln.includes(nameN) || nameN.includes(ln) || lev(ln, nameN) <= 2)) near.push(`${d._id} (${latin})`)
-  }
-  for (const bn of batchNames) {
-    if (bn === nameN) near.push(`lot Excel (meme nom, autre feuille)`)
-    else if (bn.length >= 6 && nameN.length >= 6 && (bn.includes(nameN) || nameN.includes(bn) || lev(bn, nameN) <= 2)) near.push(`lot Excel (${bn})`)
-  }
-  if (positioned) {
-    const me = { lat: g.lat, lng: g.lng }
-    for (const d of points) if (dist(me, d.location) < 50) near.push(`${d._id} (<50 m)`)
-  }
+  // quasi-doublon : nom proche ou position a moins de 50 m ; signale, NON importe
+  const near = findDuplicates({ nameN, existing, batchNames, position: positioned ? { lat: g.lat, lng: g.lng } : null })
   if (near.length) {
-    report.quasiDoublons.push(`${r.sheet} / ${r.nom} ~ ${[...new Set(near)].join(" , ")}`)
+    report.quasiDoublons.push(`${r.sheet} / ${r.nom} ~ ${near.join(" , ")}`)
     continue
   }
 
@@ -120,12 +105,12 @@ for (const r of full) {
     ...attrs,
   })
   if (positioned) {
-    const inside = (zid) => { const b = bbox[zid]; return g.lat >= b.minLat && g.lat <= b.maxLat && g.lng >= b.minLng && g.lng <= b.maxLng }
-    if (!inside(zone) && inside(zone === "agadir" ? "souss-massa" : "agadir")) {
+    const z = resolveZone(zone, g.lat, g.lng, bbox)
+    if (z.rectified) {
       // la position contredit la feuille mais valide l'autre rectangle de config : zone rectifiee, jamais silencieux
-      report.zoneRectifiee.push(`${r.sheet} / ${r.nom} : ${zone} -> ${zone === "agadir" ? "souss-massa" : "agadir"} (${g.lat}, ${g.lng})`)
-      docZone = zone === "agadir" ? "souss-massa" : "agadir"
-    } else if (!inside(zone)) report.horsZone.push(`${r.sheet} / ${r.nom} (${g.lat}, ${g.lng} hors ${zone})`)
+      report.zoneRectifiee.push(`${r.sheet} / ${r.nom} : ${zone} -> ${z.zone} (${g.lat}, ${g.lng})`)
+      docZone = z.zone
+    } else if (z.horsZone) report.horsZone.push(`${r.sheet} / ${r.nom} (${g.lat}, ${g.lng} hors ${zone})`)
   } else report.sansPosition.push(`${r.sheet} / ${r.nom}`)
   const doc = mkDoc(docZone)
   // validation appliquee par le script (la validation du schema n'a lieu que dans le Studio) :
@@ -142,8 +127,7 @@ for (const r of full) {
   report.importees.push(`${r.sheet} / ${r.nom}`)
 }
 
-writeFileSync(`${PATHS.outDir}/import-excel-report.json`, JSON.stringify(report, null, 1))
-writeFileSync(`${PATHS.outDir}/import-excel.ndjson`, ndjson.map((d) => JSON.stringify(d)).join("\n") + "\n")
+writeReport(PATHS.outDir, "import-excel", report, ndjson)
 console.log(JSON.stringify(Object.fromEntries(Object.entries(report).map(([k, v]) => [k, v.length]))))
 console.log("mutations:", mutations.length)
 

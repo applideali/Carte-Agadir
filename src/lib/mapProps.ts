@@ -21,7 +21,7 @@ export function previewLine(p: Place, lang: Lang): string {
 }
 
 export function toMapPlaces(places: Place[], lang: Lang): MapPlace[] {
-  return places.map((p) => ({ search: toSearchable(p, lang, displayName), id: p.id, category: p.category, name: displayName(p, lang), nameLatin: nameIsLatinInArabicPage(p, lang), lat: p.lat, lng: p.lng, line: previewLine(p, lang), href: `/${lang}/lieu/${p.id}/`, ...(p.photos[0]?.url ? { photoUrl: p.photos[0].url } : {}) }))
+  return places.map((p) => ({ search: toSearchable(p, lang, (pl, l) => displayName(pl, l, LANGUAGES)), id: p.id, category: p.category, name: displayName(p, lang, LANGUAGES), nameLatin: nameIsLatinInArabicPage(p, lang), lat: p.lat, lng: p.lng, line: previewLine(p, lang), href: `/${lang}/lieu/${p.id}/`, ...(p.photos[0]?.url ? { photoUrl: p.photos[0].url } : {}) }))
 }
 
 export function mapLabels(lang: Lang, defs: CategoryDef[], pathname: string): MapLabels {

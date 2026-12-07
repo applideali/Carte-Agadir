@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { selectForm } from "../domain/plural"
 import { categoriesFromQuery, showNoResult } from "../domain/filters"
 import type { Lang } from "../domain/types"
+import type { LanguageDef } from "../domain/languages"
 import { useStore } from "@nanostores/react"
 import { $favorites, hydrateFavorites, toggleFavorite } from "../state/favorites"
 import { $filters, clearFilters, toggleCategoryFilter } from "../state/filters"
@@ -28,10 +29,11 @@ interface Props {
   places: MapPlace[]
   labels: MapLabels
   pmtilesUrl: string
+  langDefs: LanguageDef[]
 }
 
 /** Ecran carte (T1) : composition des hooks et composants de map/. */
-export default function MapScreen({ lang, dir, places, labels, pmtilesUrl }: Props) {
+export default function MapScreen({ lang, dir, places, labels, pmtilesUrl, langDefs }: Props) {
   const catById = new Map(labels.categories.map((c) => [c.id, c]))
   const el = useRef<HTMLDivElement>(null)
   const [sel, setSel] = useState<string | null>(null)
@@ -146,7 +148,7 @@ export default function MapScreen({ lang, dir, places, labels, pmtilesUrl }: Pro
             )}
           </div>
         ) : null}
-        <WelcomeNotice text={labels.welcome} lang={lang} />
+        <WelcomeNotice text={labels.welcome} lang={lang} langDefs={langDefs} />
         {langOpen ? <LanguagePopover options={labels.languages} label={labels.langLabel} /> : null}
         <FilterBar labels={labels} places={places} filters={filters} onFit={fitSelection} />
       </div>

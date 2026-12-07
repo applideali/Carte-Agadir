@@ -80,6 +80,10 @@ Studio Sanity officiel (sanity ^4, plugin officiel sanity-plugin-internationaliz
 
 Une seule commande : `npm run test:all` = tsc racine + tsc studio + Vitest + astro build + Playwright sur le build dist/. TDD : rouge montre avant implementation ; codes AC dans les titres ; valeurs de travail documentees dans docs/TESTS.md. Chiffres courants : docs/ETAT.md.
 
+### Pont e2e window.__map
+
+`src/islands/map/useMapInstance.ts` expose l'instance MapLibre sur `window.__map`, uniquement quand `navigator.webdriver` est vrai (automation, donc Playwright) : jamais pour un visiteur. Les tests e2e s'en servent pour attendre le chargement de la carte et lire son etat sans selecteurs fragiles. Aucune donnee privee n'y transite : c'est l'objet carte de la page courante.
+
 ## 6. Arborescence
 
 ```

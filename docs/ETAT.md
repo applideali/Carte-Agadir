@@ -2,16 +2,25 @@
 
 Document volatile et chiffre. Mis a jour a chaque jalon. Derniere mise a jour : 7 decembre 2026 (Youssef). Local uniquement, rien chez ASF ni chez un tiers. Absorbe l'ancien ETAT-NUIT.md.
 
-## Tests (dernier test:all, 7 dec apres revue SRP)
+## Tests (dernier test:all, 7 dec apres reserves R1-R3 d'Hicham)
 
-- tsc racine + studio sans erreur ; Vitest 151 tests ; astro build 170 pages ; Playwright 87 tests E2E (Chrome systeme, iPhone emule), dont 18 captures de non-regression non relues par un humain.
-- Logs : /tmp/ag/test-all-s1.log a s5.log (un par etape SRP, tous code 0).
+- tsc racine + studio sans erreur ; Vitest 159 tests (dont 8 nouveaux sur scripts/lib/importRules.mjs) ; astro build 471 pages ; Playwright 87 tests E2E (Chrome systeme, iPhone emule), dont 18 captures de non-regression regeneres le 7 dec apres l'import demo, non relues par un humain.
+- Logs : /tmp/ag/test-all-r123.log (etape par etape : vitest-r123.log, build-r123.log, pw-r123-a.log a d.log).
+- Preuve fail-fast (point securite d'Hicham) : build reel lance avec config/sanity.json pointant vers un projet inexistant = echec net (code 1, "Sanity : erreur HTTP 404", zero page HTML produite ; log /tmp/ag/build-failfast.log). Le cas reseau coupe ("Sanity injoignable") est couvert par le test de contrat de l'adaptateur (places.contract.test.ts). Jamais de site vide publie.
 - Relancer : `npm run test:all`. Playwright demarre son serveur sur dist/. Chrome systeme requis (CHROME_PATH pour changer).
 
 ## Donnees (7 dec)
 
-- Sanity t8syjk0l, dataset production : 165 documents (20 OSM + 145 Excel), 105 zone agadir dont 49 positionnes, 60 zone souss-massa dont 39 positionnes, 77 sans position, 36 tarifs a relire, 11 geocodages ecartes, 3 quasi-doublons signales non importes, 7 zones rectifiees, 1 ligne d'en-tete "VILLE" ignoree. La feuille Restaurants contient deux tableaux (40 Agadir + 7 Souss Massa avec colonne VILLE). Preuves : /tmp/import-proof-2026-12-07.md et import-excel-report.json.
-- Le front lit Sanity depuis le 7 dec (ADR 2026-12-07-bascule-sanity) : 49 lieux agadir positionnes affiches, les 20 OSM restent marques exemple. Build : 373 pages. Snapshots 768 px regeneres (46 lieux dans la zone visible), toujours non relus par un humain.
+- Sanity t8syjk0l, dataset production : 179 documents (20 OSM + 145 Excel + 14 demo), 105 zone agadir dont 49 positionnes, 60 zone souss-massa dont 39 positionnes, 77 sans position, 36 tarifs a relire, 11 geocodages ecartes, 3 quasi-doublons signales non importes, 7 zones rectifiees, 1 ligne d'en-tete "VILLE" ignoree. La feuille Restaurants contient deux tableaux (40 Agadir + 7 Souss Massa avec colonne VILLE). Preuves : /tmp/import-proof-2026-12-07.md et import-excel-report.json.
+- 14 lieux demo reels importes le 7 dec (decision d'Ali, data/lieux_demo.json, les 6 categories actives couvertes, demo=true, example=false, ids x-demo-*) : 4 doublons refusés (3 noms exacts + 1 a moins de 50 m), 0 refusee. Sources par ligne dans le fichier (17 Nominatim + Agadir Oufella via Wikipedia/Wikidata). Jeton d'ecriture cree pour l'occasion, revoque juste apres (preuve 401). Rapport : /tmp/import-demo-report.json.
+- Effet de bord assume : toutes les categories actives ont au moins un lieu ; le test e2e T0 "categorie vide grisee" ne peut plus s'exercer sur Pratique et verifie desormais l'invariant compteur affiche <-> grise/lien dans les deux sens.
+- Le front lit Sanity depuis le 7 dec (ADR 2026-12-07-bascule-sanity) : 49 lieux agadir positionnes affiches, les 20 OSM restent marques exemple. Build : 471 pages. Snapshots 768 px regeneres deux fois le 7 dec (bascule puis import demo), toujours non relus par un humain.
+
+## Reserves R1-R3 d'Hicham (7 dec, traitees)
+
+- R1 : domain/language.ts et domain/text.ts n'importent plus config/languages ; le LanguageSet est passe par les appelants (pages, lib, state, usecases). Le pont ilot WelcomeNotice recoit les definitions de langues en props et reconstruit le set (serialisable).
+- R2 : findDuplicates, resolveZone, writeReport extraits de scripts/import-excel.mjs vers scripts/lib/importRules.mjs, testes (8 tests).
+- R3 : window.__map documente dans ARCHITECTURE.md (section Tests). La chaine "hebergement" du schema Studio est sortie vers config/categories.json (champ hotelFields sur la categorie). Reste en dur, hors portee R3 : la correspondance feuille Excel -> categorie dans import-excel.mjs (noms de feuilles source).
 - Depot public : github.com/applideali/Carte-Agadir (visibilite publique signalee a Ali, en attente de sa decision).
 
 ## Couverture PRD prouvee (local + emulation Chrome)

@@ -5,6 +5,7 @@ import { emptyFilters, toggleCategory } from "../domain/filters"
 import type { Place } from "../domain/types"
 import type { FavoritesStore, PlaceRepository } from "./ports"
 import { CATEGORY_DEFS } from "../config/categories"
+import { LANGUAGES } from "../config/languages"
 import { countByCategory, favoritePlaces, getFiche, listPlaces, toggleFavorite } from "./places"
 import { directionsLinks } from "./directions"
 import { countMatching, focusTarget, inBounds, visibleRows } from "../domain/mapView"
@@ -37,42 +38,42 @@ describe("adaptateur JSON (fichier de Salma)", () => {
 
 describe("cas d'usage", () => {
   it("liste filtree par categorie", async () => {
-    const rows = await listPlaces(repo, toggleCategory(emptyFilters(), "culture"), "fr")
+    const rows = await listPlaces(repo, toggleCategory(emptyFilters(), "culture"), "fr", LANGUAGES)
     expect(rows).toHaveLength(5)
   })
   it("tri par distance", async () => {
-    const rows = await listPlaces(repo, emptyFilters(), "fr", { lat: 30.4155, lng: -9.615 })
+    const rows = await listPlaces(repo, emptyFilters(), "fr", LANGUAGES, { lat: 30.4155, lng: -9.615 })
     expect(rows[0].place.id).toBe("full")
   })
   it("fiche complete : badge verifie, sections", async () => {
-    const f = await getFiche(repo, "full", "fr", now)
+    const f = await getFiche(repo, "full", "fr", now, LANGUAGES)
     expect(f?.verifiedAt).toBe("2026-12-02")
     expect(f?.sections.map((s) => s.key)).toEqual(["hours", "price"])
   })
   it("fiche : le modele 3D du lieu survit dans le view model", async () => {
     const repo3d: PlaceRepository = { all: async () => [{ ...full, id: "m3d", model3d: { url: "/m.glb", credit: "B" } }] }
-    const f = await getFiche(repo3d, "m3d", "fr", now)
+    const f = await getFiche(repo3d, "m3d", "fr", now, LANGUAGES)
     expect(f?.model3d).toEqual({ url: "/m.glb", credit: "B" })
-    const sans = await getFiche(repo, "full", "fr", now)
+    const sans = await getFiche(repo, "full", "fr", now, LANGUAGES)
     expect(sans?.model3d).toBeUndefined()
   })
   it("fiche d'un lieu OSM : horaires non communiques seulement, pas de photo", async () => {
-    const f = await getFiche(repo, "osm-1", "fr", now)
+    const f = await getFiche(repo, "osm-1", "fr", now, LANGUAGES)
     expect(f?.sections).toEqual([{ key: "hours", text: null }])
     expect(f?.hasPhoto).toBe(false)
     expect(f?.statusKind).toBe("unknown")
-    expect(await getFiche(repo, "nope", "fr", now)).toBeNull()
+    expect(await getFiche(repo, "nope", "fr", now, LANGUAGES)).toBeNull()
   })
   it("nom arabe seulement si nom_ar", async () => {
-    const ar = await getFiche(repo, "osm-5", "ar", now)
+    const ar = await getFiche(repo, "osm-5", "ar", now, LANGUAGES)
     expect(ar?.name).toBe("كافيه ديل مار")
-    const latin = await getFiche(repo, "osm-1", "ar", now)
+    const latin = await getFiche(repo, "osm-1", "ar", now, LANGUAGES)
     expect(latin?.name).toBe("The View Agadir")
   })
   it("favoris", async () => {
     const s = mem()
     expect(toggleFavorite(s, "osm-10")).toEqual(["osm-10"])
-    expect((await favoritePlaces(repo, s, "fr")).map((r) => r.place.id)).toEqual(["osm-10"])
+    expect((await favoritePlaces(repo, s, "fr", LANGUAGES)).map((r) => r.place.id)).toEqual(["osm-10"])
     expect(toggleFavorite(s, "osm-10")).toEqual([])
   })
   it("AC-12 : trois applications, dans cet ordre", () => expect(directionsLinks({ lat: 1, lng: 2 }).map((l) => l.id)).toEqual(["geo", "google", "waze"]))

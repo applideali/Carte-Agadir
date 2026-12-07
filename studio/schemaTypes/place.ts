@@ -12,6 +12,9 @@ const zones = (zonesRaw as { zones: { id: string; label: string; bbox: { minLat:
 const zoneOptions = zones.map((z) => ({ value: z.id, title: z.label }))
 const zoneBbox = Object.fromEntries(zones.map((z) => [z.id, z.bbox]))
 
+/** Categorie qui porte les champs hotel (etoiles, a partir de, services) : donnee de config/categories.json (hotelFields), jamais en dur. */
+const hotelCategoryId = (categoriesRaw as { categories: { id: string; hotelFields?: boolean }[] }).categories.find((c) => c.hotelFields)?.id
+
 /** Langues du nom : chaque nameField non null + "latin" (nameField null), depuis config/languages.json. */
 const nameLangs = [{ id: "latin", title: "Nom latin" }]
 for (const l of (languagesRaw as { languages: { nameField: string | null; nativeName: string; active: boolean }[] }).languages) {
@@ -91,9 +94,9 @@ export const place = defineType({
     intlText("area", "Secteur (ligne secondaire)", "contenu"),
     // Hotels
     defineField({ name: "stars", title: "Étoiles", type: "number", group: "pratique",
-      hidden: ({ document }) => (document as { category?: string })?.category !== "hebergement" }),
+      hidden: ({ document }) => (document as { category?: string })?.category !== hotelCategoryId }),
     defineField({ name: "priceFrom", title: "À partir de", type: "object", group: "pratique",
-      hidden: ({ document }) => (document as { category?: string })?.category !== "hebergement",
+      hidden: ({ document }) => (document as { category?: string })?.category !== hotelCategoryId,
       fields: [
         { name: "amount", title: "Montant", type: "number" },
         { name: "currency", title: "Devise", type: "string", options: { list: ["EUR", "MAD"] } },
@@ -101,7 +104,7 @@ export const place = defineType({
       ] }),
     defineField({ name: "services", title: "Services (identifiants)", type: "array", group: "pratique", of: [{ type: "string" }],
       options: { list: (servicesRaw as { services: { id: string; messageKey: string }[] }).services.map((sv) => ({ value: sv.id, title: sv.id })) },
-      hidden: ({ document }) => (document as { category?: string })?.category !== "hebergement" }),
+      hidden: ({ document }) => (document as { category?: string })?.category !== hotelCategoryId }),
     intlText("capacity", "Capacité (ex. chambres)", "pratique"),
     // Restaurants
     intlText("cuisine", "Type de cuisine", "pratique"),

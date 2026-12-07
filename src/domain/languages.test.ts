@@ -29,7 +29,7 @@ describe("langue fictive RTL ajoutee par la config seule (aucun code modifie)", 
     expect(dirOf("he", set)).toBe("rtl")
     expect(bidiSafe("02/12", "he", set).startsWith("\u2066")).toBe(true)
     expect(detectLang(["he-IL"], set)).toBe("he")
-    expect(detectLang(["he-IL"])).toBe("fr")
+    expect(detectLang(["he-IL"], LANGUAGES)).toBe("fr")
   })
   it("noms : colonne nom_he lue, sinon nom latin isole", () => {
     const [a, b] = parseRows({ rows: [{ id: "1", nom: "Marina", nom_he: "מרינה", categorie: "Plages et loisirs", lat: "30.4", lon: "-9.6" }, { id: "2", nom: "Souk", categorie: "Plages et loisirs", lat: "30.4", lon: "-9.6" }] }, CATEGORY_DEFS, set)
@@ -66,11 +66,11 @@ describe("config des langues : validation", () => {
   it("la config livree : fr par defaut, ar rtl, ordre du selecteur", () => {
     expect(LANGUAGES.defaultCode).toBe("fr")
     expect(LANGUAGES.codes).toEqual(["fr", "en", "de", "ru", "ar", "zgh", "pl"])
-    expect(dirOf("ar")).toBe("rtl")
+    expect(dirOf("ar", LANGUAGES)).toBe("rtl")
   })
   it("decision d'Ali du 6 dec : 7 langues, traductions provisoires sauf la source, zgh en ltr avec repli fr", () => {
     expect(LANGUAGES.active.map((l) => l.translationStatus)).toEqual(["source", "provisional", "provisional", "provisional", "provisional", "provisional", "provisional"])
-    expect(dirOf("zgh")).toBe("ltr")
+    expect(dirOf("zgh", LANGUAGES)).toBe("ltr")
     expect(LANGUAGES.get("zgh")?.fallback).toBe("fr")
     expect(LANGUAGES.get("ru")?.nativeName).toBe("Русский")
   })

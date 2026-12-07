@@ -1,4 +1,5 @@
 import { displayName } from "../domain/text"
+import type { LanguageSet } from "../domain/languages"
 import { distanceM } from "../domain/geo"
 import { ficheSections, verifiedBadge, type Section } from "../domain/fiche"
 import { matchesFilters, toggleId } from "../domain/filters"
@@ -13,8 +14,8 @@ export interface PlaceRow {
   distanceM: number | null
 }
 
-export async function listPlaces(repo: PlaceRepository, filters: Filters, lang: Lang, origin?: LatLng): Promise<PlaceRow[]> {
-  const rows = (await repo.all()).filter((p) => matchesFilters(p, filters, lang)).map((place) => ({ place, name: displayName(place, lang), distanceM: origin ? distanceM(origin, place) : null }))
+export async function listPlaces(repo: PlaceRepository, filters: Filters, lang: Lang, langs: LanguageSet, origin?: LatLng): Promise<PlaceRow[]> {
+  const rows = (await repo.all()).filter((p) => matchesFilters(p, filters, lang)).map((place) => ({ place, name: displayName(place, lang, langs), distanceM: origin ? distanceM(origin, place) : null }))
   return rows.sort((a, b) => (a.distanceM ?? 0) - (b.distanceM ?? 0) || a.name.localeCompare(b.name, lang))
 }
 
@@ -47,14 +48,14 @@ export interface FicheView {
   hasPhoto: boolean
 }
 
-export async function getFiche(repo: PlaceRepository, id: string, lang: Lang, now: Date): Promise<FicheView | null> {
+export async function getFiche(repo: PlaceRepository, id: string, lang: Lang, now: Date, langs: LanguageSet): Promise<FicheView | null> {
   const all = await repo.all()
   const place = all.find((p) => p.id === id)
   if (!place) return null
-  const nearby = all.filter((p) => p.id !== id).map((p) => ({ place: p, name: displayName(p, lang), distanceM: distanceM(place, p) })).sort((a, b) => a.distanceM - b.distanceM).slice(0, 2)
+  const nearby = all.filter((p) => p.id !== id).map((p) => ({ place: p, name: displayName(p, lang, langs), distanceM: distanceM(place, p) })).sort((a, b) => a.distanceM - b.distanceM).slice(0, 2)
   return {
     place,
-    name: displayName(place, lang),
+    name: displayName(place, lang, langs),
     statusKind: place.status?.kind ?? "unknown",
     statusNote: place.status?.note?.[lang] ?? null,
     verifiedAt: verifiedBadge(place, now),
@@ -72,7 +73,7 @@ export function toggleFavorite(store: FavoritesStore, id: string): string[] {
   return next
 }
 
-export async function favoritePlaces(repo: PlaceRepository, store: FavoritesStore, lang: Lang, origin?: LatLng): Promise<PlaceRow[]> {
+export async function favoritePlaces(repo: PlaceRepository, store: FavoritesStore, lang: Lang, langs: LanguageSet, origin?: LatLng): Promise<PlaceRow[]> {
   const ids = new Set(store.read())
-  return (await repo.all()).filter((p) => ids.has(p.id)).map((place) => ({ place, name: displayName(place, lang), distanceM: origin ? distanceM(origin, place) : null }))
+  return (await repo.all()).filter((p) => ids.has(p.id)).map((place) => ({ place, name: displayName(place, lang, langs), distanceM: origin ? distanceM(origin, place) : null }))
 }
