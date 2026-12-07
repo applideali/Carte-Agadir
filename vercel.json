@@ -2,7 +2,175 @@
   "redirects": [
     {
       "source": "/q/agadir",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*fr(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*en(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*de(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/de/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*ru(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/ru/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*ar(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/ar/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*zgh(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/zgh/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*pl(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/pl/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir",
       "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*fr(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*en(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*de(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/de/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*ru(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/ru/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*ar(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/ar/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*zgh(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/zgh/",
+      "permanent": false
+    },
+    {
+      "source": "/q/agadir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*pl(?:[-_;,\\s].*)?$"
+        }
+      ],
+      "destination": "/pl/",
       "permanent": false
     },
     {

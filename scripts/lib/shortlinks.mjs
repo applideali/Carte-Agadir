@@ -23,15 +23,21 @@ export function parseShortlinks(raw) {
     }
     return { code: l.code, target: t }
   })
-  return { origin: cfg.origin, links }
+  return { origin: cfg.origin, links, directLanguage: cfg.directLanguage === true }
 }
 
 // Regles Vercel : une par code, exacte (aucun joker), temporaire (permanent false = 307 ; 308 figerait le QR imprime).
 // Deux regles exactes par code : avec et sans barre oblique finale (verifie le 7 dec 2026 :
 // Vercel ne couvre pas /q/agadir/ avec la seule regle /q/agadir ; le joker reste interdit).
-export function redirectsFrom(cfg) {
-  return cfg.links.flatMap((l) => [
-    { source: `/q/${l.code}`, destination: l.target, permanent: false },
-    { source: `/q/${l.code}/`, destination: l.target, permanent: false },
-  ])
+// Option directLanguage (levier test, un saut au lieu de deux) : pour une cible "/", une regle par langue active selon la
+// PREMIERE langue de l'en-tete Accept-Language, vers /<langue>/ ; sinon la regle vers "/" reste (detection client).
+// Limite assumee : la langue memorisee par le visiteur n'est pas lue (cote hebergeur) ; seule la 1re langue preferee compte.
+export function redirectsFrom(cfg, langCodes = []) {
+  return cfg.links.flatMap((l) => {
+    const direct = cfg.directLanguage && l.target === "/" ? langCodes.map((c) => ({ c })) : []
+    return ["", "/"].flatMap((tail) => [
+      ...direct.map(({ c }) => ({ source: `/q/${l.code}${tail}`, has: [{ type: "header", key: "accept-language", value: `^\\s*${c}(?:[-_;,\\s].*)?$` }], destination: `/${c}/`, permanent: false })),
+      { source: `/q/${l.code}${tail}`, destination: l.target, permanent: false },
+    ])
+  })
 }

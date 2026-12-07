@@ -10,6 +10,13 @@ let registered = false
 const MAP_LOAD_TIMEOUT_MS = 20000
 
 /** Cree et detruit l'instance MapLibre (style, protocole pmtiles, gestion d'erreur). Reessayer = attempt + 1 = nouvelle instance. */
+/** Une seule police (Regular) : Medium et Italic ajoutent 2 fichiers de glyphes (154 Ko) au 1er rendu. */
+function unifyFonts<L extends { layout?: Record<string, unknown> }>(layer: L): L {
+  const f = layer.layout?.["text-font"]
+  if (!Array.isArray(f)) return layer
+  return { ...layer, layout: { ...layer.layout, "text-font": ["Noto Sans Regular"] } }
+}
+
 export function useMapInstance({ el, lang, pmtilesUrl, attempt, onFailed, onBackgroundClick }: {
   el: React.RefObject<HTMLDivElement | null>
   lang: string
@@ -37,7 +44,7 @@ export function useMapInstance({ el, lang, pmtilesUrl, attempt, onFailed, onBack
       glyphs: location.origin + "/map-assets/fonts/{fontstack}/{range}.pbf",
       sprite: new URL("/map-assets/sprites/v4/light", location.origin).href,
       sources: { protomaps: { type: "vector", url: "pmtiles://" + new URL(pmtilesUrl, location.origin).href } },
-      layers: layers("protomaps", flavor, { lang }),
+      layers: layers("protomaps", flavor, { lang }).map(unifyFonts),
     }
     const map = new maplibregl.Map({ container: el.current, style, center: [-9.6, 30.42], zoom: 11.5, maxZoom: 14, attributionControl: false })
     mapRef.current = map
