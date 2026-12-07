@@ -84,7 +84,7 @@
   "statusClosed": "مغلق",
   "statusUnknown": "ساعات العمل غير متوفرة",
   "offline": "لا يوجد اتصال.",
-  "noFavorites": "لا توجد مفضلات حاليا",
+  "noFavorites": "لا مفضلات محفوظة",
   "noFavoritesHint": "المس القلب في بطاقة مكان لحفظه هنا.",
   "mapFails": "تعذر تحميل الخريطة",
   "pdfStays": "خريطة PDF ما زالت متاحة.",
@@ -153,5 +153,7 @@
   "favoritesEmptyTitle": "لا مفضلات",
   "favoritesEmptyText": "المس القلب في صفحة المكان لحفظه هنا، دون حساب.",
   "seeOnMap": "عرض على الخريطة",
-  "moreOthers": "+ {n} أخرى"
+  "moreOthers": "+ {n} أخرى",
+  "recentSearches": "الأخيرة",
+  "clearFavorites": "إزالة مفضلاتي ({n})"
 }

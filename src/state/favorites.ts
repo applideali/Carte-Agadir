@@ -23,3 +23,9 @@ export function hydrateFavorites(): () => void {
 export function toggleFavorite(id: string): void {
   $favorites.set(toggle(localFavorites, id))
 }
+
+/** F4.5 / AC-13 : retirer tous ses favoris depuis les reglages. */
+export function clearFavorites(): void {
+  localFavorites.write([])
+  $favorites.set([])
+}

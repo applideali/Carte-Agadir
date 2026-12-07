@@ -39,6 +39,8 @@ export interface MapLabels {
   seeResults: PluralText
   /** "Voir {n} {cat}" quand un seul filtre categorie est actif */
   seeCategoryResults: PluralText
+  /** section "Recents" de la recherche */
+  recentSearches: string
   list: string
   listHint: string
   sortLine: string

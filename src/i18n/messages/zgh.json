@@ -17,5 +17,8 @@
   "favoritesEmptyTitle": "Aucun favori",
   "favoritesEmptyText": "Touchez le cœur sur une fiche pour garder un lieu ici, sans compte.",
   "seeOnMap": "Voir sur la carte",
-  "moreOthers": "+ {n} autres"
+  "moreOthers": "+ {n} autres",
+  "recentSearches": "Récents",
+  "clearFavorites": "Retirer mes favoris ({n})",
+  "noFavorites": "Aucun favori enregistré"
 }

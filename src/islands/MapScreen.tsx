@@ -13,6 +13,7 @@ import OfflineBanner from "./OfflineBanner"
 import StateNotice from "./StateNotice"
 import { focusTarget, type Bounds } from "../domain/mapView"
 import { searchSuggestions, SEARCH_MIN_CHARS, type Suggestion } from "../domain/search"
+import { addRecent, readRecents, type Recent } from "../lib/recentSearches"
 import { CategoryDot } from "./categoryIcons"
 import type { MapLabels, MapPlace } from "../lib/mapContract"
 import { useMapInstance } from "./map/useMapInstance"
@@ -39,6 +40,8 @@ export default function MapScreen({ lang, dir, places, labels, pmtilesUrl, langD
   const [sel, setSel] = useState<string | null>(null)
   const [langOpen, setLangOpen] = useState(false)
   const [query, setQuery] = useState("")
+  const [searchFocus, setSearchFocus] = useState(false)
+  const [recents, setRecents] = useState<Recent[]>([])
   const suggestions = useMemo(
     () => searchSuggestions({ places: places.map((p) => p.search), categories: labels.categories.map((c) => ({ id: c.id, label: c.full, count: places.filter((p) => p.category === c.id).length })), query, lang }),
     [places, labels.categories, query, lang],
@@ -69,6 +72,7 @@ export default function MapScreen({ lang, dir, places, labels, pmtilesUrl, langD
   const selected = shown.find((p) => p.id === sel) ?? null
 
   /** Une selection qui sort du filtre ne reste pas selectionnee. */
+  useEffect(() => setRecents(readRecents()), [])
   useEffect(() => {
     setSel((cur) => (cur && shown.some((p) => p.id === cur) ? cur : null))
   }, [shown])
@@ -100,7 +104,12 @@ export default function MapScreen({ lang, dir, places, labels, pmtilesUrl, langD
     setFull(false)
     if (map) { const t = focusTarget(p, map.getZoom()); map.easeTo({ center: t.center, zoom: t.zoom, offset: [0, -80], duration: 250 }) }
   }
-  const pickCategory = (id: string) => { if (!filters.categories.includes(id)) toggleCategoryFilter(id); setQuery("") }
+  const pickCategory = (id: string) => {
+    if (!filters.categories.includes(id)) toggleCategoryFilter(id)
+    setRecents(addRecent({ kind: "category", id, label: catById.get(id)?.full ?? id }))
+    setQuery("")
+  }
+  const rememberPlace = (id: string, label: string) => setRecents(addRecent({ kind: "place", id, label }))
   /** AC-11 : "Voir N lieux" cadre la carte sur toute la selection. */
   const fitSelection = () => {
     const map = mapRef.current
@@ -124,7 +133,7 @@ export default function MapScreen({ lang, dir, places, labels, pmtilesUrl, langD
           actions={[{ label: labels.states.retry, onClick: locate, primary: true }]} />
       ) : null}
       <div className="ag-top">
-        <SearchBar query={query} onQuery={setQuery} labels={labels} langOpen={langOpen} onToggleLang={() => setLangOpen((v) => !v)} />
+        <SearchBar query={query} onQuery={setQuery} labels={labels} langOpen={langOpen} onToggleLang={() => setLangOpen((v) => !v)} onFocus={() => setSearchFocus(true)} onBlur={() => window.setTimeout(() => setSearchFocus(false), 200)} />
         {searching ? (
           <div className="ag-suggest" role="region" aria-label={labels.searchResults}>
             {suggestions.length === 0 ? (
@@ -138,7 +147,7 @@ export default function MapScreen({ lang, dir, places, labels, pmtilesUrl, langD
                         <span className="ag-suggest-label">{s.label}</span><span className="ag-suggest-sub">{suggestLabel(s)}</span>
                       </button>
                     ) : (
-                      <a className="ag-suggest-item" href={places.find((p) => p.id === s.id)?.href}>
+                      <a className="ag-suggest-item" href={places.find((p) => p.id === s.id)?.href} onClick={() => rememberPlace(s.id, s.label)}>
                         <span className="ag-suggest-label">{s.label}</span><span className="ag-suggest-sub">{suggestLabel(s)}</span>
                       </a>
                     )}
@@ -146,6 +155,25 @@ export default function MapScreen({ lang, dir, places, labels, pmtilesUrl, langD
                 ))}
               </ul>
             )}
+          </div>
+        ) : searchFocus && recents.length > 0 ? (
+          <div className="ag-suggest" role="region" aria-label={labels.recentSearches}>
+            <p className="ag-suggest-h2">{labels.recentSearches}</p>
+            <ul>
+              {recents.map((r) => (
+                <li key={`${r.kind}-${r.id}`}>
+                  {r.kind === "category" ? (
+                    <button type="button" className="ag-suggest-item" onClick={() => pickCategory(r.id)}>
+                      <span className="ag-suggest-label">{r.label}</span><span className="ag-suggest-sub">{labels.kinds.category}</span>
+                    </button>
+                  ) : (
+                    <a className="ag-suggest-item" href={places.find((p) => p.id === r.id)?.href} onClick={() => rememberPlace(r.id, r.label)}>
+                      <span className="ag-suggest-label">{r.label}</span><span className="ag-suggest-sub">{labels.kinds.place}</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         ) : null}
         <WelcomeNotice text={labels.welcome} lang={lang} langDefs={langDefs} />

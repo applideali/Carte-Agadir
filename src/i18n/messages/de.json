@@ -76,7 +76,7 @@
   "statusClosed": "Geschlossen",
   "statusUnknown": "Öffnungszeiten nicht angegeben",
   "offline": "Keine Verbindung.",
-  "noFavorites": "Noch keine Favoriten",
+  "noFavorites": "Keine gespeicherten Favoriten",
   "noFavoritesHint": "Tippen Sie auf das Herz bei einem Ort, um ihn hier zu speichern.",
   "mapFails": "Die Karte lädt nicht",
   "pdfStays": "Der PDF-Plan bleibt verfügbar.",
@@ -134,5 +134,7 @@
   "favoritesEmptyTitle": "Keine Favoriten",
   "favoritesEmptyText": "Tippen Sie auf das Herz auf einer Ortsseite, um den Ort hier zu speichern, ganz ohne Konto.",
   "seeOnMap": "Auf der Karte ansehen",
-  "moreOthers": "+ {n} weitere"
+  "moreOthers": "+ {n} weitere",
+  "recentSearches": "Zuletzt",
+  "clearFavorites": "Meine Favoriten entfernen ({n})"
 }

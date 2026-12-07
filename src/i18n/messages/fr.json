@@ -76,7 +76,7 @@
   "statusClosed": "Fermé",
   "statusUnknown": "Horaires non communiqués",
   "offline": "Hors connexion.",
-  "noFavorites": "Aucun favori pour le moment",
+  "noFavorites": "Aucun favori enregistré",
   "noFavoritesHint": "Touchez le cœur sur une fiche pour la garder ici.",
   "mapFails": "La carte ne se charge pas",
   "pdfStays": "Le plan PDF reste disponible.",
@@ -134,5 +134,7 @@
   "favoritesEmptyTitle": "Aucun favori",
   "favoritesEmptyText": "Touchez le cœur sur une fiche pour garder un lieu ici, sans compte.",
   "seeOnMap": "Voir sur la carte",
-  "moreOthers": "+ {n} autres"
+  "moreOthers": "+ {n} autres",
+  "recentSearches": "Récents",
+  "clearFavorites": "Retirer mes favoris ({n})"
 }

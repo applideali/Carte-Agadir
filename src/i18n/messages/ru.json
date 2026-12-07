@@ -80,7 +80,7 @@
   "statusClosed": "Закрыто",
   "statusUnknown": "Часы работы не указаны",
   "offline": "Нет подключения.",
-  "noFavorites": "Пока нет избранного",
+  "noFavorites": "Нет сохранённых",
   "noFavoritesHint": "Нажмите на сердечко в карточке, чтобы сохранить место здесь.",
   "mapFails": "Карта не загружается",
   "pdfStays": "PDF-план остаётся доступным.",
@@ -140,5 +140,7 @@
   "favoritesEmptyTitle": "Нет избранных",
   "favoritesEmptyText": "Нажмите на сердце на странице места, чтобы сохранить его здесь, без аккаунта.",
   "seeOnMap": "Показать на карте",
-  "moreOthers": "+ ещё {n}"
+  "moreOthers": "+ ещё {n}",
+  "recentSearches": "Недавние",
+  "clearFavorites": "Удалить избранные ({n})"
 }

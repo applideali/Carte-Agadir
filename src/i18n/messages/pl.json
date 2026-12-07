@@ -80,7 +80,7 @@
   "statusClosed": "Zamknięte",
   "statusUnknown": "Godziny nie zostały podane",
   "offline": "Brak połączenia.",
-  "noFavorites": "Na razie brak ulubionych",
+  "noFavorites": "Brak zapisanych ulubionych",
   "noFavoritesHint": "Dotknij serca na karcie miejsca, aby zachować je tutaj.",
   "mapFails": "Mapa się nie ładuje",
   "pdfStays": "Plan PDF nadal jest dostępny.",
@@ -140,5 +140,7 @@
   "favoritesEmptyTitle": "Brak ulubionych",
   "favoritesEmptyText": "Dotknij serca na stronie miejsca, aby zachować je tutaj, bez konta.",
   "seeOnMap": "Zobacz na mapie",
-  "moreOthers": "+ {n} więcej"
+  "moreOthers": "+ {n} więcej",
+  "recentSearches": "Ostatnie",
+  "clearFavorites": "Usuń moje ulubione ({n})"
 }

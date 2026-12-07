@@ -76,7 +76,7 @@
   "statusClosed": "Closed",
   "statusUnknown": "Opening hours not provided",
   "offline": "Offline.",
-  "noFavorites": "No favorites yet",
+  "noFavorites": "No saved favourites",
   "noFavoritesHint": "Tap the heart on a place page to keep it here.",
   "mapFails": "The map does not load",
   "pdfStays": "The PDF map is still available.",
@@ -134,5 +134,7 @@
   "favoritesEmptyTitle": "No favourites",
   "favoritesEmptyText": "Tap the heart on a place page to keep it here, no account needed.",
   "seeOnMap": "See on the map",
-  "moreOthers": "+ {n} more"
+  "moreOthers": "+ {n} more",
+  "recentSearches": "Recent",
+  "clearFavorites": "Remove my favourites ({n})"
 }
