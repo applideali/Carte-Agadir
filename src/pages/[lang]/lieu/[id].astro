@@ -19,6 +19,7 @@ import ShareButton from "../../../islands/ShareButton"
 import { ficheCategoryFields } from "../../../lib/ficheFields"
 import Gallery from "../../../islands/Gallery"
 import { galleryPhotos } from "../../../domain/gallery"
+import { galleryIslandProps } from "../../../lib/galleryProps"
 import OfflineBanner from "../../../islands/OfflineBanner"
 import { CategoryDot } from "../../../islands/categoryIcons"
 import { getFiche } from "../../../usecases/places"
@@ -51,7 +52,7 @@ const photo = gallery[0]
     <div class="fi-wrap">
       <div class={photo?.url ? "fi-hero" : "fi-hero fi-hero-missing"}>
         {photo?.url ? (
-          <Gallery client:load photos={gallery.map((g) => ({ url: g.url as string, credit: g.credit }))} creditLabel={(c) => (c ? t(lang, "photoCredit", { credit: c }) : t(lang, "creditMissing"))} closeLabel={t(lang, "close")} zoomInLabel={t(lang, "zoomIn")} zoomOutLabel={t(lang, "zoomOut")} />
+          <Gallery client:load {...galleryIslandProps(gallery, lang)} />
         ) : (
           <div class="fi-nophoto"><ImageIcon size={28} aria-hidden="true" /><span>{t(lang, "photoMissing")}</span></div>
         )}
