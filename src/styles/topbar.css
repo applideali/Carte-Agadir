@@ -4,6 +4,7 @@
 .ag-search { display: flex; align-items: center; gap: 10px; min-height: 52px; padding-inline: 16px 8px; background: var(--surface); border-radius: 999px; box-shadow: 0 2px 10px var(--shadow); }
 .ag-search-text { flex: 1; min-width: 0; color: var(--text-muted); font-size: 15px; line-height: 1.25; }
 .ag-lang { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: var(--tap); min-height: var(--tap); padding-inline: 14px; border-radius: 999px; background: var(--surface-warm); color: var(--text); font-weight: 700; font-size: 14px; text-decoration: none; }
-.ag-chips { display: flex; gap: 8px; overflow-x: auto; padding-block: 2px 6px; scrollbar-width: none; }
+/* U-02/U-12 : la rangee defile jusqu'au bord de l'ecran, le depart reste a la marge (marge negative + padding interne). */
+.ag-chips { display: flex; gap: 8px; overflow-x: auto; margin-inline: -12px; padding: 2px 12px 6px; scrollbar-width: none; }
 .ag-chips::-webkit-scrollbar { display: none; }
 .ag-chip { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: var(--tap); padding-inline: 6px 14px; background: var(--surface); border-radius: 999px; box-shadow: 0 1px 6px var(--shadow); font-size: 13px; font-weight: 700; color: var(--text); }

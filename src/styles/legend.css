@@ -4,3 +4,4 @@
 .ag-legend ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
 .ag-legend li { display: flex; align-items: center; gap: 8px; }
 @media (min-width: 768px) { .ag-legend { inset-inline-start: calc(var(--panel-w) + 12px); bottom: 36px; } }
+[dir="rtl"] .ag-legend { inset-inline-start: auto; inset-inline-end: 12px; bottom: calc(var(--sheet-h, 120px) + var(--nav-h) + 72px); }

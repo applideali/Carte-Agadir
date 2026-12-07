@@ -42,7 +42,7 @@ test("U-17 : cibles tactiles d'au moins 44 px sur Favoris et Plus", async ({ pag
   await page.waitForTimeout(1000)
   await page.getByRole("button", { name: "Garder" }).first().tap()
   await page.waitForTimeout(400)
-  for (const [url, sel] of [["/fr/favoris/", ".fav-map, .ag-nav a, .fav-row a, .fav-row button"], ["/fr/plus/", ".pl-clear, .ag-nav a, .pl-lang a, [aria-label='Langue'] a"]] as const) {
+  for (const [url, sel] of [["/fr/favoris/", ".fav-map, .ag-nav a, .fav-row a, .fav-row button"], ["/fr/plus/", ".pl-clear, .ag-nav a, .ag-langlist a"]] as const) {
     await page.goto(url)
     await page.waitForTimeout(1200)
     const small = await page.evaluate((s) => [...document.querySelectorAll<HTMLElement>(s)].map((e) => ({ c: e.className, w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height })).filter((r) => r.w > 0 && (r.w < 44 || r.h < 44)), sel)
