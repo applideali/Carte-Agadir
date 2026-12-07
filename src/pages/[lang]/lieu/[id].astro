@@ -1,0 +1,87 @@
+---
+import { Accessibility, ArrowLeft, Bus, Check, Clock, Heart, Image as ImageIcon, Route, Share2, Star } from "lucide-react"
+import BottomNav from "../../../components/BottomNav.astro"
+import { jsonPlaceRepository } from "../../../adapters/jsonPlaces"
+import { DEFAULT_LANG } from "../../../config/languages"
+import { bidiSafe, formatDayMonth, nameIsLatinInArabicPage, pick } from "../../../domain/rules"
+import type { Lang } from "../../../domain/types"
+import { LANGS } from "../../../config/languages"
+import Base from "../../../layouts/Base.astro"
+import { t } from "../../../i18n"
+import GoButton from "../../../islands/GoButton"
+import { inActiveCategories } from "../../../usecases/places"
+import { categoryLabel } from "../../../domain/categories"
+import { ACTIVE_CATEGORIES, CATEGORY_DEFS } from "../../../config/categories"
+import FavoriteButton from "../../../islands/FavoriteButton"
+import OfflineBanner from "../../../islands/OfflineBanner"
+import { CategoryDot } from "../../../islands/categoryIcons"
+import { getFiche } from "../../../usecases/places"
+import { previewLine } from "../../../lib/mapProps"
+
+export async function getStaticPaths() {
+  const all = inActiveCategories(await jsonPlaceRepository.all(), CATEGORY_DEFS)
+  return LANGS.flatMap((lang) => all.map((p) => ({ params: { lang, id: p.id } })))
+}
+const lang = Astro.params.lang as Lang
+const fiche = (await getFiche(jsonPlaceRepository, Astro.params.id as string, lang, new Date()))!
+const p = fiche.place
+const icons = { hours: Clock, price: Star, visitDuration: Route, accessibility: Accessibility, howToGet: Bus } as const
+const keyLabel = { hours: "hours", price: "price", visitDuration: "visitDuration", accessibility: "accessibility", howToGet: "howToGet" } as const
+const tags = (p.tags ?? []).map((x) => pick(x, lang)).filter(Boolean) as string[]
+const area = pick(p.area, lang)
+const verified = fiche.verifiedAt ? bidiSafe(formatDayMonth(fiche.verifiedAt), lang) : null
+const statusText = fiche.statusKind === "open" ? [t(lang, "statusOpen"), fiche.statusNote].filter(Boolean).join(" · ") : fiche.statusKind === "closed" ? t(lang, "statusClosed") : null
+const line = previewLine(p, lang)
+const def = ACTIVE_CATEGORIES.find((d) => d.id === p.category)
+const cat = categoryLabel(def!, "short", lang)
+const photo = fiche.photos[0]
+---
+<Base lang={lang} title={`${fiche.name} · ${t(lang, "appName")}`}>
+  <main class="fi">
+    <div class="fi-wrap">
+      <div class={photo?.url ? "fi-hero" : "fi-hero fi-hero-missing"}>
+        {photo?.url ? <img class="fi-img" src={photo.url} alt="" /> : <div class="fi-nophoto"><ImageIcon size={28} aria-hidden="true" /><span>{t(lang, "photoMissing")}</span></div>}
+        <a class="fi-roundbtn fi-back" href={`/${lang}/`} aria-label={t(lang, "back")}><ArrowLeft size={22} aria-hidden="true" style={{ transform: lang === "ar" ? "scaleX(-1)" : undefined }} /></a>
+        <span class="fi-roundbtn fi-share" role="button" aria-disabled="true" aria-label={t(lang, "share")}><Share2 size={22} aria-hidden="true" /></span>
+        <FavoriteButton client:load id={p.id} keep={t(lang, "keep")} kept={t(lang, "kept")} />
+        {photo?.url && <p class="fi-credit"><span dir="ltr">1/{fiche.photos.length}</span> · {photo.credit ? t(lang, "photoCredit", { credit: photo.credit }) : t(lang, "creditMissing")}</p>}
+      </div>
+      <OfflineBanner client:load text={t(lang, "offline")} />
+      <div class="fi-card">
+        {fiche.model3d?.url && <a class="fi-3d" href={fiche.model3d.url}>{t(lang, "view3d")}</a>}
+        <div class="fi-chips">
+          <span class="fi-pill fi-pill-cat"><CategoryDot id={def!.id} icon={def!.icon as string} size={20} />{cat}</span>
+          {statusText && <span class={`fi-pill ${fiche.statusKind === "open" ? "fi-pill-ok" : "fi-pill-unknown"}`}><Check size={16} aria-hidden="true" />{statusText}</span>}
+        </div>
+        <h1 class="fi-title">{nameIsLatinInArabicPage(p, lang) ? <bdi dir="ltr" lang={DEFAULT_LANG}>{fiche.name}</bdi> : fiche.name}</h1>
+        {(area || line) && <p class="fi-sub">{[area, line].filter(Boolean).join(" · ")}</p>}
+        {(tags.length > 0 || verified) && (
+          <div class="fi-chips">
+            {tags.map((x) => <span class="fi-pill">{x}</span>)}
+            {verified && <span class="fi-pill"><Check size={16} aria-hidden="true" />{t(lang, "verifiedOn", { date: verified })}</span>}
+          </div>
+        )}
+        <div class="fi-actions">
+          <GoButton client:load lat={p.lat} lng={p.lng} label={t(lang, "goThere")} chooseApp={t(lang, "chooseApp")} appSystem={t(lang, "appSystem")} />
+          <span class="fi-btn fi-btn-outline" role="button" aria-disabled="true"><Share2 size={20} aria-hidden="true" />{t(lang, "share")}</span>
+        </div>
+        <h2 class="fi-h2">{t(lang, "decide")}</h2>
+        <ul class="fi-sections">
+          {fiche.sections.map((s) => {
+            const Icon = icons[s.key]
+            return (
+              <li class="fi-section">
+                <Icon size={24} aria-hidden="true" />
+                <div>
+                  <h3>{t(lang, keyLabel[s.key])}</h3>
+                  <p>{s.text ?? `${t(lang, "hoursMissing")}. ${t(lang, "hoursMissingText")}`}</p>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
+  </main>
+  <BottomNav lang={lang} />
+</Base>

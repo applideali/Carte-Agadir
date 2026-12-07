@@ -1,0 +1,89 @@
+{
+  "_note": "numberLocale : locale des nombres (chiffres latins, separateur decimal de la langue), null = le code de la langue. Source unique des langues (PRD v6.2 C8, F1.3, AC-15, AC-16). Ordre = ordre du selecteur (decision d'Ali du 6 dec : fr, en, de, ru, ar, zgh, pl ; remplace la liste a 4 langues du PRD P1) . nameField : cle du nom local dans le fichier de lieux (colonne nom_<nameField>) ; null = nom latin. fallback : langue des textes manquants. Ajouter une langue = une entree ici + src/i18n/messages/<code>.json + (si besoin) une colonne de noms. translationStatus : source ou provisional (traduction provisoire, a valider par un locuteur). zgh : amazigh standard marocain en tifinagh (IRCAM, 2003) ; seules 3 cles traduites, le reste retombe sur le francais ; normalisation (version, orthographe) = point ouvert, voir ARCHITECTURE.md ; ber non supporte par Intl, a eviter.",
+  "languages": [
+    {
+      "code": "fr",
+      "nativeName": "Français",
+      "shortCode": "FR",
+      "dir": "ltr",
+      "active": true,
+      "default": true,
+      "nameField": null,
+      "fallback": null,
+      "numberLocale": null,
+      "translationStatus": "source"
+    },
+    {
+      "code": "en",
+      "nativeName": "English",
+      "shortCode": "EN",
+      "dir": "ltr",
+      "active": true,
+      "default": false,
+      "nameField": null,
+      "fallback": "fr",
+      "numberLocale": null,
+      "translationStatus": "provisional"
+    },
+    {
+      "code": "de",
+      "nativeName": "Deutsch",
+      "shortCode": "DE",
+      "dir": "ltr",
+      "active": true,
+      "default": false,
+      "nameField": "de",
+      "numberLocale": null,
+      "fallback": "fr",
+      "translationStatus": "provisional"
+    },
+    {
+      "code": "ru",
+      "nativeName": "Русский",
+      "shortCode": "RU",
+      "dir": "ltr",
+      "active": true,
+      "default": false,
+      "nameField": "ru",
+      "numberLocale": null,
+      "fallback": "fr",
+      "translationStatus": "provisional"
+    },
+    {
+      "code": "ar",
+      "nativeName": "العربية",
+      "shortCode": "AR",
+      "dir": "rtl",
+      "active": true,
+      "default": false,
+      "nameField": "ar",
+      "fallback": "fr",
+      "numberLocale": "ar-MA",
+      "translationStatus": "provisional"
+    },
+    {
+      "code": "zgh",
+      "nativeName": "ⵜⴰⵎⴰⵣⵉⵖⵜ",
+      "shortCode": "ZGH",
+      "dir": "ltr",
+      "active": true,
+      "default": false,
+      "nameField": "zgh",
+      "numberLocale": null,
+      "fallback": "fr",
+      "translationStatus": "provisional"
+    },
+    {
+      "code": "pl",
+      "nativeName": "Polski",
+      "shortCode": "PL",
+      "dir": "ltr",
+      "active": true,
+      "default": false,
+      "nameField": null,
+      "fallback": "fr",
+      "numberLocale": null,
+      "translationStatus": "provisional"
+    }
+  ]
+}

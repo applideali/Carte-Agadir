@@ -1,0 +1,5 @@
+Donnees cartographiques : (c) contributeurs OpenStreetMap, licence ODbL 1.0. https://www.openstreetmap.org/copyright
+Fond de carte vectoriel : Protomaps basemap (derive d'OpenStreetMap et de Natural Earth, domaine public pour Natural Earth). https://protomaps.com/
+Texte d'attribution a afficher sur la carte : (c) OpenStreetMap contributors | Protomaps
+Fichier agadir_z14.pmtiles : extrait bbox -9.75,30.30,-9.45,30.50, zoom 0 a 14, build planetiler 0.10.2 (donnees OSM du 2026-12-06 04:00 UTC).
+lieux_agadir.csv / .geojson : extraits d'OSM par Overpass le 2026-12-06, ODbL. A redistribuer sous la meme licence avec l'attribution.

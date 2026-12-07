@@ -1,0 +1,10 @@
+{
+ "_note": "Services d'hotel stockes en identifiants dans Sanity (recos schema de Hicham, 7 dec). Le libelle affiche vient des messages i18n (cle messageKey, un fichier par langue). Quels identifiants sont affiches au front : en attente de la decision d'Ali (Hicham propose piscine/spa/conferences) ; rien n'est affiche aujourd'hui. Ajouter un service = une entree ici + la cle dans chaque src/i18n/messages/<code>.json + l'option dans studio/schemaTypes/place.ts.",
+ "services": [
+  { "id": "piscine", "messageKey": "servicePiscine" },
+  { "id": "spa", "messageKey": "serviceSpa" },
+  { "id": "conferences", "messageKey": "serviceConferences" },
+  { "id": "restaurants", "messageKey": "serviceRestaurants" },
+  { "id": "sport", "messageKey": "serviceSport" }
+ ]
+}

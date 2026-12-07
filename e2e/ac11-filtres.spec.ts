@@ -1,0 +1,61 @@
+import { expect, test } from "@playwright/test"
+
+async function ready(page: import("@playwright/test").Page) {
+  await page.goto("/fr/")
+  await page.waitForFunction(() => (window as any).__map?.loaded(), null, { timeout: 60_000 })
+  await page.waitForTimeout(1200)
+}
+const chip = (page: import("@playwright/test").Page, name: string) => page.locator(".ag-chip", { hasText: name })
+const rowCats = (page: import("@playwright/test").Page) => page.locator(".ag-row-sub").allInnerTexts()
+
+test("AC-11 : toucher une categorie, les autres lieux disparaissent de la liste", async ({ page }) => {
+  await ready(page)
+  const all = await page.locator(".ag-row").count()
+  await chip(page, "Hébergement").tap()
+  await expect(chip(page, "Hébergement")).toHaveAttribute("aria-pressed", "true")
+  await expect.poll(() => page.locator(".ag-row").count()).toBeLessThan(all)
+  const n = await page.locator(".ag-row").count()
+  expect(n).toBeGreaterThan(0)
+  for (const t of await rowCats(page)) expect(t).toContain("Hébergement")
+})
+test("AC-11 : combiner des categories (ajoute, ne remplace pas)", async ({ page }) => {
+  await ready(page)
+  await chip(page, "Hébergement").tap()
+  await page.waitForTimeout(300)
+  const one = await page.locator(".ag-row").count()
+  await chip(page, "Restauration").tap()
+  await expect.poll(() => page.locator(".ag-row").count()).toBeGreaterThan(one)
+  for (const t of await rowCats(page)) expect(t).toMatch(/Hébergement|Restaurants/)
+})
+test("AC-11 : tout reafficher, en une touche, sans avoir a defaire chaque categorie", async ({ page }) => {
+  await ready(page)
+  const all = await page.locator(".ag-row").count()
+  await chip(page, "Hébergement").tap()
+  await chip(page, "Restauration").tap()
+  await page.getByRole("button", { name: "Effacer les filtres" }).tap()
+  await expect(page.locator(".ag-row")).toHaveCount(all)
+  await expect(page.locator(".ag-chip[aria-pressed=true]")).toHaveCount(0)
+  await expect(page.getByRole("button", { name: "Effacer les filtres" })).toHaveCount(0)
+})
+test("AC-11 : une categorie se retire en retouchant sa pastille", async ({ page }) => {
+  await ready(page)
+  const all = await page.locator(".ag-row").count()
+  await chip(page, "Hébergement").tap()
+  await expect(chip(page, "Hébergement")).toHaveAttribute("aria-pressed", "true")
+  await chip(page, "Hébergement").tap()
+  await expect(page.locator(".ag-row")).toHaveCount(all)
+})
+
+test("AC-11 : \"Voir N lieux\" donne le nombre de lieux de la selection (toute la carte) et cadre la carte dessus", async ({ page }) => {
+  await ready(page)
+  await chip(page, "Hébergement").tap()
+  const see = page.getByRole("button", { name: /^Voir \d+ lieux?$/ })
+  await expect(see).toBeVisible()
+  const n = Number((await see.innerText()).match(/\d+/)![0])
+  expect(n).toBeGreaterThan(0)
+  await see.tap()
+  await page.waitForTimeout(1200)
+  const inView = await page.evaluate(() => (window as any).__map.getBounds().toArray())
+  expect(inView).toBeTruthy()
+  await expect(page.locator(".ag-row")).toHaveCount(n)
+})

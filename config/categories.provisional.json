@@ -1,0 +1,57 @@
+{
+  "_note": "PROVISOIRE : libelles de categories DE et RU ecrits par Youssef, jamais relus par un locuteur. A faire relire par Salma puis par un locuteur. Fusionnes dans config/categories.json au chargement (src/config/categories.ts). Un libelle present dans categories.json l'emporte. Relecture de Salma appliquee (6 dec) : toujours provisoire, a valider par un locuteur.",
+  "labels": {
+    "de": {
+      "hebergement": {
+        "short": "Unterkunft",
+        "full": "Unterkunft"
+      },
+      "restaurants": {
+        "short": "Essen",
+        "full": "Restaurants"
+      },
+      "plages": {
+        "short": "Strand & Freizeit",
+        "full": "Strände und Freizeit"
+      },
+      "culture": {
+        "short": "Kultur",
+        "full": "Kultur und Erbe"
+      },
+      "nature": {
+        "short": "Natur",
+        "full": "Natur und Parks"
+      },
+      "pratique": {
+        "short": "Praktisches",
+        "full": "Praktische Infos"
+      }
+    },
+    "ru": {
+      "hebergement": {
+        "short": "Жильё",
+        "full": "Жильё"
+      },
+      "restaurants": {
+        "short": "Еда",
+        "full": "Еда и рестораны"
+      },
+      "plages": {
+        "short": "Пляжи и отдых",
+        "full": "Пляжи и досуг"
+      },
+      "culture": {
+        "short": "Культура",
+        "full": "Культура и наследие"
+      },
+      "nature": {
+        "short": "Природа",
+        "full": "Природа и парки"
+      },
+      "pratique": {
+        "short": "Полезное",
+        "full": "Полезная информация"
+      }
+    }
+  }
+}

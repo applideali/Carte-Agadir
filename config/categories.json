@@ -1,0 +1,151 @@
+{
+  "_note": "Source unique des categories. PRD v6.2, decision C4 (Propose) : liste proposee jusqu'a la reponse du client ; Sante reste Plus tard (inactive). Couleurs : echantillonnees sur le PRD (restaurants et plages : ecart AA accepte par Ali). Libelles EN, DE, RU, PL, AR provisoires, a valider par un locuteur (DE et RU : fichier a part config/categories.provisional.json). ZGH : pas de libelle, repli sur le francais. Seule la langue sans repli (fr) est obligatoire. Ajouter une categorie = ajouter un objet ici, sans toucher au code.",
+  "categories": [
+    {
+      "id": "hebergement",
+      "order": 1,
+      "active": true,
+      "sourceLabels": [
+        "Hébergement"
+      ],
+      "short": {
+        "fr": "Hébergement",
+        "en": "Stay",
+        "pl": "Noclegi",
+        "ar": "الإقامة"
+      },
+      "full": {
+        "fr": "Hébergement",
+        "en": "Accommodation",
+        "pl": "Noclegi",
+        "ar": "الإقامة"
+      },
+      "color": "#4848a8",
+      "icon": "bed-double"
+    },
+    {
+      "id": "restaurants",
+      "order": 2,
+      "active": true,
+      "sourceLabels": [
+        "Restaurants"
+      ],
+      "short": {
+        "fr": "Restauration",
+        "en": "Food",
+        "pl": "Jedzenie",
+        "ar": "المطاعم"
+      },
+      "full": {
+        "fr": "Restaurants",
+        "en": "Restaurants",
+        "pl": "Restauracje",
+        "ar": "المطاعم"
+      },
+      "color": "#d86028",
+      "icon": "utensils-crossed"
+    },
+    {
+      "id": "plages",
+      "order": 3,
+      "active": true,
+      "sourceLabels": [
+        "Plages et loisirs"
+      ],
+      "short": {
+        "fr": "Plages",
+        "en": "Beaches",
+        "pl": "Plaże",
+        "ar": "الشواطئ"
+      },
+      "full": {
+        "fr": "Plages et loisirs",
+        "en": "Beaches and leisure",
+        "pl": "Plaże i rozrywka",
+        "ar": "الشواطئ والترفيه"
+      },
+      "color": "#1898a8",
+      "icon": "waves"
+    },
+    {
+      "id": "culture",
+      "order": 4,
+      "active": true,
+      "sourceLabels": [
+        "Culture et patrimoine"
+      ],
+      "short": {
+        "fr": "Culture",
+        "en": "Culture",
+        "pl": "Kultura",
+        "ar": "الثقافة"
+      },
+      "full": {
+        "fr": "Culture et patrimoine",
+        "en": "Culture and heritage",
+        "pl": "Kultura i dziedzictwo",
+        "ar": "الثقافة والتراث"
+      },
+      "color": "#883858",
+      "icon": "landmark"
+    },
+    {
+      "id": "nature",
+      "order": 5,
+      "active": true,
+      "sourceLabels": [
+        "Nature et parcs"
+      ],
+      "short": {
+        "fr": "Nature",
+        "en": "Nature",
+        "pl": "Natura",
+        "ar": "الطبيعة"
+      },
+      "full": {
+        "fr": "Nature et parcs",
+        "en": "Nature and parks",
+        "pl": "Natura i parki",
+        "ar": "الطبيعة والمتنزهات"
+      },
+      "color": "#287848",
+      "icon": "tree-pine"
+    },
+    {
+      "id": "pratique",
+      "order": 6,
+      "active": true,
+      "sourceLabels": [
+        "Pratique"
+      ],
+      "short": {
+        "fr": "Pratique",
+        "en": "Practical",
+        "pl": "Praktyczne",
+        "ar": "عملي"
+      },
+      "full": {
+        "fr": "Pratique",
+        "en": "Practical",
+        "pl": "Praktyczne",
+        "ar": "معلومات عملية"
+      },
+      "color": "#385060",
+      "icon": "info"
+    },
+    {
+      "id": "sante",
+      "order": 7,
+      "active": false,
+      "sourceLabels": [
+        "Santé"
+      ],
+      "short": {
+        "fr": "Santé"
+      },
+      "full": {
+        "fr": "Santé"
+      }
+    }
+  ]
+}

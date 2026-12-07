@@ -1,0 +1,22 @@
+---
+import "../styles/global.css"
+import "../styles/app.css"
+import type { Lang } from "../domain/types"
+import { dirOf } from "../domain/rules"
+import { categoryCssVars } from "../domain/categories"
+import { CATEGORY_DEFS } from "../config/categories"
+interface Props { lang: Lang; title: string }
+const { lang, title } = Astro.props
+---
+<!doctype html>
+<html lang={lang} dir={dirOf(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <style set:html={categoryCssVars(CATEGORY_DEFS)}></style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

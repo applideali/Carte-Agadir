@@ -1,0 +1,25 @@
+{
+ "_note": "Zones geographiques (decision d'Ali du 7 dec : import Souss Massa accepte). Chaque lieu porte une zone ; la carte Agadir ne lit que zone=agadir. Rectangles de validation (propose, a confirmer par Ali) : agadir = bbox du fond de carte pmtiles ; souss-massa = rectangle de la region administrative, Tata inclus (Bab Rimal a Foum Zguid est bien en Souss-Massa).",
+ "zones": [
+  {
+   "id": "agadir",
+   "label": "Agadir",
+   "bbox": {
+    "minLat": 30.3,
+    "maxLat": 30.5,
+    "minLng": -9.75,
+    "maxLng": -9.45
+   }
+  },
+  {
+   "id": "souss-massa",
+   "label": "Souss-Massa",
+   "bbox": {
+    "minLat": 28.9,
+    "maxLat": 31.3,
+    "minLng": -10.3,
+    "maxLng": -6.8
+   }
+  }
+ ]
+}

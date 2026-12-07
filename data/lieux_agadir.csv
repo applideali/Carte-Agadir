@@ -1,0 +1,21 @@
+id,nom,nom_ar,categorie,osm_tag,lat,lon,source,url,date_extraction,licence
+1,The View Agadir,,Hébergement,hotel,30.41552,-9.60353,OpenStreetMap node/13181284903,https://www.openstreetmap.org/node/13181284903,2026-12-06,ODbL
+2,Hotel Riu Palace Tikida Agadir,,Hébergement,hotel,30.40796,-9.60039,OpenStreetMap node/13340095663,https://www.openstreetmap.org/node/13340095663,2026-12-06,ODbL
+3,Iberostar Waves Founty Beach,,Hébergement,hotel,30.39673,-9.59723,OpenStreetMap node/13181256276,https://www.openstreetmap.org/node/13181256276,2026-12-06,ODbL
+4,Buddha Bar Agadir,,Restaurants,restaurant,30.41526,-9.60262,OpenStreetMap way/1356875409,https://www.openstreetmap.org/way/1356875409,2026-12-06,ODbL
+5,Café del Mar,كافيه ديل مار,Restaurants,restaurant,30.41602,-9.60499,OpenStreetMap node/4854000822,https://www.openstreetmap.org/node/4854000822,2026-12-06,ODbL
+6,Madina Restaurant,,Restaurants,restaurant,30.40059,-9.57824,OpenStreetMap node/14356376275,https://www.openstreetmap.org/node/14356376275,2026-12-06,ODbL
+7,Café Aslal,مقهى أسلال,Restaurants,cafe,30.40904,-9.56737,OpenStreetMap node/5548562823,https://www.openstreetmap.org/node/5548562823,2026-12-06,ODbL
+8,Café Bouham,مقهى بوهام,Restaurants,cafe,30.394,-9.57313,OpenStreetMap node/4568753294,https://www.openstreetmap.org/node/4568753294,2026-12-06,ODbL
+9,Plage d'Agadir,شاطئ أكادير,Plages et loisirs,beach,30.39761,-9.60718,OpenStreetMap way/386830407,https://www.openstreetmap.org/way/386830407,2026-12-06,ODbL
+10,Agadir Marina,,Plages et loisirs,marina,30.42235,-9.61768,OpenStreetMap node/3350187271,https://www.openstreetmap.org/node/3350187271,2026-12-06,ODbL
+11,Agadir Oufellah,,Culture et patrimoine,viewpoint,30.42914,-9.62508,OpenStreetMap node/3350182889,https://www.openstreetmap.org/node/3350182889,2026-12-06,ODbL
+12,Museum of Amazigh Culture,,Culture et patrimoine,museum,30.41604,-9.59713,OpenStreetMap way/709500538,https://www.openstreetmap.org/way/709500538,2026-12-06,ODbL
+13,La Médina d'Agadir,,Culture et patrimoine,museum,30.37849,-9.57245,OpenStreetMap node/4607803147,https://www.openstreetmap.org/node/4607803147,2026-12-06,ODbL
+14,Souk El Had,,Culture et patrimoine,attraction,30.41251,-9.57975,OpenStreetMap node/6707715845,https://www.openstreetmap.org/node/6707715845,2026-12-06,ODbL
+15,Souk al Hout,سوق السمك المسيرة,Culture et patrimoine,marketplace,30.41515,-9.56774,OpenStreetMap way/135886361,https://www.openstreetmap.org/way/135886361,2026-12-06,ODbL
+16,Jardin Lalla Meriem,,Nature et parcs,park,30.41298,-9.58658,OpenStreetMap way/140183354,https://www.openstreetmap.org/way/140183354,2026-12-06,ODbL
+17,Jardin Ibn Zaïdoun,,Nature et parcs,park,30.41918,-9.59275,OpenStreetMap way/90838448,https://www.openstreetmap.org/way/90838448,2026-12-06,ODbL
+18,CrocoParc,,Plages et loisirs,zoo,30.38945,-9.484,OpenStreetMap way/412929197,https://www.openstreetmap.org/way/412929197,2026-12-06,ODbL
+19,Dinosaur's Footprints ANZA,,Nature et parcs,attraction,30.44613,-9.66103,OpenStreetMap node/12466883805,https://www.openstreetmap.org/node/12466883805,2026-12-06,ODbL
+20,Jardin Talborjt,,Nature et parcs,park,30.42024,-9.58883,OpenStreetMap way/173937670,https://www.openstreetmap.org/way/173937670,2026-12-06,ODbL

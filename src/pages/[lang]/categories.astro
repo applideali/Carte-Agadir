@@ -1,0 +1,45 @@
+---
+import BottomNav from "../../components/BottomNav.astro"
+import type { Lang } from "../../domain/types"
+import { LANGS } from "../../config/languages"
+import { categoryLabel } from "../../domain/categories"
+import { jsonPlaceRepository } from "../../adapters/jsonPlaces"
+import { ACTIVE_CATEGORIES, CATEGORY_DEFS } from "../../config/categories"
+import Base from "../../layouts/Base.astro"
+import { CategoryDot } from "../../islands/categoryIcons"
+import { t } from "../../i18n"
+import { countByCategory } from "../../usecases/places"
+
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })) }
+const lang = Astro.params.lang as Lang
+const counts = await countByCategory(jsonPlaceRepository, CATEGORY_DEFS)
+---
+<Base lang={lang} title={`${t(lang, "chooseCategory")} · ${t(lang, "appName")}`}>
+  <main class="t0">
+    <div class="t0-wrap">
+      <h1>{t(lang, "door3")}</h1>
+      <p class="t0-sub">{t(lang, "chooseCategorySub")}</p>
+      <ul class="t0-grid">
+        {ACTIVE_CATEGORIES.map((d) => (
+          <li>
+            {(counts[d.id] ?? 0) > 0 ? (
+              <a class="t0-card" href={`/${lang}/?cat=${d.id}`}>
+                <CategoryDot id={d.id} icon={d.icon as string} size={32} />
+                <b>{categoryLabel(d, "full", lang)}</b>
+                <span>{t(lang, "places", { n: counts[d.id] ?? 0 })}</span>
+              </a>
+            ) : (
+              <div class="t0-card" aria-disabled="true">
+                <CategoryDot id={d.id} icon={d.icon as string} size={32} />
+                <b>{categoryLabel(d, "full", lang)}</b>
+                <span>{t(lang, "places", { n: counts[d.id] ?? 0 })}</span>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+      <a class="t0-all" href={`/${lang}/`}>{t(lang, "seeAll")}</a>
+    </div>
+  </main>
+  <BottomNav lang={lang} active="explore" />
+</Base>

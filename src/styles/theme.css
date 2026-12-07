@@ -1,0 +1,54 @@
+/* FICHIER DE THEME UNIQUE. Toutes les couleurs de l'application viennent d'ici.
+   Valeurs PROVISOIRES relevees sur les pages du PRD v6.2 (charte client non recue, decision C2).
+   Les couleurs de categorie sont "Propose" au PRD (decision C4). */
+:root {
+  /* marque */
+  --brand: #0c3c4c;
+  --brand-foreground: #ffffff;
+  --moment-arrive: #b05438;
+  --moment-trouve: #0c3c4c;
+  --moment-decide: #885c0c;
+  --moment-part: #b05438;
+  --moment-garde: #1c5830;
+  /* surfaces */
+  --surface: #ffffff;
+  --surface-muted: #e8ecf0;
+  --surface-warm: #f8f4e8;
+  --on-color: #ffffff;
+  --shadow: rgb(16 24 28 / 0.22);
+  --text: #10181c;
+  --text-muted: #5c6870;
+  --line: #dce0e4;
+  --ok: #1c5830;
+  --ok-bg: #e4f0e8;
+  --warn-bg: #fce8c8;
+  --warn-text: #885c0c;
+  --danger: #b84018;
+  /* fond de carte de secours (mer, terre) */
+  --map-sea: #a8d0dc;
+  --map-land: #e0dcc8;
+  /* clusters : gris ardoise du PRD T1 */
+  --cluster: #3c4850;
+  /* couleurs --cat-<id> : injectees depuis config/categories.json (Base.astro) */
+
+  /* jetons shadcn mappes sur la charte */
+  --background: var(--surface);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--surface-muted);
+  --accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
+  --radius: 0.875rem;
+}

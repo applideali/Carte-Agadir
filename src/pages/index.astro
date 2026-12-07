@@ -1,0 +1,16 @@
+---
+import { DEFAULT_LANG, LANGS } from "../config/languages"
+import { LANG_STORAGE_KEY } from "../adapters/localLanguage"
+import { pickLangScript } from "../lib/langScript"
+const script = pickLangScript(LANGS, DEFAULT_LANG, LANG_STORAGE_KEY) + 'location.replace("/"+picked+"/")'
+---
+<!doctype html>
+<html lang={DEFAULT_LANG}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=/${DEFAULT_LANG}/`} />
+    <title>Carte du Grand Agadir</title>
+    <script is:inline set:html={script}></script>
+  </head>
+  <body></body>
+</html>
