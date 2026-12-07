@@ -49,6 +49,16 @@ describe("F3.12 / AC-32 : champs propres a la categorie sur la fiche (mapping co
     expect(svc?.text).not.toContain("piscine") // libelles i18n, pas la cle de donnee
   })
 
+  it("arbitrage d'Ali du 7 dec (delegue a la bonne pratique) : 5 services max, '+ X autres' au-dela, donnees conservees", () => {
+    const many = { ...hotel, services: ["piscine", "spa", "conferences", "restaurants", "sport", "piscine", "spa"] } as unknown as Place
+    const rows = ficheCategoryFields(many, "fr" as Lang, langs as unknown as readonly Lang[], def)
+    const svc = rows.find((r) => r.field === "services")!
+    expect(svc.text).toContain("+ 2 autres")
+    expect(svc.text.split("·")).toHaveLength(6) // 5 services + le compteur
+    const five = { ...hotel, services: ["piscine", "spa", "conferences", "restaurants", "sport"] } as unknown as Place
+    expect(ficheCategoryFields(five, "fr" as Lang, langs as unknown as readonly Lang[], def).find((r) => r.field === "services")!.text).not.toContain("autres")
+  })
+
   it("aucun repli silencieux : un champ sans texte dans la langue n'est pas affiche", () => {
     const rows = ficheCategoryFields(hotel, "de" as Lang, langs as unknown as readonly Lang[], def)
     expect(rows.find((r) => r.field === "capacity")).toBeUndefined()

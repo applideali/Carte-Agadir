@@ -129,5 +129,10 @@
   "fieldServices": "Services",
   "linkCopied": "Lien copié",
   "zoomIn": "Agrandir",
-  "zoomOut": "Réduire"
+  "zoomOut": "Réduire",
+  "myFavorites": "Mes favoris",
+  "favoritesEmptyTitle": "Aucun favori",
+  "favoritesEmptyText": "Touchez le cœur sur une fiche pour garder un lieu ici, sans compte.",
+  "seeOnMap": "Voir sur la carte",
+  "moreOthers": "+ {n} autres"
 }

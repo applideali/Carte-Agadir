@@ -148,5 +148,10 @@
   "fieldServices": "الخدمات",
   "linkCopied": "تم نسخ الرابط",
   "zoomIn": "تكبير",
-  "zoomOut": "تصغير"
+  "zoomOut": "تصغير",
+  "myFavorites": "مفضلاتي",
+  "favoritesEmptyTitle": "لا مفضلات",
+  "favoritesEmptyText": "المس القلب في صفحة المكان لحفظه هنا، دون حساب.",
+  "seeOnMap": "عرض على الخريطة",
+  "moreOthers": "+ {n} أخرى"
 }

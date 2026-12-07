@@ -9,6 +9,9 @@ import { pick } from "../domain/text"
 import { t, type MessageKey } from "../i18n"
 import { serviceLabels } from "./serviceLabels"
 
+/** Nombre de services affiches avant "+ X autres" (arbitrage Ali du 7 dec 2026, delegue : "faites ce qui est le mieux"). */
+export const SERVICES_MAX = 5
+
 export interface FicheField {
   field: string
   label: string
@@ -37,7 +40,14 @@ const FORMATTERS: Record<string, { labelKey: MessageKey; format: Formatter }> = 
   },
   services: {
     labelKey: "fieldServices" as MessageKey,
-    format: (p, lang) => (p.services?.length ? serviceLabels(p.services, lang).join(" · ") : null),
+    // Arbitrage d'Ali du 7 dec 2026 (delegue : "faites ce qui est le mieux") : 5 premiers services + "+ X autres".
+    format: (p, lang) => {
+      if (!p.services?.length) return null
+      const labels = serviceLabels(p.services, lang)
+      const shown = labels.slice(0, SERVICES_MAX)
+      if (labels.length > SERVICES_MAX) shown.push(t(lang, "moreOthers" as MessageKey, { n: labels.length - SERVICES_MAX }))
+      return shown.join(" · ")
+    },
   },
 }
 

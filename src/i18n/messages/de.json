@@ -129,5 +129,10 @@
   "fieldServices": "Ausstattung",
   "linkCopied": "Link kopiert",
   "zoomIn": "Vergrößern",
-  "zoomOut": "Verkleinern"
+  "zoomOut": "Verkleinern",
+  "myFavorites": "Meine Favoriten",
+  "favoritesEmptyTitle": "Keine Favoriten",
+  "favoritesEmptyText": "Tippen Sie auf das Herz auf einer Ortsseite, um den Ort hier zu speichern, ganz ohne Konto.",
+  "seeOnMap": "Auf der Karte ansehen",
+  "moreOthers": "+ {n} weitere"
 }

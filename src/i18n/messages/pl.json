@@ -135,5 +135,10 @@
   "fieldServices": "Udogodnienia",
   "linkCopied": "Link skopiowany",
   "zoomIn": "Powiększ",
-  "zoomOut": "Pomniejsz"
+  "zoomOut": "Pomniejsz",
+  "myFavorites": "Moje ulubione",
+  "favoritesEmptyTitle": "Brak ulubionych",
+  "favoritesEmptyText": "Dotknij serca na stronie miejsca, aby zachować je tutaj, bez konta.",
+  "seeOnMap": "Zobacz na mapie",
+  "moreOthers": "+ {n} więcej"
 }

@@ -3,12 +3,12 @@ import { Ellipsis, MapPin, Star } from "lucide-react"
 import { HeartIcon } from "../islands/HeartToggle"
 import type { Lang } from "../domain/types"
 import { t } from "../i18n"
-interface Props { lang: Lang; active?: "map" | "explore" | "more" }
+interface Props { lang: Lang; active?: "map" | "explore" | "favorites" | "more" }
 const { lang, active = "map" } = Astro.props
 ---
 <nav class="ag-nav" aria-label={t(lang, "appName")}>
   <a href={`/${lang}/`} aria-current={active === "map" ? "page" : undefined}><MapPin size={22} aria-hidden="true" />{t(lang, "tabMap")}</a>
   <a href={`/${lang}/explorer/`} aria-current={active === "explore" ? "page" : undefined}><Star size={22} aria-hidden="true" />{t(lang, "tabExplore")}</a>
-  <span aria-disabled="true"><HeartIcon />{t(lang, "tabFavorites")}</span>
+  <a href={`/${lang}/favoris/`} aria-current={active === "favorites" ? "page" : undefined}><HeartIcon />{t(lang, "tabFavorites")}</a>
   <a href={`/${lang}/plus/`} aria-current={active === "more" ? "page" : undefined}><Ellipsis size={22} aria-hidden="true" />{t(lang, "tabMore")}</a>
 </nav>

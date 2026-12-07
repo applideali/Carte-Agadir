@@ -135,5 +135,10 @@
   "fieldServices": "Удобства",
   "linkCopied": "Ссылка скопирована",
   "zoomIn": "Увеличить",
-  "zoomOut": "Уменьшить"
+  "zoomOut": "Уменьшить",
+  "myFavorites": "Мои избранные",
+  "favoritesEmptyTitle": "Нет избранных",
+  "favoritesEmptyText": "Нажмите на сердце на странице места, чтобы сохранить его здесь, без аккаунта.",
+  "seeOnMap": "Показать на карте",
+  "moreOthers": "+ ещё {n}"
 }

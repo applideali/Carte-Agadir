@@ -129,5 +129,10 @@
   "fieldServices": "Amenities",
   "linkCopied": "Link copied",
   "zoomIn": "Zoom in",
-  "zoomOut": "Zoom out"
+  "zoomOut": "Zoom out",
+  "myFavorites": "My favourites",
+  "favoritesEmptyTitle": "No favourites",
+  "favoritesEmptyText": "Tap the heart on a place page to keep it here, no account needed.",
+  "seeOnMap": "See on the map",
+  "moreOthers": "+ {n} more"
 }
