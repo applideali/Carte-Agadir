@@ -25,6 +25,8 @@ export default defineConfig({
     manifest: {
       name: 'Carte Agadir',
       short_name: 'Agadir',
+      id: '/',
+      lang: 'fr',
       start_url: '/',
       display: 'standalone',
       background_color: PWA_BACKGROUND_COLOR,
