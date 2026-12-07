@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest"
 import { jsonPlaceRepository } from "../adapters/jsonPlaces"
 import { ACTIVE_CATEGORIES } from "../config/categories"
 import { categoryLabel } from "./categories"
-import { SEARCH_MAX_PLACES, SEARCH_MIN_CHARS, SEARCH_RESPONSE_MS, searchSuggestions, toSearchable, type SearchCategory } from "./search"
+import { SEARCH_MAX_PLACES, SEARCH_MIN_CHARS, searchSuggestions, type SearchCategory } from "./search"
+import { toSearchable } from "../lib/searchable"
+
+/** PRD T2 : suggestions en 500 ms (statut Propose). Budget du test, pas une regle du domaine. */
+const SEARCH_RESPONSE_MS = 500
 import type { Place } from "./types"
 
 const p = (id: string, latin: string, extra: Partial<Place> = {}): Place => ({ id, category: "plages", name: { latin }, lat: 30.4, lng: -9.6, photos: [], example: false, ...extra })

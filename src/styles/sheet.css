@@ -1,0 +1,14 @@
+/* feuille du bas, un seul bloc (compteur de zone ou apercu) */
+.ag-sheet { z-index: 4; position: absolute; inset-inline: 0; bottom: var(--nav-h); background: var(--surface); border-start-start-radius: 20px; border-start-end-radius: 20px; box-shadow: 0 -2px 14px var(--shadow); padding: 8px 16px 16px; }
+.ag-grip { display: block; width: 36px; height: 4px; margin: 0 auto 12px; border-radius: 4px; background: var(--line); }
+.ag-zone { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; }
+.ag-zone-title { margin: 0; font-weight: 700; font-size: 16px; }
+.ag-zone-hint { margin: 4px 0 0; color: var(--text-muted); font-size: 14px; }
+.ag-listbtn { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding-inline: 16px; border-radius: 999px; background: var(--surface-warm); color: var(--text); font-weight: 700; font-size: 14px; }
+.ag-preview { display: flex; flex-direction: column; gap: 14px; }
+.ag-thumb { object-fit: cover; display: grid; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 12px; background: var(--surface-muted); color: var(--text-muted); }
+.ag-preview-name { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.ag-preview-cat { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: 14px; font-weight: 700; color: var(--text); }
+.ag-dot { display: inline-block; width: 12px; height: 12px; border-radius: 999px; }
+.ag-preview-line { margin: 4px 0 0; font-size: 14px; color: var(--text-muted); }
+.ag-cta { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 14px; background: var(--brand); color: var(--brand-foreground); font-weight: 700; font-size: 16px; text-decoration: none; }

@@ -1,6 +1,6 @@
 import { Navigation } from "lucide-react"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "../components/ui/drawer"
-import { directionsLinks } from "../usecases/places"
+import { directionsLinks } from "../usecases/directions"
 
 interface Props { lat: number; lng: number; label: string; chooseApp: string; appSystem: string }
 

@@ -1,0 +1,2 @@
+/* Selecteur a 7 langues : la liste defile si l'ecran est bas */
+.ag-langpop { max-height: calc(100dvh - 140px); overflow-y: auto; overscroll-behavior: contain; }

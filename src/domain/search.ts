@@ -1,10 +1,8 @@
-import { normalize } from "./rules"
-import type { Lang, Place } from "./types"
+import { normalize } from "./text"
+import type { Lang } from "./types"
 
 /** PRD T2 / AC-06 : suggestions apres 3 caracteres (statut "Propose" : valeur du PRD, a valider). */
 export const SEARCH_MIN_CHARS = 3
-/** PRD T2 : suggestions en 500 ms (statut Propose). Delai attendu, utilise par les tests. */
-export const SEARCH_RESPONSE_MS = 500
 /** Plafond de lieux proposes : valeur de travail (non precisee au PRD). */
 export const SEARCH_MAX_PLACES = 6
 
@@ -16,10 +14,6 @@ export type Suggestion =
 
 /** Forme minimale d'un lieu cherchable : l'ecran n'a pas besoin du Place complet (ISP). */
 export interface Searchable { id: string; category: string; label: string; names: string[]; address?: string }
-export function toSearchable(p: Place, lang: Lang, nameOf: (p: Place, lang: Lang) => string): Searchable {
-  const address = p.address?.[lang] ?? p.address?.fr
-  return { id: p.id, category: p.category, label: nameOf(p, lang), names: Object.values(p.name).filter((x): x is string => !!x), ...(address ? { address } : {}) }
-}
 
 export interface SearchInput {
   places: Searchable[]

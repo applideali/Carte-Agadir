@@ -13,9 +13,6 @@ const icons: Record<string, LucideIcon> = {
 export function registerIcon(name: string, icon: LucideIcon): void {
   icons[name] = icon
 }
-export function iconNames(): string[] {
-  return Object.keys(icons)
-}
 export function iconComponent(name: string): LucideIcon {
   const i = icons[name]
   if (!i) throw new Error(`icone inconnue "${name}"`)

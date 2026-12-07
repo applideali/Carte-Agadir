@@ -1,5 +1,5 @@
-import { formatDistance } from "../domain/rules"
-import type { MapLabels, MapPlace } from "./MapScreen"
+import { formatDistance } from "../lib/format"
+import type { MapLabels, MapPlace } from "../lib/mapContract"
 import HeartToggle from "./HeartToggle"
 import PlaceName from "./PlaceName"
 import PlaceThumb from "./PlaceThumb"

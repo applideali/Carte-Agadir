@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest"
 import raw from "../../data/lieux_agadir.json"
 import { parseRows, type Row } from "./jsonPlaces"
-import { parseDocs, sanityPlaceRepository, rowsToDocs, SANITY_CONFIG, type SanityDoc, type FetchLike } from "./sanityPlaces"
+import { SANITY_CONFIG } from "./sanity/config"
+import type { SanityDoc } from "./sanity/doc"
+import { parseDocs } from "./sanity/parse"
+import { sanityPlaceRepository, type FetchLike } from "./sanity/repository"
+import { rowsToDocs } from "./sanity/serialize"
+import { serviceLabels } from "../lib/serviceLabels"
 import type { Place } from "../domain/types"
 
 /** Reponses simulees : une seule vraie requete sert de preuve de connexion, hors tests. */
@@ -65,12 +70,13 @@ describe("contrat commun fichier/Sanity", () => {
     expect(seen).toContain('_type == "place" && zone == "agadir" && defined(location)')
     expect(seen).not.toContain("email")
   })
-  it("services en identifiants convertis en texte localise, identifiant inconnu refuse", () => {
+  it("services en identifiants valides, traduits a l'affichage seulement, identifiant inconnu refuse", () => {
     const docs = rowsToDocs(rows)
     docs[0].services = ["piscine", "spa"]
     const places = parseDocs({ result: docs })
-    expect(places[0].services?.map((s) => s.fr)).toEqual(["Piscine", "Spa"])
-    expect(places[0].services?.[0].ar).toBeTruthy()
+    expect(places[0].services).toEqual(["piscine", "spa"])
+    expect(serviceLabels(places[0].services ?? [], "fr")).toEqual(["Piscine", "Spa"])
+    expect(serviceLabels(places[0].services ?? [], "ar")[0]).toBeTruthy()
     const bad = rowsToDocs(rows)
     bad[0].services = ["zzz"]
     expect(() => parseDocs({ result: bad })).toThrow(/service inconnu "zzz"/)

@@ -2,34 +2,20 @@
 // 1 req/s max, un seul fil, User-Agent identifiant, resultats caches (reprend ou il s'est arrete).
 // Liens avec coordonnees visibles = source "lien" ; reponses Nominatim = source "adresse".
 import { readFileSync, writeFileSync, existsSync } from "node:fs"
+import { PATHS } from "./lib/config.mjs"
+import { coordsFromLink } from "./lib/geo.mjs"
 
-const XLSX = "/downloads/Carte Agadir - Localités (source Excel Ali).xlsx"
-const CACHE = "/tmp/geocode-cache.json"
+const CACHE = PATHS.geocodeCache
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {}
 const save = () => writeFileSync(CACHE, JSON.stringify(cache))
 
-// extraction de coordonnees depuis un lien Bing/Google Maps
-function coordsFromLink(u) {
-  if (!u) return null
-  const s = String(u)
-  let m = s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) // google !3d lat !4d lng
-  if (m) return { lat: +m[1], lng: +m[2] }
-  m = s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) // google @lat,lng
-  if (m) return { lat: +m[1], lng: +m[2] }
-  m = s.match(/dir\/\/(-?\d+\.\d+),(-?\d+\.\d+)/) // google dir//lat,lng
-  if (m) return { lat: +m[1], lng: +m[2] }
-  m = s.match(/cp=(-?\d+\.\d+)~(-?\d+\.\d+)/) // bing cp=lat~lng
-  if (m) return { lat: +m[1], lng: +m[2] }
-  m = s.match(/pos=(-?\d+\.\d+)_(-?\d+\.\d+)/) // bing pos=lat_lng
-  if (m) return { lat: +m[1], lng: +m[2] }
-  return null
-}
 
 // lecture de l'Excel sans dependance lourde : on reutilise openpyxl cote python ? non, xlsx npm absent.
 // On lit le JSON prepare par le script python d'extraction.
-const rows = JSON.parse(readFileSync("/tmp/excel-rows.json", "utf8"))
+const rows = JSON.parse(readFileSync(PATHS.excelRows, "utf8"))
 
-const UA = "carte-agadir-seed/0.1 (projet Carte Agadir, Ali Hassan Eddehbi; contact alihassaneddehbi@gmail.com)"
+// User-Agent identifiant, exige par la politique Nominatim ; pas d'email personnel en dur (verdict Hicham) : le depot sert de contact
+const UA = "carte-agadir-seed/0.1 (+https://github.com/applideali/Carte-Agadir)"
 let done = 0, pending = 0
 for (const r of rows) {
   if (cache[r.key] && (cache[r.key].lat != null || (cache[r.key].tries ?? 1) >= 3)) { done++; continue }

@@ -5,8 +5,11 @@ import { LANGUAGES } from "../config/languages"
 import { translate, type Catalog } from "../i18n"
 import { languageOptions } from "../lib/languageOptions"
 import { parseCategories } from "./categories"
-import { LanguageConfigError, makeLanguageSet, parseLanguages, swapLangPath } from "./languages"
-import { bidiSafe, detectLang, dirOf, displayName, nameIsLatinInArabicPage } from "./rules"
+import { LanguageConfigError, makeLanguageSet, parseLanguages } from "./languages"
+import { swapLangPath } from "../lib/languagePaths"
+import { detectLang, dirOf } from "./language"
+import { displayName } from "./text"
+import { bidiSafe, nameIsLatinInArabicPage } from "../lib/bidi"
 
 const he = { code: "he", nativeName: "עברית", shortCode: "HE", dir: "rtl", active: true, default: false, nameField: "he", fallback: "fr" }
 const set = makeLanguageSet(parseLanguages({ languages: [...LANGUAGES.all, he] }))

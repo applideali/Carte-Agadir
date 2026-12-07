@@ -10,50 +10,25 @@
 // Usage : node scripts/import-excel.mjs          (essai a blanc, rapport seul)
 //         SANITY_TOKEN_FILE=/chemin node scripts/import-excel.mjs --write
 import { readFileSync, writeFileSync } from "node:fs"
+import { SANITY as cfg, PATHS } from "./lib/config.mjs"
+import { norm, slug, lev } from "./lib/text.mjs"
+import { distMeters as dist } from "./lib/geo.mjs"
+import { parsePrice } from "./lib/price.mjs"
+import { sanityQuery, mutateOneByOne } from "./lib/sanityClient.mjs"
 
-const cfg = { projectId: "t8syjk0l", dataset: "production", apiVersion: "v2025-02-19" }
-const full = JSON.parse(readFileSync("/tmp/excel-full.json", "utf8"))
-const geo = JSON.parse(readFileSync("/tmp/geocode-cache.json", "utf8"))
+const full = JSON.parse(readFileSync(PATHS.excelFull, "utf8"))
+const geo = JSON.parse(readFileSync(PATHS.geocodeCache, "utf8"))
 const zones = JSON.parse(readFileSync(new URL("../config/zones.json", import.meta.url), "utf8")).zones
 const bbox = Object.fromEntries(zones.map((z) => [z.id, z.bbox]))
 const WRITE = process.argv.includes("--write")
 
-const norm = (s) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "")
-const slug = (s) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
 const sheetSlug = { "Hotels": "hotels", "Hotels Souss Massa": "hotels-souss-massa", "Restaurants": "restaurants" }
 const isLink = (s) => /^https?:/i.test(s ?? "") || /^[\w.]*google\.com\/maps|^[\w.]*bing\.com\/maps/i.test(s ?? "")
 
-function lev(a, b) {
-  const m = a.length, n = b.length
-  if (Math.abs(m - n) > 2) return 3
-  const d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)])
-  for (let j = 1; j <= n; j++) d[0][j] = j
-  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
-    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
-  return d[m][n]
-}
-const dist = (a, b) => {
-  const R = 6371000, rad = Math.PI / 180
-  const dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2
-  return 2 * R * Math.asin(Math.sqrt(h))
-}
 
-function parsePrice(text) {
-  if (!text) return { none: true }
-  const m = String(text).match(/(\d[\d\s\u202f]*[.,]?\d*)\s*(€|eur(?:os?)?|dh(?:s)?|dirhams?|mad)/i)
-  if (!m) return { unreadable: true }
-  const amount = Number(m[1].replace(/[\s\u202f]/g, "").replace(",", "."))
-  if (!Number.isFinite(amount) || amount <= 0) return { unreadable: true }
-  const eur = /€|eur/i.test(m[2])
-  return { priceFrom: { amount, currency: eur ? "EUR" : "MAD", indicative: true } }
-}
 
 // documents existants (lecture publique, tous les champs pour la fusion sans ecrasement)
-const q = encodeURIComponent('*[_type == "place"]')
-const res = await fetch(`https://${cfg.projectId}.api.sanity.io/${cfg.apiVersion}/data/query/${cfg.dataset}?query=${q}`)
-if (!res.ok) { console.error("ECHEC lecture", res.status); process.exit(1) }
-const existing = (await res.json()).result ?? []
+const existing = await sanityQuery(cfg, '*[_type == "place"]')
 const byNormName = new Map()
 for (const d of existing) {
   const latin = (d.name ?? []).find((n) => n._key === "latin")?.value
@@ -167,24 +142,13 @@ for (const r of full) {
   report.importees.push(`${r.sheet} / ${r.nom}`)
 }
 
-writeFileSync("/tmp/import-excel-report.json", JSON.stringify(report, null, 1))
-writeFileSync("/tmp/import-excel.ndjson", ndjson.map((d) => JSON.stringify(d)).join("\n") + "\n")
+writeFileSync(`${PATHS.outDir}/import-excel-report.json`, JSON.stringify(report, null, 1))
+writeFileSync(`${PATHS.outDir}/import-excel.ndjson`, ndjson.map((d) => JSON.stringify(d)).join("\n") + "\n")
 console.log(JSON.stringify(Object.fromEntries(Object.entries(report).map(([k, v]) => [k, v.length]))))
 console.log("mutations:", mutations.length)
 
 if (WRITE) {
-  const token = readFileSync(process.env.SANITY_TOKEN_FILE, "utf8").trim()
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-  for (let i = 0; i < mutations.length; i++) {
-    const res = await fetch(`https://${cfg.projectId}.api.sanity.io/${cfg.apiVersion}/data/mutate/${cfg.dataset}`, {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-      body: JSON.stringify({ mutations: [mutations[i]] }), // 1 mutation par transaction (verdict Hicham, limite officielle 25/s)
-    })
-    const json = await res.json()
-    if (!res.ok) { console.error("ECHEC a la mutation", i, res.status, JSON.stringify(json).slice(0, 400)); process.exit(1) }
-    if (i % 25 === 24) console.log("mutation", i + 1, "/", mutations.length)
-    await sleep(50)
-  }
+  // 1 mutation par transaction (verdict Hicham, limite officielle 25/s)
+  await mutateOneByOne(cfg, mutations, (i, n) => { if (i % 25 === 24) console.log("mutation", i + 1, "/", n) })
   console.log("import ok:", mutations.length, "mutations une a une")
 } else console.log("essai a blanc : rien d'ecrit (relancer avec --write)")

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest"
-import { categoriesFromQuery, showWelcome, showNoResult, containsArabic, bidiSafe, formatDayMonth, isolateLtr, detectLang, dirOf, displayName, nameIsLatinInArabicPage, distanceM, emptyFilters, ficheSections, formatDistance, matchesFilters, normalize, pick, toggleCategory, toggleId, verifiedBadge, walkMinutes } from "./rules"
+import { detectLang, dirOf, showWelcome } from "./language"
+import { displayName, normalize, pick } from "./text"
+import { distanceM, walkMinutes } from "./geo"
+import { ficheSections, verifiedBadge } from "./fiche"
+import { categoriesFromQuery, emptyFilters, matchesFilters, showNoResult, toggleCategory, toggleId } from "./filters"
+import { formatDayMonth, formatDistance } from "../lib/format"
+import { bidiSafe, containsArabic, isolateLtr, nameIsLatinInArabicPage } from "../lib/bidi"
 import type { Place } from "./types"
 
 const base: Place = { id: "p1", category: "hebergement", name: { latin: "Hôtel Atlantique (exemple)", ar: "فندق" }, lat: 30.42, lng: -9.6, photos: [], example: true }

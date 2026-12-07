@@ -1,6 +1,7 @@
 {
   "appName": "Карта Большого Агадира",
   "tabMap": "Карта",
+  "mapRegion": "Карта",
   "tabExplore": "Обзор",
   "tabFavorites": "Избранное",
   "tabMore": "Ещё",

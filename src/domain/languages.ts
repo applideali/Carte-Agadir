@@ -62,10 +62,3 @@ export function makeLanguageSet(defs: LanguageDef[]): LanguageSet {
   return { all: defs, active, codes: active.map((d) => d.code), defaultCode: defs.find((d) => d.default)!.code, get: (c) => active.find((d) => d.code === c) }
 }
 
-/** Remplace la langue dans un chemin : /fr/lieu/x/ -> /ar/lieu/x/. La page courante est gardee. */
-export function swapLangPath(pathname: string, to: string, set: LanguageSet): string {
-  const parts = pathname.split("/")
-  if (parts[1] && set.get(parts[1])) parts[1] = to
-  else parts.splice(1, 0, to)
-  return parts.join("/")
-}

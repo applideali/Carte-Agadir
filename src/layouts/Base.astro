@@ -2,8 +2,8 @@
 import "../styles/global.css"
 import "../styles/app.css"
 import type { Lang } from "../domain/types"
-import { dirOf } from "../domain/rules"
-import { categoryCssVars } from "../domain/categories"
+import { dirOf } from "../domain/language"
+import { categoryCssVars } from "../lib/categoryCss"
 import { CATEGORY_DEFS } from "../config/categories"
 interface Props { lang: Lang; title: string }
 const { lang, title } = Astro.props

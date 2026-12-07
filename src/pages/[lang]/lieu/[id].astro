@@ -2,8 +2,10 @@
 import { Accessibility, ArrowLeft, Bus, Check, Clock, Heart, Image as ImageIcon, Route, Share2, Star } from "lucide-react"
 import BottomNav from "../../../components/BottomNav.astro"
 import { jsonPlaceRepository } from "../../../adapters/jsonPlaces"
-import { DEFAULT_LANG } from "../../../config/languages"
-import { bidiSafe, formatDayMonth, nameIsLatinInArabicPage, pick } from "../../../domain/rules"
+import { DEFAULT_LANG, LANGUAGES } from "../../../config/languages"
+import { bidiSafe, nameIsLatinInArabicPage } from "../../../lib/bidi"
+import { formatDayMonth } from "../../../lib/format"
+import { pick } from "../../../domain/text"
 import type { Lang } from "../../../domain/types"
 import { LANGS } from "../../../config/languages"
 import Base from "../../../layouts/Base.astro"
@@ -17,6 +19,7 @@ import OfflineBanner from "../../../islands/OfflineBanner"
 import { CategoryDot } from "../../../islands/categoryIcons"
 import { getFiche } from "../../../usecases/places"
 import { previewLine } from "../../../lib/mapProps"
+import { statusLine } from "../../../lib/ficheStatus"
 
 export async function getStaticPaths() {
   const all = inActiveCategories(await jsonPlaceRepository.all(), CATEGORY_DEFS)
@@ -30,7 +33,7 @@ const keyLabel = { hours: "hours", price: "price", visitDuration: "visitDuration
 const tags = (p.tags ?? []).map((x) => pick(x, lang)).filter(Boolean) as string[]
 const area = pick(p.area, lang)
 const verified = fiche.verifiedAt ? bidiSafe(formatDayMonth(fiche.verifiedAt), lang) : null
-const statusText = fiche.statusKind === "open" ? [t(lang, "statusOpen"), fiche.statusNote].filter(Boolean).join(" · ") : fiche.statusKind === "closed" ? t(lang, "statusClosed") : null
+const statusText = statusLine(fiche, lang)
 const line = previewLine(p, lang)
 const def = ACTIVE_CATEGORIES.find((d) => d.id === p.category)
 const cat = categoryLabel(def!, "short", lang)
@@ -41,7 +44,7 @@ const photo = fiche.photos[0]
     <div class="fi-wrap">
       <div class={photo?.url ? "fi-hero" : "fi-hero fi-hero-missing"}>
         {photo?.url ? <img class="fi-img" src={photo.url} alt="" /> : <div class="fi-nophoto"><ImageIcon size={28} aria-hidden="true" /><span>{t(lang, "photoMissing")}</span></div>}
-        <a class="fi-roundbtn fi-back" href={`/${lang}/`} aria-label={t(lang, "back")}><ArrowLeft size={22} aria-hidden="true" style={{ transform: lang === "ar" ? "scaleX(-1)" : undefined }} /></a>
+        <a class="fi-roundbtn fi-back" href={`/${lang}/`} aria-label={t(lang, "back")}><ArrowLeft size={22} aria-hidden="true" style={{ transform: LANGUAGES.get(lang)?.dir === "rtl" ? "scaleX(-1)" : undefined }} /></a>
         <span class="fi-roundbtn fi-share" role="button" aria-disabled="true" aria-label={t(lang, "share")}><Share2 size={22} aria-hidden="true" /></span>
         <FavoriteButton client:load id={p.id} keep={t(lang, "keep")} kept={t(lang, "kept")} />
         {photo?.url && <p class="fi-credit"><span dir="ltr">1/{fiche.photos.length}</span> · {photo.credit ? t(lang, "photoCredit", { credit: photo.credit }) : t(lang, "creditMissing")}</p>}

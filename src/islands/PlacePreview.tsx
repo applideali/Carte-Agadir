@@ -1,4 +1,4 @@
-import type { MapLabels, MapPlace } from "./MapScreen"
+import type { MapLabels, MapPlace } from "../lib/mapContract"
 import PlaceName from "./PlaceName"
 import PlaceThumb from "./PlaceThumb"
 

@@ -1,6 +1,8 @@
 import { defineCliConfig } from "sanity/cli"
+// source unique de l'identifiant projet : config/sanity.json
+import sanity from "../config/sanity.json"
 
 export default defineCliConfig({
-  api: { projectId: "t8syjk0l", dataset: "production" },
+  api: { projectId: sanity.projectId, dataset: sanity.dataset },
   studioHost: "carteagadir",
 })

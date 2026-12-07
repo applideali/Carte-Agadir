@@ -1,10 +1,11 @@
-import { displayName, distanceM, ficheSections, matchesFilters, toggleId, verifiedBadge, walkMinutes, type Section } from "../domain/rules"
+import { displayName } from "../domain/text"
+import { distanceM } from "../domain/geo"
+import { ficheSections, verifiedBadge, type Section } from "../domain/fiche"
+import { matchesFilters, toggleId } from "../domain/filters"
+import type { LatLng } from "../domain/mapView"
 import { activeCategories, type CategoryDef } from "../domain/categories"
 import type { Filters, Lang, Place } from "../domain/types"
 import type { FavoritesStore, PlaceRepository } from "./ports"
-
-export { displayName }
-export type LatLng = { lat: number; lng: number }
 
 export interface PlaceRow {
   place: Place
@@ -39,6 +40,8 @@ export interface FicheView {
   verifiedAt: string | null
   sections: Section[]
   photos: { url: string | null; credit: string | null }[]
+  /** Lien 3D du lieu, s'il existe (AC fiche). Sans lui la page ne peut pas l'afficher. */
+  model3d?: { url: string; credit?: string }
   nearby: PlaceRow[]
   /** AC-09 : fiche incomplete = pas de photo et pas de statut. */
   hasPhoto: boolean
@@ -57,6 +60,7 @@ export async function getFiche(repo: PlaceRepository, id: string, lang: Lang, no
     verifiedAt: verifiedBadge(place, now),
     sections: ficheSections(place, lang),
     photos: place.photos,
+    ...(place.model3d ? { model3d: place.model3d } : {}),
     nearby,
     hasPhoto: place.photos.some((p) => p.url),
   }
@@ -71,46 +75,4 @@ export function toggleFavorite(store: FavoritesStore, id: string): string[] {
 export async function favoritePlaces(repo: PlaceRepository, store: FavoritesStore, lang: Lang, origin?: LatLng): Promise<PlaceRow[]> {
   const ids = new Set(store.read())
   return (await repo.all()).filter((p) => ids.has(p.id)).map((place) => ({ place, name: displayName(place, lang), distanceM: origin ? distanceM(origin, place) : null }))
-}
-
-export function walkingLabelMinutes(m: number): number {
-  return walkMinutes(m)
-}
-
-/** Mode de deplacement des liens "Y aller". Vide par defaut (arbitrage Hicham : mode par defaut de chaque application). Une seule constante pour les 3 liens. */
-export const DIRECTIONS_MODE: "" | "walking" = ""
-
-/** AC-12 : "Y aller" ouvre le choix d'application. Liens : cartes du systeme, Google Maps, Waze. Coordonnees avec point decimal (String(), independant de la langue). */
-export function directionsLinks(p: LatLng, mode: "" | "walking" = DIRECTIONS_MODE): { id: "geo" | "google" | "waze"; url: string }[] {
-  const c = `${p.lat},${p.lng}`
-  // Plans : parametre "mode" du format unifie (iOS 18.4+). Google Maps : "travelmode". Waze : aucun parametre de mode documente.
-  return [
-    { id: "geo", url: `https://maps.apple.com/directions?destination=${c}${mode ? `&mode=${mode}` : ""}` },
-    { id: "google", url: `https://www.google.com/maps/dir/?api=1&destination=${c}${mode ? `&travelmode=${mode}` : ""}` },
-    { id: "waze", url: `https://waze.com/ul?ll=${c}&navigate=yes` },
-  ]
-}
-
-export interface Bounds { west: number; south: number; east: number; north: number }
-
-export function inBounds(p: LatLng, b: Bounds): boolean {
-  return p.lat >= b.south && p.lat <= b.north && p.lng >= b.west && p.lng <= b.east
-}
-
-/** AC-07 : la liste suit la zone visible de la carte. Triee par distance a l'origine (position du visiteur, sinon centre de la carte). */
-export function visibleRows<T extends LatLng & { id: string }>(items: T[], b: Bounds, origin: LatLng): { item: T; distanceM: number }[] {
-  return items.filter((p) => inBounds(p, b)).map((item) => ({ item, distanceM: distanceM(origin, item) })).sort((a, c) => a.distanceM - c.distanceM || a.item.id.localeCompare(c.item.id))
-}
-
-/** Zoom de travail pour montrer un lieu touche dans la liste (valeur de travail, non precisee au PRD). */
-export const FOCUS_ZOOM = 14
-
-/** AC-07 : cible de la carte quand on touche un lieu dans la liste : centre sur le lieu, zoom au moins FOCUS_ZOOM (jamais en arriere), plafonne au zoom maximal de la carte. */
-export function focusTarget(place: LatLng, currentZoom: number, maxZoom = 14): { center: [number, number]; zoom: number } {
-  return { center: [place.lng, place.lat], zoom: Math.min(maxZoom, Math.max(currentZoom, FOCUS_ZOOM)) }
-}
-
-/** AC-11 : nombre de lieux d'une selection de categories (toute la carte, pas seulement la zone). Meme regle que la liste (categories vides = toutes). */
-export function countMatching(places: { category: string }[], f: Filters): number {
-  return f.categories.length ? places.filter((p) => f.categories.includes(p.category)).length : places.length
 }

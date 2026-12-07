@@ -7,6 +7,7 @@ import { place } from "./schemaTypes/place"
  *  et des langues de contenu actives, toutes issues de config/languages.json (source unique).
  *  Arbitrage : les champs texte proposent aussi "latin", sans consequence (l'adaptateur ne lit que ce qui est rempli). */
 import languagesRaw from "../config/languages.json"
+import sanity from "../config/sanity.json"
 const langCfg = (languagesRaw as { languages: { code: string; nativeName: string; active: boolean; nameField: string | null }[] }).languages
 const activeLangs = langCfg.filter((l) => l.active)
 const languages = [
@@ -20,8 +21,8 @@ export const contentLanguages = activeLangs.map((l) => ({ id: l.code, title: l.n
 export default defineConfig({
   name: "carte-agadir",
   title: "Carte Agadir",
-  projectId: "t8syjk0l",
-  dataset: "production",
+  projectId: sanity.projectId,
+  dataset: sanity.dataset,
   plugins: [
     structureTool(),
     internationalizedArray({ languages, fieldTypes: ["string"] }),

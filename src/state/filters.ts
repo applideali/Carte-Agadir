@@ -6,7 +6,7 @@
  * Global car : plusieurs parties de l'ecran en dependent. Non memorise entre deux visites (le PRD ne le demande pas).
  */
 import { atom } from "nanostores"
-import { emptyFilters, toggleCategory } from "../domain/rules"
+import { emptyFilters, toggleCategory } from "../domain/filters"
 import type { Filters } from "../domain/types"
 
 export const $filters = atom<Filters>(emptyFilters())

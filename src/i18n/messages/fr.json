@@ -1,6 +1,7 @@
 {
   "appName": "Carte du Grand Agadir",
   "tabMap": "Carte",
+  "mapRegion": "Carte",
   "tabExplore": "Explorer",
   "tabFavorites": "Favoris",
   "tabMore": "Plus",

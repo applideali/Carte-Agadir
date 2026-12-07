@@ -55,7 +55,3 @@ export function categoryLabel(def: CategoryDef, kind: "short" | "full", lang: La
   return def[kind][lang] ?? def[kind].fr ?? def.id
 }
 
-/** Variables CSS --cat-<id> injectees dans le theme depuis la config (ids et couleurs valides par construction). */
-export function categoryCssVars(defs: CategoryDef[]): string {
-  return `:root{${activeCategories(defs).map((d) => `--cat-${d.id}:${d.color};`).join("")}}`
-}

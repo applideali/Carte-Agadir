@@ -1,4 +1,6 @@
 import { defineField, defineType, type Rule } from "sanity"
+// source unique des services : config/services.json (labels d'affichage = messages i18n du front)
+import servicesRaw from "../../config/services.json"
 import categoriesRaw from "../../config/categories.json"
 import zonesRaw from "../../config/zones.json"
 import languagesRaw from "../../config/languages.json"
@@ -98,10 +100,7 @@ export const place = defineType({
         { name: "indicative", title: "Indicatif", type: "boolean", initialValue: true },
       ] }),
     defineField({ name: "services", title: "Services (identifiants)", type: "array", group: "pratique", of: [{ type: "string" }],
-      options: { list: [
-        { value: "piscine", title: "Piscine" }, { value: "spa", title: "Spa" }, { value: "conferences", title: "Salles de conférences" },
-        { value: "restaurants", title: "Restaurants" }, { value: "sport", title: "Salle de sport" },
-      ] },
+      options: { list: (servicesRaw as { services: { id: string; messageKey: string }[] }).services.map((sv) => ({ value: sv.id, title: sv.id })) },
       hidden: ({ document }) => (document as { category?: string })?.category !== "hebergement" }),
     intlText("capacity", "Capacité (ex. chambres)", "pratique"),
     // Restaurants

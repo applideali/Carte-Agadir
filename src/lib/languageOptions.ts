@@ -1,5 +1,5 @@
 import type { LanguageSet } from "../domain/languages"
-import { swapLangPath } from "../domain/languages"
+import { swapLangPath } from "./languagePaths"
 
 export interface LanguageOption { code: string; nativeName: string; shortCode: string; href: string; current: boolean }
 

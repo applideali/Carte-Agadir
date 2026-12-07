@@ -31,7 +31,7 @@ export interface Place {
   accessibility?: Localized
   howToGet?: Localized
   tags?: Localized[]
-  services?: Localized[]
+  services?: string[]
   capacity?: Localized
   cuisine?: Localized
   address?: Localized

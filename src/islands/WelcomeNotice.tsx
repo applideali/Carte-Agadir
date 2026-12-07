@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { localLanguage } from "../adapters/localLanguage"
-import { showWelcome } from "../domain/rules"
+import { showWelcome } from "../domain/language"
 
 /** Ecran A2 du PRD : "Bienvenue. Langue detectee : ... touchez FR en haut pour changer." Lecture seule : rien n'est ecrit ici (le choix est garde seulement par une action de l'utilisateur). Lu apres le montage (hydratation). */
 export default function WelcomeNotice({ text, lang }: { text: string; lang: string }) {

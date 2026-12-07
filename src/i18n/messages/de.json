@@ -1,6 +1,7 @@
 {
   "appName": "Karte von Groß-Agadir",
   "tabMap": "Karte",
+  "mapRegion": "Karte",
   "tabExplore": "Entdecken",
   "tabFavorites": "Favoriten",
   "tabMore": "Mehr",

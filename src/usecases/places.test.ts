@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest"
 import { parseRows } from "../adapters/jsonPlaces"
 import raw from "../../data/lieux_agadir.json"
-import { emptyFilters, toggleCategory } from "../domain/rules"
+import { emptyFilters, toggleCategory } from "../domain/filters"
 import type { Place } from "../domain/types"
 import type { FavoritesStore, PlaceRepository } from "./ports"
 import { CATEGORY_DEFS } from "../config/categories"
-import { countMatching, focusTarget, inBounds, visibleRows, countByCategory, directionsLinks, favoritePlaces, getFiche, listPlaces, toggleFavorite } from "./places"
+import { countByCategory, favoritePlaces, getFiche, listPlaces, toggleFavorite } from "./places"
+import { directionsLinks } from "./directions"
+import { countMatching, focusTarget, inBounds, visibleRows } from "../domain/mapView"
 
 const full: Place = { id: "full", category: "plages", name: { latin: "Plage test" }, lat: 30.4155, lng: -9.615, photos: [], example: true, status: { kind: "open", note: { fr: "accès libre" } }, hours: { fr: "Ouvert" }, price: { fr: "Gratuit" }, verifiedAt: "2026-12-02" }
 const repo: PlaceRepository = { all: async () => [...parseRows(raw), full] }
@@ -46,6 +48,13 @@ describe("cas d'usage", () => {
     const f = await getFiche(repo, "full", "fr", now)
     expect(f?.verifiedAt).toBe("2026-12-02")
     expect(f?.sections.map((s) => s.key)).toEqual(["hours", "price"])
+  })
+  it("fiche : le modele 3D du lieu survit dans le view model", async () => {
+    const repo3d: PlaceRepository = { all: async () => [{ ...full, id: "m3d", model3d: { url: "/m.glb", credit: "B" } }] }
+    const f = await getFiche(repo3d, "m3d", "fr", now)
+    expect(f?.model3d).toEqual({ url: "/m.glb", credit: "B" })
+    const sans = await getFiche(repo, "full", "fr", now)
+    expect(sans?.model3d).toBeUndefined()
   })
   it("fiche d'un lieu OSM : horaires non communiques seulement, pas de photo", async () => {
     const f = await getFiche(repo, "osm-1", "fr", now)

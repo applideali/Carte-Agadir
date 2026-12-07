@@ -1,0 +1,16 @@
+/* barre du bas */
+.ag-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); height: var(--nav-h); padding-bottom: env(safe-area-inset-bottom); background: var(--surface); border-block-start: 1px solid var(--line); }
+.ag-nav a, .ag-nav span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: var(--tap); font-size: 12px; color: var(--text-muted); text-decoration: none; }
+.ag-nav [aria-current="page"] { color: var(--brand); font-weight: 700; }
+.ag-nav [aria-disabled="true"] { opacity: 0.85; }
+
+/* tablette et ordinateur : panneau a cote de la carte */
+@media (min-width: 768px) {
+  .ag-app .ag-map, .ag-top, .ag-locate, .ag-attrib { inset-inline-start: var(--panel-w); }
+  .ag-top { inset-inline-start: var(--panel-w); }
+  .ag-locate { inset-inline-start: auto; inset-inline-end: 12px; bottom: 24px; }
+  .ag-attrib { inset-inline-start: calc(var(--panel-w) + 8px); bottom: 6px; }
+  .ag-sheet { inset-inline-end: auto; width: var(--panel-w); top: 0; bottom: var(--nav-h); border-radius: 0; box-shadow: 2px 0 14px var(--shadow); padding-top: 24px; }
+  .ag-grip { display: none; }
+  .ag-nav { inset-inline-end: auto; width: var(--panel-w); }
+}

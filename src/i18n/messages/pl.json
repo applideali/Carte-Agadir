@@ -1,6 +1,7 @@
 {
   "appName": "Mapa Wielkiego Agadiru",
   "tabMap": "Mapa",
+  "mapRegion": "Mapa",
   "tabExplore": "Odkrywaj",
   "tabFavorites": "Ulubione",
   "tabMore": "Więcej",

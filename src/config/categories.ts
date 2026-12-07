@@ -2,7 +2,7 @@ import base from "../../config/categories.json"
 import provisional from "../../config/categories.provisional.json"
 import { activeCategories, parseCategories } from "../domain/categories"
 import { LANGUAGES } from "./languages"
-import { iconNames } from "../islands/iconRegistry"
+import { iconNames } from "./iconNames"
 
 /** Libelles provisoires (fichier a part) fusionnes sous ceux de categories.json. */
 const raw = {
