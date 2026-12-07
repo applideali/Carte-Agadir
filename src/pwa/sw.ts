@@ -8,6 +8,7 @@ import { RangeRequestsPlugin } from "workbox-range-requests"
 import { NavigationRoute, registerRoute } from "workbox-routing"
 import { CacheFirst, NetworkFirst } from "workbox-strategies"
 import { langHomePath } from "./langFallback"
+import { CACHE_POLICY } from "./cachePolicy"
 import { MAP_OFFLINE, MAP_VERSION, isMapArchiveRequest, mapCacheName, purgeOutdatedMapCaches } from "./mapCache"
 
 /** Portee minimale du worker (la lib "webworker" entre en conflit avec "dom" dans ce projet). */
@@ -30,9 +31,10 @@ clientsClaim()
  *  sinon la page d'accueil de sa langue en cache. /q/ exclu : les liens courts
  *  doivent toujours passer par le reseau (redirection gerable cote serveur). */
 const pages = new NetworkFirst({
-  cacheName: "pages-v1",
+  cacheName: CACHE_POLICY.pages.cacheName,
   networkTimeoutSeconds: 3,
   plugins: [
+    new ExpirationPlugin({ maxEntries: CACHE_POLICY.pages.maxEntries, maxAgeSeconds: CACHE_POLICY.pages.maxAgeSeconds }),
     {
       handlerDidError: async ({ request }) => {
         const accueil = langHomePath(new URL(request.url).pathname)
@@ -47,13 +49,13 @@ registerRoute(new NavigationRoute(pages, { denylist: [/^\/q\//] }))
 /** Glyphes de la carte : a la demande, cache d'abord, 60 entrees au plus. */
 registerRoute(
   ({ url }) => url.origin === self.location.origin && url.pathname.startsWith("/map-assets/fonts/"),
-  new CacheFirst({ cacheName: "glyphes-v1", plugins: [new ExpirationPlugin({ maxEntries: 60 })] })
+  new CacheFirst({ cacheName: CACHE_POLICY.glyphes.cacheName, plugins: [new ExpirationPlugin({ maxEntries: CACHE_POLICY.glyphes.maxEntries })] })
 )
 
 /** Polices woff2 de /_astro/ (arabe, tifinagh) : a la demande, pas au precache. */
 registerRoute(
   ({ url }) => url.origin === self.location.origin && url.pathname.startsWith("/_astro/") && url.pathname.endsWith(".woff2"),
-  new CacheFirst({ cacheName: "polices-v1", plugins: [new ExpirationPlugin({ maxEntries: 10 })] })
+  new CacheFirst({ cacheName: CACHE_POLICY.polices.cacheName, plugins: [new ExpirationPlugin({ maxEntries: CACHE_POLICY.polices.maxEntries })] })
 )
 
 /** Carte hors ligne : desactive par defaut (MAP_OFFLINE). Quand actif : archive

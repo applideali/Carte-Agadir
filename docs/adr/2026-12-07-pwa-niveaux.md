@@ -12,7 +12,7 @@ Les visiteurs ouvrent la carte sur mobile, souvent avec un reseau faible (QR imp
 
 ## Decision
 Niveau 1 livre et actif. Le code du niveau 2 (telechargement complet, cache versionne, route Range) est ecrit mais desactive par MAP_OFFLINE = false. Aucun element visible n'est ajoute : pas de bouton, pas de message avion, pas d'aide a l'installation, pas de telechargement automatique. Ces choix visibles sont reserves a Ali.
-Correction a une formulation anterieure : "les tuiles deja consultees hors ligne" est impossible, car les reponses 206 (Range) ne sont pas cachables (voir ADR cache de la carte).
+Correction sur les 206 (Niveau 1 revu) : "les tuiles deja consultees hors ligne" est impossible, car les reponses 206 (Range) ne sont pas cachables (voir ADR cache de la carte). Le Niveau 1 ne promet donc plus aucune tuile consultee : il couvre la coque, les sprites, les polices, les pages visitees.
 
 ## Consequences
 - Hors ligne au niveau 1 : l'application demarre, les pages visitees s'ouvrent, la carte n'a pas de fond tant que le niveau 2 n'est pas active.
