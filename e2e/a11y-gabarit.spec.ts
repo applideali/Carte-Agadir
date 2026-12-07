@@ -60,3 +60,15 @@ test("U-17 : cibles tactiles d'au moins 44 px dans le panneau Recents", async ({
   const small = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".ag-suggest-item")].map((e) => ({ c: e.className, w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height })).filter((r) => r.w > 0 && (r.w < 44 || r.h < 44)))
   expect(small).toEqual([])
 })
+
+/** U-07 : sur Plus, le texte de l'etat vide Favoris part du meme bord que le titre de section au-dessus. */
+test("U-07 : sur Plus, l'etat vide Favoris aligne sur le titre de section, fr et ar", async ({ page }) => {
+  for (const l of ["fr", "ar"] as const) {
+    await page.goto(`/${l}/plus/`)
+    await expect(page.locator(".pl-clear-empty")).toBeVisible()
+    const h2 = await page.locator(".pl h2").last().evaluate((el) => { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(); return { x: b.x, right: b.x + b.width } })
+    const empty = await page.locator(".pl-clear-empty").evaluate((el) => { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(); return { x: b.x, right: b.x + b.width } })
+    if (l === "ar") expect(Math.abs(h2.right - empty.right)).toBeLessThanOrEqual(1)
+    else expect(Math.abs(h2.x - empty.x)).toBeLessThanOrEqual(1)
+  }
+})

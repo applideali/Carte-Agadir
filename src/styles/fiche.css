@@ -59,4 +59,4 @@
 
 /* F4.5 : reglages, retirer ses favoris */
 .pl-clear { padding: 8px 16px; }
-.pl-clear-empty { color: var(--text-muted); }
+.pl-clear-empty { color: var(--text-muted); padding: 0; }
