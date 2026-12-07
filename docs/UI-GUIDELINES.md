@@ -93,3 +93,16 @@ Principe : une règle chiffrée n'est pas écrite comme si le code la respectait
 Pour chaque écran touché, captures 390 px FR puis AR (768 px si la disposition change). Par ligne : conforme, défaut (capture annotée), non vu, ou exception citée.
 1. Espacements et échelle (U-01 à U-06). 2. Alignements (U-07 à U-11). 3. Texte, bords, zoom 200 %, zones sûres (U-12 à U-16, U-40, U-41). 4. Cibles tactiles et états désactivés (U-17 à U-20). 5. Contraste, focus, couleur seule (U-21 à U-26). 6. Miroir arabe, lang/dir (U-27 à U-31, U-43). 7. Typographie (U-32 à U-36). 8. États et animations (U-37 à U-39). 9. Feuilles, z-index, ombres, images, aria-live (U-44 à U-48).
 Une revue dont les captures n'ont pas été regardées est marquée "non faite", jamais "conforme".
+
+## Annexe A, mesures de Youssef (7 dec 2026, apres le premier lot de migration)
+- U-36 capitales : 2 occurrences confirmees (legend.css "Légende", search.css "RÉCENTS"), retirees dans ce lot. Reste 0.
+- U-28 left/right physiques : 2 occurrences (fiche.css .gal-full-bar, left:0 + right:0), remplacees par inset-inline: 0. Reste 0. Usages logiques : 38.
+- U-23 couleurs en dur hors theme.css : 4 (fiche.css : rgba(0,0,0,.92), rgba(255,255,255,.15), 2 x #fff, toutes dans la galerie plein ecran), remplacees par les variables --scrim, --scrim-btn, --on-color. Reste 0.
+- U-45 z-index numeriques isoles : 13 confirmes (0, 2, 3x3, 4, 5, 15, 20x2, 25, 30, 60), remplaces par les tokens --z-map a --z-full dans theme.css. Reste 0.
+- U-01 espacements hors echelle (echelle v2 : 2, 4, 6, 8, 12, 16, 24, 32) : 24 occurrences restantes, valeurs 10, 14, 20, 28, 36, 48, 68, 72, 96, 128, toutes couvertes par exceptions datees (tests/ui-exceptions.json, echeance 14 dec), migration lot par lot. Le bouton "Voir sur la carte" et le bouton "Retirer mes favoris" sont conformes U-05 (padding 8/16).
+- U-34 tailles de texte hors echelle (12, 14, 16, 18, 22, 28) : 16 occurrences restantes, valeurs 11, 13, 15, 17, exceptions datees (echeance 14 dec), migration lot par lot.
+- U-06 styles en ligne : 6 occurrences, toutes dynamiques (couleurs de categorie en configuration, taille d'icone calculee, zoom du pincement), couvertes par exceptions ; le test interdit desormais tout nouveau style en ligne non couvert.
+- U-17 marqueurs de carte : cible de 32 px confirmee (dessin canvas, non mesurable en DOM) ; exception datee, migration prevue en zone de toucher invisible de 44 px (echeance 21 dec). Le marqueur selectionne fait deja 44 px.
+- U-26 focus clavier : anneau explicite ajoute dans ce lot (:focus-visible, 2 px, var(--brand)) ; la verification au clavier reste a faire en revue visuelle.
+- U-39 prefers-reduced-motion : ajoute dans ce lot (animations et transitions reduites a 0,01 ms).
+- Garde-fou : src/styles/ui-guidelines.test.ts (8 tests, section 10 du document) ; toute nouvelle valeur hors echelle, couleur en dur, capitale, propriete physique ou z-index numerique fait echouer la suite, sauf exception datee ajoutee au fichier.

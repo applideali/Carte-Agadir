@@ -35,3 +35,28 @@ test("accessibilite : ordre de tabulation, recherche puis langue puis pastilles 
   expect(seen[1]).toBe("ag-lang")
   expect(seen[2]).toBe("ag-chip")
 })
+
+/** U-17 : cibles tactiles 44 px etendues aux ecrans Favoris, Plus et au panneau Recents. */
+test("U-17 : cibles tactiles d'au moins 44 px sur Favoris et Plus", async ({ page }) => {
+  await page.goto("/fr/lieu/osm-10/")
+  await page.waitForTimeout(1000)
+  await page.getByRole("button", { name: "Garder" }).first().tap()
+  await page.waitForTimeout(400)
+  for (const [url, sel] of [["/fr/favoris/", ".fav-map, .ag-nav a, .fav-row a, .fav-row button"], ["/fr/plus/", ".pl-clear, .ag-nav a, .pl-lang a, [aria-label='Langue'] a"]] as const) {
+    await page.goto(url)
+    await page.waitForTimeout(1200)
+    const small = await page.evaluate((s) => [...document.querySelectorAll<HTMLElement>(s)].map((e) => ({ c: e.className, w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height })).filter((r) => r.w > 0 && (r.w < 44 || r.h < 44)), sel)
+    expect(small, url).toEqual([])
+  }
+})
+
+test("U-17 : cibles tactiles d'au moins 44 px dans le panneau Recents", async ({ page }) => {
+  await page.goto("/fr/")
+  await page.evaluate(() => localStorage.setItem("agadir.recherches.v1", JSON.stringify([{ kind: "place", id: "osm-10", label: "Agadir Marina" }])))
+  await page.reload()
+  await page.waitForFunction(() => (window as any).__map?.loaded(), null, { timeout: 60_000 })
+  await page.locator(".ag-search-input").tap()
+  await page.waitForTimeout(600)
+  const small = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".ag-suggest-item")].map((e) => ({ c: e.className, w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height })).filter((r) => r.w > 0 && (r.w < 44 || r.h < 44)))
+  expect(small).toEqual([])
+})

@@ -1,0 +1,205 @@
+[
+  {
+    "rule": "U-01",
+    "file": "src/styles/fiche.css",
+    "values": [
+      "10",
+      "14",
+      "20",
+      "28",
+      "48",
+      "72",
+      "96"
+    ],
+    "reason": "Espacements et hauteurs de fiche anterieurs aux guidelines ; migration lot par lot (U-01).",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-01",
+    "file": "src/styles/home.css",
+    "values": [
+      "10",
+      "14"
+    ],
+    "reason": "Portes d'entree anterieures aux guidelines ; migration lot par lot.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-01",
+    "file": "src/styles/legend.css",
+    "values": [
+      "36"
+    ],
+    "reason": "Positionnement de la legende ancre sur --nav-h ; pas du rythme vertical.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-01",
+    "file": "src/styles/sheet.css",
+    "values": [
+      "14"
+    ],
+    "reason": "Feuille du bas anterieure aux guidelines ; migration lot par lot.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-01",
+    "file": "src/styles/state.css",
+    "values": [
+      "10",
+      "14",
+      "20",
+      "28",
+      "68",
+      "128"
+    ],
+    "reason": "Etats et ecrans Plus anterieurs aux guidelines, decalages ancres sur --nav-h ; migration lot par lot.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-01",
+    "file": "src/styles/topbar.css",
+    "values": [
+      "10",
+      "14"
+    ],
+    "reason": "Barre du haut anterieure aux guidelines ; migration lot par lot.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-34",
+    "file": "src/styles/categories.css",
+    "values": [
+      "15",
+      "13"
+    ],
+    "reason": "Cartes Explorer anterieures aux guidelines ; migration lot par lot (U-34).",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-34",
+    "file": "src/styles/fiche.css",
+    "values": [
+      "11",
+      "15",
+      "13"
+    ],
+    "reason": "Fiche lieu : credit photo 11 (mention secondaire, U-33 tolere 12, a monter a 12), paragraphes et champs ; migration lot par lot.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-34",
+    "file": "src/styles/home.css",
+    "values": [
+      "15",
+      "17"
+    ],
+    "reason": "Portes d'entree ; migration lot par lot.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-34",
+    "file": "src/styles/search.css",
+    "values": [
+      "15",
+      "13"
+    ],
+    "reason": "Suggestions de recherche et titre de section ; migration lot par lot.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-34",
+    "file": "src/styles/sheet-list.css",
+    "values": [
+      "15",
+      "13"
+    ],
+    "reason": "Lignes de liste ; migration lot par lot.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-34",
+    "file": "src/styles/state.css",
+    "values": [
+      "15",
+      "13"
+    ],
+    "reason": "Ecrans d'etat et Plus ; migration lot par lot.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-34",
+    "file": "src/styles/topbar.css",
+    "values": [
+      "13",
+      "15"
+    ],
+    "reason": "Champ de recherche (le input est bien a 16 px) ; migration lot par lot.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  },
+  {
+    "rule": "U-17",
+    "file": "src/islands/map/markers.ts",
+    "values": [
+      "32"
+    ],
+    "reason": "Marqueurs dessines sur le canvas de la carte : la cible tactile n'est pas mesurable en DOM. Migration prevue : zone de toucher invisible de 44 px sans changer le dessin.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-21"
+  },
+  {
+    "rule": "U-06",
+    "file": "src/islands/PlacePreview.tsx",
+    "values": [],
+    "reason": "Style en ligne dynamique : couleur de categorie lue en configuration (var --cat-*), pas une valeur fixe.",
+    "date": "2026-12-07",
+    "echeance": "revue a chaque lot"
+  },
+  {
+    "rule": "U-06",
+    "file": "src/islands/PlaceList.tsx",
+    "values": [],
+    "reason": "Style en ligne dynamique : couleur de categorie lue en configuration (var --cat-*), pas une valeur fixe.",
+    "date": "2026-12-07",
+    "echeance": "revue a chaque lot"
+  },
+  {
+    "rule": "U-06",
+    "file": "src/islands/categoryIcons.tsx",
+    "values": [],
+    "reason": "Styles en ligne dynamiques : taille d'icone calculee et couleur de categorie en configuration.",
+    "date": "2026-12-07",
+    "echeance": "revue a chaque lot"
+  },
+  {
+    "rule": "U-06",
+    "file": "src/islands/Gallery.tsx",
+    "values": [],
+    "reason": "Style en ligne dynamique : facteur de zoom du pincement, calcule au runtime.",
+    "date": "2026-12-07",
+    "echeance": "revue a chaque lot"
+  },
+  {
+    "rule": "U-34",
+    "file": "src/styles/markers.css",
+    "values": [
+      "11"
+    ],
+    "reason": "Attribution carte en mention secondaire ; U-33 tolere 12, a monter a 12 lors du lot typographie.",
+    "date": "2026-12-07",
+    "echeance": "2026-12-14"
+  }
+]

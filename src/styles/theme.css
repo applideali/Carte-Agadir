@@ -33,6 +33,10 @@
 
   /* jetons shadcn mappes sur la charte */
   --background: var(--surface);
+  /* U-45 : echelle de z-index, aucun numerique isole. */
+  --z-map: 0; --z-under: 2; --z-ui: 3; --z-sheet: 4; --z-legend: 5; --z-banner: 15; --z-nav: 20; --z-overlay: 25; --z-toast: 30; --z-full: 60;
+  /* U-23 : voiles de la galerie plein ecran. */
+  --scrim: rgba(0, 0, 0, 0.92); --scrim-btn: rgba(255, 255, 255, 0.15);
   --foreground: var(--text);
   --card: var(--surface);
   --card-foreground: var(--text);

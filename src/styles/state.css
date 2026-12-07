@@ -2,11 +2,11 @@
 .ag-lang, .ag-chip, .ag-row-heart, .fi-keep { border: 0; font-family: inherit; cursor: pointer; }
 .ag-row-heart { background: transparent; }
 .ag-chip[aria-pressed="true"] { background: var(--brand); color: var(--brand-foreground); }
-.ag-langpop { position: absolute; inset-inline-end: 12px; top: 68px; z-index: 20; min-width: 180px; background: var(--surface); border-radius: 12px; box-shadow: 0 4px 18px var(--shadow); padding: 4px; }
+.ag-langpop { position: absolute; inset-inline-end: 12px; top: 68px; z-index: var(--z-nav); min-width: 180px; background: var(--surface); border-radius: 12px; box-shadow: 0 4px 18px var(--shadow); padding: 4px; }
 .ag-langlist { list-style: none; margin: 0; padding: 0; }
 .ag-langlist a { display: flex; align-items: center; min-height: var(--tap); padding-inline: 14px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 500; }
 .ag-langlist a[aria-current="true"] { background: var(--surface-warm); font-weight: 700; }
-.ag-offline { position: absolute; inset-inline: 12px; top: 128px; z-index: 15; margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--warn-bg); color: var(--warn-text); font-weight: 700; font-size: 14px; }
+.ag-offline { position: absolute; inset-inline: 12px; top: 128px; z-index: var(--z-banner); margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--warn-bg); color: var(--warn-text); font-weight: 700; font-size: 14px; }
 .fi .ag-offline { position: static; margin: 8px 12px; }
 .pl { min-height: 100dvh; padding: 24px 16px calc(var(--nav-h) + 24px); background: var(--surface); color: var(--text); }
 .pl-wrap { max-width: 640px; margin-inline: auto; }
@@ -24,6 +24,6 @@
 .ag-state-btn.is-primary { background: var(--text); color: var(--surface); border-color: var(--text); }
 .nf { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: var(--surface-warm, var(--surface)); }
 .nf[hidden] { display: none; }
-.ag-state-over { position: absolute; z-index: 30; inset-inline: 12px; top: 50%; transform: translateY(-50%); }
-.ag-state-top { position: absolute; z-index: 25; inset-inline: 12px; top: 128px; }
+.ag-state-over { position: absolute; z-index: var(--z-toast); inset-inline: 12px; top: 50%; transform: translateY(-50%); }
+.ag-state-top { position: absolute; z-index: var(--z-overlay); inset-inline: 12px; top: 128px; }
 .ag-state-sheet { box-shadow: none; max-width: none; padding: 16px 12px; }

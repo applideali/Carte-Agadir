@@ -15,4 +15,4 @@
 .ag-filter-clear { background: var(--surface); color: var(--brand); }
 
 /* T2 : section "Recents" (go d'Ali du 7 dec) */
-.ag-suggest-h2 { margin: 8px 12px 4px; font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+.ag-suggest-h2 { margin: 8px 12px 4px; font-size: 13px; font-weight: 600; color: var(--text-muted); }

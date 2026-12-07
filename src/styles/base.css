@@ -1,10 +1,20 @@
 /* Composants de l'application. Aucune couleur ici : uniquement les variables de theme.css. */
-:root { --nav-h: 64px; --panel-w: 360px; --tap: 44px; }
+/* U-26 : anneau de focus clavier visible, 2 px minimum. */
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* U-39 : mouvement reduit si le systeme le demande. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+:root {
+  --nav-h: 64px; --panel-w: 360px; --tap: 44px;
+  /* U-01 : echelle d'espacement fermee (2 et 6 lies aux bordures et icones). */
+  --space-1: 2px; --space-2: 4px; --space-3: 6px; --space-4: 8px; --space-5: 12px; --space-6: 16px; --space-7: 24px; --space-8: 32px;
+  /* U-34 : echelle de tailles de texte fermee. */
+  --text-xs: 12px; --text-sm: 14px; --text-md: 16px; --text-lg: 18px; --text-xl: 22px; --text-2xl: 28px;
+}
 @media (min-width: 1024px) { :root { --panel-w: 420px; } }
 
 html, body { height: 100%; margin: 0; }
 body { background: var(--surface); color: var(--text); }
 
 .ag-app { position: fixed; inset: 0; overflow: hidden; background: var(--map-sea); }
-.ag-app .ag-map { position: absolute; inset: 0; width: auto; height: auto; z-index: 0; }
+.ag-app .ag-map { position: absolute; inset: 0; width: auto; height: auto; z-index: var(--z-map); }
 .maplibregl-canvas { outline: none; }
