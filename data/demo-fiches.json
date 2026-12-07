@@ -79,6 +79,14 @@
         {
           "url": "/demo-photos/marina-2.jpg",
           "credit": "Hiba raissi, CC BY-SA 4.0, Wikimedia Commons"
+        },
+        {
+          "url": "/demo-photos/marina-3.jpg",
+          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
+        },
+        {
+          "url": "/demo-photos/marina-4.jpg",
+          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
         }
       ]
     },
@@ -92,7 +100,21 @@
         "fr": "Agadir",
         "ar": "أكادير",
         "en": "Agadir"
-      }
+      },
+      "photos": [
+        {
+          "url": "/demo-photos/souk-1.jpg",
+          "credit": "Anass Sedrati, CC BY-SA 4.0, Wikimedia Commons"
+        },
+        {
+          "url": "/demo-photos/souk-2.jpg",
+          "credit": "Anass Sedrati, CC BY-SA 4.0, Wikimedia Commons"
+        },
+        {
+          "url": "/demo-photos/souk-3.jpg",
+          "credit": "Krzysztof Belczyński, CC BY-SA 2.0, Wikimedia Commons"
+        }
+      ]
     }
   },
   "demoTag": {
