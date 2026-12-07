@@ -38,7 +38,7 @@ Carte et marqueurs (F2.3, AC-01), langue detectee et memorisee (F1.3, AC-16) ave
 
 - Construit : config/shortlinks.json (source unique, code agadir -> racine), vercel.json genere (une regle 307 exacte, aucun joker), scripts/make-qr.mjs (SVG + PNG par code dans out/qr/, correction M, 6 cm / zone 4 modules / 300 dpi a valider imprimeur), serveur de test rejouant les regles depuis la config.
 - Tests : config (cibles relatives, codes, doublons, origine), sync vercel.json, e2e de-DE stockage vide (chaine /q/agadir -> / -> /de/ sans parametre, interface en allemand, carte chargee, 307 exige, 301/308 refuse, temps mesure et annote), code inconnu = 404, /q/https://evil.com = 404.
-- Non prouve par les tests : le 307 REEL de Vercel et l'en-tete Location (verification manuelle sur le deploiement, consignee ici apres deploy), la 4G reelle.
+- Verifie a la main sur le deploiement (7 dec) : /q/agadir -> 307 avec Location https://carte-agadir.vercel.app/ ; /q/code-inconnu -> 404 ; /q/https:%2F%2Fevil.com -> 404. Reste non prouve : la 4G reelle.
 - Reporte (decisions d'Ali) : comptage des scans (fonction + loi 09-08), QR par lieu (option A), domaine client definitif (origin de la config a changer alors).
 
 ## Ecarts PRD connus (reels, a traiter)
