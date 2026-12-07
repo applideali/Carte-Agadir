@@ -127,5 +127,7 @@
   "fieldPriceFrom": "From",
   "fieldCapacity": "Capacity",
   "fieldServices": "Amenities",
-  "linkCopied": "Link copied"
+  "linkCopied": "Link copied",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out"
 }

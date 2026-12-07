@@ -17,6 +17,8 @@ import { ACTIVE_CATEGORIES, CATEGORY_DEFS } from "../../../config/categories"
 import FavoriteButton from "../../../islands/FavoriteButton"
 import ShareButton from "../../../islands/ShareButton"
 import { ficheCategoryFields } from "../../../lib/ficheFields"
+import Gallery from "../../../islands/Gallery"
+import { galleryPhotos } from "../../../domain/gallery"
 import OfflineBanner from "../../../islands/OfflineBanner"
 import { CategoryDot } from "../../../islands/categoryIcons"
 import { getFiche } from "../../../usecases/places"
@@ -41,17 +43,22 @@ const def = ACTIVE_CATEGORIES.find((d) => d.id === p.category)
 const fields = ficheCategoryFields(p, lang, LANGS, def!)
 const sharePath = `/${lang}/lieu/${p.id}/`
 const cat = categoryLabel(def!, "short", lang)
-const photo = fiche.photos[0]
+const gallery = galleryPhotos(fiche.photos)
+const photo = gallery[0]
 ---
 <Base lang={lang} title={`${fiche.name} · ${t(lang, "appName")}`}>
   <main class="fi">
     <div class="fi-wrap">
       <div class={photo?.url ? "fi-hero" : "fi-hero fi-hero-missing"}>
-        {photo?.url ? <img class="fi-img" src={photo.url} alt="" /> : <div class="fi-nophoto"><ImageIcon size={28} aria-hidden="true" /><span>{t(lang, "photoMissing")}</span></div>}
+        {photo?.url ? (
+          <Gallery client:load photos={gallery.map((g) => ({ url: g.url as string, credit: g.credit }))} creditLabel={(c) => (c ? t(lang, "photoCredit", { credit: c }) : t(lang, "creditMissing"))} closeLabel={t(lang, "close")} zoomInLabel={t(lang, "zoomIn")} zoomOutLabel={t(lang, "zoomOut")} />
+        ) : (
+          <div class="fi-nophoto"><ImageIcon size={28} aria-hidden="true" /><span>{t(lang, "photoMissing")}</span></div>
+        )}
         <a class="fi-roundbtn fi-back" href={`/${lang}/`} aria-label={t(lang, "back")}><ArrowLeft size={22} aria-hidden="true" style={{ transform: LANGUAGES.get(lang)?.dir === "rtl" ? "scaleX(-1)" : undefined }} /></a>
         <ShareButton client:load variant="round" path={sharePath} title={fiche.name} label={t(lang, "share")} copied={t(lang, "linkCopied")} />
         <FavoriteButton client:load id={p.id} keep={t(lang, "keep")} kept={t(lang, "kept")} />
-        {photo?.url && <p class="fi-credit"><span dir="ltr">1/{fiche.photos.length}</span> · {photo.credit ? t(lang, "photoCredit", { credit: photo.credit }) : t(lang, "creditMissing")}</p>}
+
       </div>
       <OfflineBanner client:load text={t(lang, "offline")} />
       <div class="fi-card">

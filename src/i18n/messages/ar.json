@@ -146,5 +146,7 @@
   "fieldPriceFrom": "ابتداء من",
   "fieldCapacity": "السعة",
   "fieldServices": "الخدمات",
-  "linkCopied": "تم نسخ الرابط"
+  "linkCopied": "تم نسخ الرابط",
+  "zoomIn": "تكبير",
+  "zoomOut": "تصغير"
 }

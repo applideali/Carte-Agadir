@@ -133,5 +133,7 @@
   "fieldPriceFrom": "От",
   "fieldCapacity": "Вместимость",
   "fieldServices": "Удобства",
-  "linkCopied": "Ссылка скопирована"
+  "linkCopied": "Ссылка скопирована",
+  "zoomIn": "Увеличить",
+  "zoomOut": "Уменьшить"
 }

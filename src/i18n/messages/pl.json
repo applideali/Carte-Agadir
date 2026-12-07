@@ -133,5 +133,7 @@
   "fieldPriceFrom": "Od",
   "fieldCapacity": "Pojemność",
   "fieldServices": "Udogodnienia",
-  "linkCopied": "Link skopiowany"
+  "linkCopied": "Link skopiowany",
+  "zoomIn": "Powiększ",
+  "zoomOut": "Pomniejsz"
 }

@@ -34,3 +34,14 @@
 .fi-fields { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .fi-field { font-size: 15px; }
 .fi-field strong { font-weight: 600; margin-inline-end: 6px; }
+
+/* F3.2 / AC-23 : galerie defilable + plein ecran */
+.gal-strip { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.gal-strip::-webkit-scrollbar { display: none; }
+.gal-slide { flex: 0 0 100%; scroll-snap-align: start; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.gal-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gal-full { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.92); display: flex; align-items: center; justify-content: center; }
+.gal-full img { max-width: 100%; max-height: 100%; transition: transform .15s ease; touch-action: pinch-zoom; }
+.gal-full-bar { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 16px; color: #fff; }
+.gal-full-bar button { background: rgba(255,255,255,.15); border: 0; border-radius: 999px; color: #fff; width: 40px; height: 40px; display: grid; place-items: center; }
+.fi-hero > astro-island { display: contents; }

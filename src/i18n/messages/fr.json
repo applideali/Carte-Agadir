@@ -127,5 +127,7 @@
   "fieldPriceFrom": "À partir de",
   "fieldCapacity": "Capacité",
   "fieldServices": "Services",
-  "linkCopied": "Lien copié"
+  "linkCopied": "Lien copié",
+  "zoomIn": "Agrandir",
+  "zoomOut": "Réduire"
 }
