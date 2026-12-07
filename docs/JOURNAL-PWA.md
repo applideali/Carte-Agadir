@@ -66,3 +66,13 @@ Releve des faits, sans enjolivement. Heures UTC.
 ## Non prouve
 - Safari iOS, Android, installation reelle, QR physique, 4G reelle, eviction/quota de stockage : [Non prouve]. Mise a jour d'un SW buildSW reel vers un nouveau SW sur Vercel (seul le passage vers le SW de desinscription a ete observe) : [Non prouve].
 - Les tests precacheCheck et pwaTheme ont ete ecrits dans la meme passe que le code, pas rouges d'abord.
+
+## 14:35 a 14:41 "This app cannot be installed" sur Android (preview pm8s34zd8, signale par Ali)
+- Hypothese (Hicham) : le manifeste est demande sans cookie, donc redirige vers la SSO Vercel. Correction : `crossorigin="use-credentials"` sur le link rel=manifest de Base.astro. Test src/layouts/manifestLink.test.ts ecrit d'abord : ROUGE (attribut absent), puis VERT. vitest 28 fichiers, 217 tests ; tsc 0 ; build vert, precache 35 entrees 2386,09 Ko ; l'attribut est dans dist/fr/index.html et dist/ar/index.html.
+- Commit eab2794, pousse. Previsualisation (CLI sans --prod) : https://carte-agadir-fzlimwb1b-full-frames-projects.vercel.app (Ready).
+- Bypass automation recree 14:38, revoque 14:41 (0 secret restant), valeur nulle part ecrite.
+- Mesure Chrome (profil persistant, hors navigation privee ; en contexte prive Chrome repond `in-incognito` et ne juge rien), cookie `_vercel_jwt` pose sur l'URL (secure, SameSite=None, httpOnly, domaine = l'hote de la previsualisation) :
+  - pm8s34zd8 (SANS crossorigin) : Page.getInstallabilityErrors = manifest-parsing-or-network-error + no-manifest. Reproduit le symptome.
+  - fzlimwb1b (AVEC crossorigin=use-credentials) : installabilityErrors = [] (aucune). getAppManifest renvoie le manifeste.
+  - Icones 192, 512, maskable, apple-touch-icon : 200 image/png sur les deux (requetes avec cookies de session).
+- Limite : c'est Chrome bureau, pas Android. La fabrication d'un WebAPK sur Android passe par un serveur de Google qui recupere manifeste et icones SANS cookie : derriere la SSO Vercel, ca peut encore echouer meme avec use-credentials. [Non prouve] sur Android ; a tester par Ali. Une URL non protegee (domaine custom ou protection des previsualisations coupee) est le seul test fiable de l'installation Android.
