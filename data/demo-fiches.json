@@ -1,0 +1,63 @@
+{
+  "_note": "Branche demo/video uniquement. Champs sourcés : OpenStreetMap (API 0.6, relevé du 7 dec 2026), Wikidata Q2065708, site officiel agadir-oufella.ma (page d'accueil). Champ absent = non trouvé, jamais invente. Mention 'donnee de demo' sur chaque fiche.",
+  "places": {
+    "x-demo-agadir-oufella": {
+      "website": "https://www.agadir-oufella.ma/en/",
+      "hours": {
+        "fr": "10 h à 19 h (site officiel, jours non précisés sur la page d'accueil)",
+        "ar": "من 10 صباحًا إلى 7 مساءً (الموقع الرسمي)",
+        "en": "10 AM to 7 PM (official site, days not stated on the home page)"
+      },
+      "tags": [
+        {
+          "fr": "Forteresse historique",
+          "ar": "حصن تاريخي",
+          "en": "Historic fortress"
+        }
+      ],
+      "photos": [
+        {
+          "url": "/demo-photos/oufella-1.jpg",
+          "credit": "Daniel*D, CC BY-SA 3.0, Wikimedia Commons (photo provisoire, a remplacer par la selection du design)"
+        }
+      ]
+    },
+    "osm-9": {
+      "tags": [
+        {
+          "fr": "Sable (OpenStreetMap)",
+          "ar": "رمل (OpenStreetMap)",
+          "en": "Sand (OpenStreetMap)"
+        }
+      ]
+    },
+    "osm-10": {
+      "phone": "+212 5 28 82 86 86",
+      "website": "https://marinaagadir.com/corniche-agadir/",
+      "tags": [
+        {
+          "fr": "Port de plaisance",
+          "ar": "ميناء ترفيهي",
+          "en": "Marina"
+        }
+      ]
+    },
+    "osm-14": {
+      "hours": {
+        "fr": "Du mardi au dimanche, 24 h/24 (OpenStreetMap)",
+        "ar": "من الثلاثاء إلى الأحد، على مدار الساعة (OpenStreetMap)",
+        "en": "Tuesday to Sunday, 24 hours (OpenStreetMap)"
+      },
+      "address": {
+        "fr": "Agadir",
+        "ar": "أكادير",
+        "en": "Agadir"
+      }
+    }
+  },
+  "demoTag": {
+    "fr": "Donnée de démo",
+    "ar": "بيانات تجريبية",
+    "en": "Demo data"
+  }
+}

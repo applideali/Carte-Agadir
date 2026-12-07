@@ -78,6 +78,12 @@ const photo = gallery[0]
             ))}
           </ul>
         )}
+        {(p.phone || p.website) && (
+          <ul class="fi-fields">
+            {p.phone && <li class="fi-field"><strong>{t(lang, "phone")}</strong> <a href={`tel:${p.phone.replace(/\s/g, "")}`} dir="ltr">{p.phone}</a></li>}
+            {p.website && <li class="fi-field"><strong>{t(lang, "website")}</strong> <a href={p.website} rel="noopener" dir="ltr">{p.website.replace(/^https?:\/\/(www\.)?/, "")}</a></li>}
+          </ul>
+        )}
         {(tags.length > 0 || verified) && (
           <div class="fi-chips">
             {tags.map((x) => <span class="fi-pill">{x}</span>)}
