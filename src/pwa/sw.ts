@@ -10,15 +10,21 @@ import { CacheFirst, NetworkFirst } from "workbox-strategies"
 import { langHomePath } from "./langFallback"
 import { MAP_OFFLINE, MAP_VERSION, isMapArchiveRequest, mapCacheName, purgeOutdatedMapCaches } from "./mapCache"
 
-declare let self: ServiceWorkerGlobalScope
+/** Portee minimale du worker (la lib "webworker" entre en conflit avec "dom" dans ce projet). */
+interface WorkerScope {
+  __WB_MANIFEST: Array<string | { url: string; revision: string | null }>
+  location: Location
+  skipWaiting(): Promise<void>
+  addEventListener(type: "install" | "activate", listener: (event: { waitUntil(p: Promise<unknown>): void }) => void): void
+}
+declare let self: WorkerScope
 
 cleanupOutdatedCaches()
 precacheAndRoute(self.__WB_MANIFEST)
 
 self.addEventListener("install", () => self.skipWaiting())
-self.addEventListener("activate", (event) => {
-  event.waitUntil(clientsClaim())
-})
+// clientsClaim() pose lui-meme son ecouteur "activate" : il doit etre appele au niveau racine.
+clientsClaim()
 
 /** Pages : reseau d'abord avec delai court ; en echec, la page demandee en cache,
  *  sinon la page d'accueil de sa langue en cache. /q/ exclu : les liens courts
@@ -42,6 +48,12 @@ registerRoute(new NavigationRoute(pages, { denylist: [/^\/q\//] }))
 registerRoute(
   ({ url }) => url.origin === self.location.origin && url.pathname.startsWith("/map-assets/fonts/"),
   new CacheFirst({ cacheName: "glyphes-v1", plugins: [new ExpirationPlugin({ maxEntries: 60 })] })
+)
+
+/** Polices woff2 de /_astro/ (arabe, tifinagh) : a la demande, pas au precache. */
+registerRoute(
+  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith("/_astro/") && url.pathname.endsWith(".woff2"),
+  new CacheFirst({ cacheName: "polices-v1", plugins: [new ExpirationPlugin({ maxEntries: 10 })] })
 )
 
 /** Carte hors ligne : desactive par defaut (MAP_OFFLINE). Quand actif : archive
