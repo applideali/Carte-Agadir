@@ -1,0 +1,57 @@
+/** Service worker de la carte (PWA, strategie buildSW).
+ *  Regles : origine du site seulement, jamais de route sur /q/ (liens courts),
+ *  precache restreint (globs dans astro.config.mjs), aucun rechargement force. */
+import { clientsClaim } from "workbox-core"
+import { ExpirationPlugin } from "workbox-expiration"
+import { cleanupOutdatedCaches, precacheAndRoute } from "workbox-precaching"
+import { RangeRequestsPlugin } from "workbox-range-requests"
+import { NavigationRoute, registerRoute } from "workbox-routing"
+import { CacheFirst, NetworkFirst } from "workbox-strategies"
+import { langHomePath } from "./langFallback"
+import { MAP_OFFLINE, MAP_VERSION, isMapArchiveRequest, mapCacheName, purgeOutdatedMapCaches } from "./mapCache"
+
+declare let self: ServiceWorkerGlobalScope
+
+cleanupOutdatedCaches()
+precacheAndRoute(self.__WB_MANIFEST)
+
+self.addEventListener("install", () => self.skipWaiting())
+self.addEventListener("activate", (event) => {
+  event.waitUntil(clientsClaim())
+})
+
+/** Pages : reseau d'abord avec delai court ; en echec, la page demandee en cache,
+ *  sinon la page d'accueil de sa langue en cache. /q/ exclu : les liens courts
+ *  doivent toujours passer par le reseau (redirection gerable cote serveur). */
+const pages = new NetworkFirst({
+  cacheName: "pages-v1",
+  networkTimeoutSeconds: 3,
+  plugins: [
+    {
+      handlerDidError: async ({ request }) => {
+        const accueil = langHomePath(new URL(request.url).pathname)
+        if (!accueil) return Response.error()
+        return (await caches.match(accueil)) ?? Response.error()
+      },
+    },
+  ],
+})
+registerRoute(new NavigationRoute(pages, { denylist: [/^\/q\//] }))
+
+/** Glyphes de la carte : a la demande, cache d'abord, 60 entrees au plus. */
+registerRoute(
+  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith("/map-assets/fonts/"),
+  new CacheFirst({ cacheName: "glyphes-v1", plugins: [new ExpirationPlugin({ maxEntries: 60 })] })
+)
+
+/** Carte hors ligne : desactive par defaut (MAP_OFFLINE). Quand actif : archive
+ *  pmtiles en cache d'abord avec prise en charge des requetes Range (206). */
+if (MAP_OFFLINE) {
+  registerRoute(
+    ({ url }) => isMapArchiveRequest(url, self.location.origin),
+    new CacheFirst({ cacheName: mapCacheName(MAP_VERSION), plugins: [new RangeRequestsPlugin()] })
+  )
+  self.addEventListener("activate", (event) => {
+    event.waitUntil(purgeOutdatedMapCaches())
+  })
+}
