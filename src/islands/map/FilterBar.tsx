@@ -1,8 +1,8 @@
 import { X } from "lucide-react"
 import { CategoryDot } from "../categoryIcons"
 import { toggleCategoryFilter, clearFilters } from "../../state/filters"
-import { selectForm } from "../../domain/plural"
 import { countMatching } from "../../domain/mapView"
+import { seeResultsText } from "../../lib/seeResults"
 import type { MapLabels, MapPlace } from "../../lib/mapContract"
 import type { Filters } from "../../domain/types"
 
@@ -17,7 +17,7 @@ export default function FilterBar({ labels, places, filters, onFit }: {
     <>
       {filters.categories.length ? (
         <div className="ag-filter-actions">
-          <button type="button" className="ag-filter-btn" onClick={onFit}>{selectForm(labels.seeResults.forms, labels.seeResults.locale, countMatching(places, filters)).replaceAll("{n}", String(countMatching(places, filters)))}</button>
+          <button type="button" className="ag-filter-btn" onClick={onFit}>{seeResultsText(labels, filters, countMatching(places, filters))}</button>
           <button type="button" className="ag-filter-btn ag-filter-clear" onClick={clearFilters}>{labels.states.clearFilters}</button>
         </div>
       ) : null}

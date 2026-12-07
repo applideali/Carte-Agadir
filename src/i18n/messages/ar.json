@@ -137,5 +137,14 @@
   "serviceSpa": "سبا",
   "serviceConferences": "قاعات المؤتمرات",
   "serviceRestaurants": "مطاعم",
-  "serviceSport": "قاعة رياضية"
+  "serviceSport": "قاعة رياضية",
+  "seeCategoryResults": {
+    "one": "عرض {n} {cat}",
+    "other": "عرض {n} {cat}"
+  },
+  "fieldStars": "النجوم",
+  "fieldPriceFrom": "ابتداء من",
+  "fieldCapacity": "السعة",
+  "fieldServices": "الخدمات",
+  "linkCopied": "تم نسخ الرابط"
 }

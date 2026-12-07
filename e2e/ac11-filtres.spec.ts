@@ -46,10 +46,10 @@ test("AC-11 : une categorie se retire en retouchant sa pastille", async ({ page 
   await expect(page.locator(".ag-row")).toHaveCount(all)
 })
 
-test("AC-11 : \"Voir N lieux\" donne le nombre de lieux de la selection (toute la carte) et cadre la carte dessus", async ({ page }) => {
+test("AC-11 : \"Voir N <categorie>\" donne le nombre de lieux de la selection (toute la carte) et cadre la carte dessus", async ({ page }) => {
   await ready(page)
   await chip(page, "Hébergement").tap()
-  const see = page.getByRole("button", { name: /^Voir \d+ lieux?$/ })
+  const see = page.getByRole("button", { name: /^Voir \d+ hébergements$/ })
   await expect(see).toBeVisible()
   const n = Number((await see.innerText()).match(/\d+/)![0])
   expect(n).toBeGreaterThan(0)

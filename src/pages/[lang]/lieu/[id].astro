@@ -1,5 +1,5 @@
 ---
-import { Accessibility, ArrowLeft, Bus, Check, Clock, Heart, Image as ImageIcon, Route, Share2, Star } from "lucide-react"
+import { Accessibility, ArrowLeft, Bus, Check, Clock, Image as ImageIcon, Route, Star } from "lucide-react"
 import BottomNav from "../../../components/BottomNav.astro"
 import { placeRepository } from "../../../adapters/placeSource"
 import { DEFAULT_LANG, LANGUAGES } from "../../../config/languages"
@@ -15,6 +15,8 @@ import { inActiveCategories } from "../../../usecases/places"
 import { categoryLabel } from "../../../domain/categories"
 import { ACTIVE_CATEGORIES, CATEGORY_DEFS } from "../../../config/categories"
 import FavoriteButton from "../../../islands/FavoriteButton"
+import ShareButton from "../../../islands/ShareButton"
+import { ficheCategoryFields } from "../../../lib/ficheFields"
 import OfflineBanner from "../../../islands/OfflineBanner"
 import { CategoryDot } from "../../../islands/categoryIcons"
 import { getFiche } from "../../../usecases/places"
@@ -36,6 +38,8 @@ const verified = fiche.verifiedAt ? bidiSafe(formatDayMonth(fiche.verifiedAt), l
 const statusText = statusLine(fiche, lang)
 const line = previewLine(p, lang)
 const def = ACTIVE_CATEGORIES.find((d) => d.id === p.category)
+const fields = ficheCategoryFields(p, lang, LANGS, def!)
+const sharePath = `/${lang}/lieu/${p.id}/`
 const cat = categoryLabel(def!, "short", lang)
 const photo = fiche.photos[0]
 ---
@@ -45,7 +49,7 @@ const photo = fiche.photos[0]
       <div class={photo?.url ? "fi-hero" : "fi-hero fi-hero-missing"}>
         {photo?.url ? <img class="fi-img" src={photo.url} alt="" /> : <div class="fi-nophoto"><ImageIcon size={28} aria-hidden="true" /><span>{t(lang, "photoMissing")}</span></div>}
         <a class="fi-roundbtn fi-back" href={`/${lang}/`} aria-label={t(lang, "back")}><ArrowLeft size={22} aria-hidden="true" style={{ transform: LANGUAGES.get(lang)?.dir === "rtl" ? "scaleX(-1)" : undefined }} /></a>
-        <span class="fi-roundbtn fi-share" role="button" aria-disabled="true" aria-label={t(lang, "share")}><Share2 size={22} aria-hidden="true" /></span>
+        <ShareButton client:load variant="round" path={sharePath} title={fiche.name} label={t(lang, "share")} copied={t(lang, "linkCopied")} />
         <FavoriteButton client:load id={p.id} keep={t(lang, "keep")} kept={t(lang, "kept")} />
         {photo?.url && <p class="fi-credit"><span dir="ltr">1/{fiche.photos.length}</span> · {photo.credit ? t(lang, "photoCredit", { credit: photo.credit }) : t(lang, "creditMissing")}</p>}
       </div>
@@ -58,6 +62,15 @@ const photo = fiche.photos[0]
         </div>
         <h1 class="fi-title">{nameIsLatinInArabicPage(p, lang) ? <bdi dir="ltr" lang={DEFAULT_LANG}>{fiche.name}</bdi> : fiche.name}</h1>
         {(area || line) && <p class="fi-sub">{[area, line].filter(Boolean).join(" · ")}</p>}
+        {fields.length > 0 && (
+          <ul class="fi-fields">
+            {fields.map((f) => (
+              <li class="fi-field">
+                <strong>{f.label}</strong> <span>{f.text}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         {(tags.length > 0 || verified) && (
           <div class="fi-chips">
             {tags.map((x) => <span class="fi-pill">{x}</span>)}
@@ -66,7 +79,7 @@ const photo = fiche.photos[0]
         )}
         <div class="fi-actions">
           <GoButton client:load lat={p.lat} lng={p.lng} label={t(lang, "goThere")} chooseApp={t(lang, "chooseApp")} appSystem={t(lang, "appSystem")} />
-          <span class="fi-btn fi-btn-outline" role="button" aria-disabled="true"><Share2 size={20} aria-hidden="true" />{t(lang, "share")}</span>
+          <ShareButton client:load variant="outline" path={sharePath} title={fiche.name} label={t(lang, "share")} copied={t(lang, "linkCopied")} />
         </div>
         <h2 class="fi-h2">{t(lang, "decide")}</h2>
         <ul class="fi-sections">

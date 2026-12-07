@@ -118,5 +118,14 @@
   "serviceSpa": "Spa",
   "serviceConferences": "Konferenzräume",
   "serviceRestaurants": "Restaurants",
-  "serviceSport": "Fitnessraum"
+  "serviceSport": "Fitnessraum",
+  "seeCategoryResults": {
+    "one": "{n} {cat} ansehen",
+    "other": "{n} {cat} ansehen"
+  },
+  "fieldStars": "Sterne",
+  "fieldPriceFrom": "Ab",
+  "fieldCapacity": "Kapazität",
+  "fieldServices": "Ausstattung",
+  "linkCopied": "Link kopiert"
 }

@@ -37,6 +37,8 @@ export interface MapLabels {
   zoneCount: PluralText
   placesCount: PluralText
   seeResults: PluralText
+  /** "Voir {n} {cat}" quand un seul filtre categorie est actif */
+  seeCategoryResults: PluralText
   list: string
   listHint: string
   sortLine: string
@@ -48,5 +50,5 @@ export interface MapLabels {
   legend: string
   /** textes des etats (S3, pages 23-24) */
   states: { errorTitle: string; errorText: string; retry: string; backToMap: string; locTitle: string; locText: string; noResultTitle: string; noResultText: string; clearFilters: string }
-  categories: { id: string; icon: string; short: string; full: string }[]
+  categories: { id: string; icon: string; short: string; full: string; countLabel?: string }[]
 }

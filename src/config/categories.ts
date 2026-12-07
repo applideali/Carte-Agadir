@@ -8,12 +8,12 @@ import { iconNames } from "./iconNames"
 const raw = {
   ...base,
   categories: base.categories.map((c) => {
-    const merge = (kind: "short" | "full") => {
+    const merge = (kind: "short" | "full" | "countLabel") => {
       const extra: Record<string, string> = {}
-      for (const [lang, byId] of Object.entries(provisional.labels)) { const v = (byId as Record<string, { short: string; full: string }>)[c.id]?.[kind]; if (v) extra[lang] = v }
+      for (const [lang, byId] of Object.entries(provisional.labels)) { const v = (byId as Record<string, Record<string, string>>)[c.id]?.[kind]; if (v) extra[lang] = v }
       return { ...extra, ...c[kind] }
     }
-    return { ...c, short: merge("short"), full: merge("full") }
+    return { ...c, short: merge("short"), full: merge("full"), ...(c.countLabel ? { countLabel: merge("countLabel") } : {}) }
   }),
 }
 

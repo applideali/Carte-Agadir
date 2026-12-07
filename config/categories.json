@@ -22,7 +22,17 @@
         "ar": "الإقامة"
       },
       "color": "#4848a8",
-      "icon": "bed-double"
+      "icon": "bed-double",
+      "countLabel": {
+        "fr": "hébergements",
+        "en": "places to stay",
+        "pl": "noclegi",
+        "ar": "أماكن الإقامة"
+      },
+      "ficheFields": [
+        "capacity",
+        "services"
+      ]
     },
     {
       "id": "restaurants",
@@ -44,7 +54,13 @@
         "ar": "المطاعم"
       },
       "color": "#d86028",
-      "icon": "utensils-crossed"
+      "icon": "utensils-crossed",
+      "countLabel": {
+        "fr": "restaurants",
+        "en": "restaurants",
+        "pl": "restauracje",
+        "ar": "مطاعم"
+      }
     },
     {
       "id": "plages",
@@ -66,7 +82,13 @@
         "ar": "الشواطئ والترفيه"
       },
       "color": "#1898a8",
-      "icon": "waves"
+      "icon": "waves",
+      "countLabel": {
+        "fr": "plages",
+        "en": "beaches",
+        "pl": "plaże",
+        "ar": "شواطئ"
+      }
     },
     {
       "id": "culture",
@@ -88,7 +110,13 @@
         "ar": "الثقافة والتراث"
       },
       "color": "#883858",
-      "icon": "landmark"
+      "icon": "landmark",
+      "countLabel": {
+        "fr": "lieux de culture",
+        "en": "cultural sights",
+        "pl": "miejsca kultury",
+        "ar": "أماكن ثقافية"
+      }
     },
     {
       "id": "nature",
@@ -110,7 +138,13 @@
         "ar": "الطبيعة والمتنزهات"
       },
       "color": "#287848",
-      "icon": "tree-pine"
+      "icon": "tree-pine",
+      "countLabel": {
+        "fr": "lieux nature",
+        "en": "nature spots",
+        "pl": "miejsca natury",
+        "ar": "أماكن طبيعية"
+      }
     },
     {
       "id": "pratique",
@@ -132,7 +166,13 @@
         "ar": "معلومات عملية"
       },
       "color": "#385060",
-      "icon": "info"
+      "icon": "info",
+      "countLabel": {
+        "fr": "adresses pratiques",
+        "en": "practical places",
+        "pl": "miejsca praktyczne",
+        "ar": "أماكن عملية"
+      }
     },
     {
       "id": "sante",

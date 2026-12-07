@@ -44,10 +44,12 @@ Carte et marqueurs (F2.3, AC-01), langue detectee et memorisee (F1.3, AC-16) ave
 ## Ecarts PRD connus (reels, a traiter)
 
 - Favoris : persistes (localStorage derriere FavoritesStore, tests AC-14), mais AUCUN ecran Favoris : l'onglet de la barre du bas est desactive (aria-disabled), aucune page /favoris/. Le PRD montre "Mes favoris" (pages 15 et 23, F4.1 Version 1).
-- Partager un lieu (R07, Version 1, AC-15) : bouton de la fiche desactive (aria-disabled), fonction non construite.
+- Lot front 1 (7 dec) : champs propres a la categorie (F3.12/AC-32) par mapping config/categories.json (ficheFields) + registre de formateurs src/lib/ficheFields.ts, aucun if par categorie. Etoiles et prix "dès" deja sous le titre (maquette PRD), donc ficheFields hebergement = capacite + services seulement, jamais affiches deux fois. Champ sans donnee masque (AC-09), aucun repli silencieux de langue. Libelles i18n nouveaux (fieldStars, fieldPriceFrom, fieldCapacity, fieldServices, seeCategoryResults, countLabel, linkCopied) : fr/en relus, de/ru/pl/ar/zgh PROVISOIRES a valider par un locuteur.
+- Lot front 1 (7 dec) : "Voir N <categorie>" quand un seul filtre categorie est actif (countLabel par categorie, config + fichier provisoire de/ru), "lieux" generique sinon.
+- - RESOLU le 7 dec (lot front 1) : Partager (AC-15) construit, feuille systeme native + repli copie du lien ("Lien copié"), e2e des deux chemins.
 - Portes 2 (incontournables) et 4 (ma journee) : grisees, sans lien ni texte (pas de donnees, circuits F2.2 "a valider"). "A la une" non fait. Porte 1 : mene a la carte sans tri par distance.
 - Message "Langue detectee" : reste jusqu'au choix, revient a chaque visite sans choix. Duree a decider.
-- Recherche : "Recents" non code (donnee personnelle) ; "Voir N plages" remplace par "Voir N lieux" ; ordre des suggestions lieux, categories, adresses (le mockup est illustratif) ; normalisation arabe partielle (ta marbuta et pluriels non traites), amazigh non normalise.
+- Recherche : "Recents" non code (donnee personnelle) ; ordre des suggestions lieux, categories, adresses (le mockup est illustratif) ; normalisation arabe partielle (ta marbuta et pluriels non traites), amazigh non normalise.
 - Filtres : panneau T4 complet non construit, non defini. Les futurs filtres seront de la config.
 - "Voir N lieux" compte toute la carte, le bandeau compte la zone visible : les deux peuvent differer.
 - "Restaurants" (T0) contre "Restauration" (pastille) : contradiction du PRD, rien change.

@@ -118,5 +118,14 @@
   "serviceSpa": "Spa",
   "serviceConferences": "Conference rooms",
   "serviceRestaurants": "Restaurants",
-  "serviceSport": "Gym"
+  "serviceSport": "Gym",
+  "seeCategoryResults": {
+    "one": "See {n} {cat}",
+    "other": "See {n} {cat}"
+  },
+  "fieldStars": "Stars",
+  "fieldPriceFrom": "From",
+  "fieldCapacity": "Capacity",
+  "fieldServices": "Amenities",
+  "linkCopied": "Link copied"
 }

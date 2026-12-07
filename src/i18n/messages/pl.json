@@ -124,5 +124,14 @@
   "serviceSpa": "Spa",
   "serviceConferences": "Sale konferencyjne",
   "serviceRestaurants": "Restauracje",
-  "serviceSport": "Siłownia"
+  "serviceSport": "Siłownia",
+  "seeCategoryResults": {
+    "one": "Zobacz: {cat}, {n}",
+    "other": "Zobacz: {cat}, {n}"
+  },
+  "fieldStars": "Gwiazdki",
+  "fieldPriceFrom": "Od",
+  "fieldCapacity": "Pojemność",
+  "fieldServices": "Udogodnienia",
+  "linkCopied": "Link skopiowany"
 }

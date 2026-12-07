@@ -11,6 +11,10 @@ export interface CategoryDef {
   full: Localized
   color?: string
   icon?: string
+  /** nom pluriel pour "Voir N <categorie>" (F2.5/T2) ; absent = libelle "lieux" generique */
+  countLabel?: Localized
+  /** champs de fiche propres a la categorie (F3.12) : identifiants du registre src/lib/ficheFields.ts */
+  ficheFields?: string[]
 }
 
 export class CategoryConfigError extends Error {}
@@ -35,7 +39,7 @@ export function parseCategories(raw: unknown, opts: { langs: readonly Lang[]; ic
       if (!c.color || !HEX.test(c.color)) throw new CategoryConfigError(`${where} : couleur invalide (attendu #rrggbb)`)
       if (!c.icon || !opts.icons.includes(c.icon)) throw new CategoryConfigError(`${where} : icone inconnue "${c.icon ?? ""}" (connues : ${opts.icons.join(", ")})`)
     }
-    return { id: c.id, order: c.order as number, active: c.active, sourceLabels: c.sourceLabels ?? [], short: c.short ?? {}, full: c.full ?? {}, ...(c.color ? { color: c.color } : {}), ...(c.icon ? { icon: c.icon } : {}) }
+    return { id: c.id, order: c.order as number, active: c.active, sourceLabels: c.sourceLabels ?? [], short: c.short ?? {}, full: c.full ?? {}, ...(c.color ? { color: c.color } : {}), ...(c.icon ? { icon: c.icon } : {}), ...(c.countLabel ? { countLabel: c.countLabel } : {}), ...(c.ficheFields ? { ficheFields: c.ficheFields } : {}) }
   })
   return out.sort((a, b) => a.order - b.order)
 }
@@ -51,7 +55,7 @@ export function resolveCategoryId(defs: CategoryDef[], value: string | undefined
   return defs.find((d) => d.id === v || d.sourceLabels.includes(v))?.id ?? null
 }
 
-export function categoryLabel(def: CategoryDef, kind: "short" | "full", lang: Lang): string {
-  return def[kind][lang] ?? def[kind].fr ?? def.id
+export function categoryLabel(def: CategoryDef, kind: "short" | "full" | "countLabel", lang: Lang): string {
+  return def[kind]?.[lang] ?? def[kind]?.fr ?? def.id
 }
 

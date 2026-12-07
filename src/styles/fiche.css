@@ -29,3 +29,8 @@
 .fi-section h3 { margin: 0; font-size: 16px; font-weight: 700; }
 .fi-section p { margin: 2px 0 0; color: var(--text-muted); font-size: 15px; line-height: 1.4; }
 .fi-hero-missing { background: var(--surface-muted); }
+
+/* F3.12 : champs propres a la categorie (etoiles, prix, capacite, services) */
+.fi-fields { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.fi-field { font-size: 15px; }
+.fi-field strong { font-weight: 600; margin-inline-end: 6px; }

@@ -4,53 +4,65 @@
     "de": {
       "hebergement": {
         "short": "Unterkunft",
-        "full": "Unterkunft"
+        "full": "Unterkunft",
+        "countLabel": "Unterkünfte"
       },
       "restaurants": {
         "short": "Essen",
-        "full": "Restaurants"
+        "full": "Restaurants",
+        "countLabel": "Restaurants"
       },
       "plages": {
         "short": "Strand & Freizeit",
-        "full": "Strände und Freizeit"
+        "full": "Strände und Freizeit",
+        "countLabel": "Strände"
       },
       "culture": {
         "short": "Kultur",
-        "full": "Kultur und Erbe"
+        "full": "Kultur und Erbe",
+        "countLabel": "Kulturorte"
       },
       "nature": {
         "short": "Natur",
-        "full": "Natur und Parks"
+        "full": "Natur und Parks",
+        "countLabel": "Naturorte"
       },
       "pratique": {
         "short": "Praktisches",
-        "full": "Praktische Infos"
+        "full": "Praktische Infos",
+        "countLabel": "Praktische Adressen"
       }
     },
     "ru": {
       "hebergement": {
         "short": "Жильё",
-        "full": "Жильё"
+        "full": "Жильё",
+        "countLabel": "жильё"
       },
       "restaurants": {
         "short": "Еда",
-        "full": "Еда и рестораны"
+        "full": "Еда и рестораны",
+        "countLabel": "рестораны"
       },
       "plages": {
         "short": "Пляжи и отдых",
-        "full": "Пляжи и досуг"
+        "full": "Пляжи и досуг",
+        "countLabel": "пляжи"
       },
       "culture": {
         "short": "Культура",
-        "full": "Культура и наследие"
+        "full": "Культура и наследие",
+        "countLabel": "места культуры"
       },
       "nature": {
         "short": "Природа",
-        "full": "Природа и парки"
+        "full": "Природа и парки",
+        "countLabel": "места природы"
       },
       "pratique": {
         "short": "Полезное",
-        "full": "Полезная информация"
+        "full": "Полезная информация",
+        "countLabel": "полезные адреса"
       }
     }
   }

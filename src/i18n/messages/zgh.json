@@ -1,5 +1,14 @@
 {
   "appName": "ⵜⴰⴽⴰⵔⴹⴰ ⵏ ⴰⴳⴰⴷⵉⵔ ⴰⵎⵇⵇⵔⴰⵏ",
   "language": "ⵜⵓⵜⵍⴰⵢⵜ",
-  "here": "ⴷⴰ"
+  "here": "ⴷⴰ",
+  "seeCategoryResults": {
+    "one": "Voir {n} {cat}",
+    "other": "Voir {n} {cat}"
+  },
+  "fieldStars": "Étoiles",
+  "fieldPriceFrom": "À partir de",
+  "fieldCapacity": "Capacité",
+  "fieldServices": "Services",
+  "linkCopied": "Lien copié"
 }

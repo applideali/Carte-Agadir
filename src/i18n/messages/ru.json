@@ -124,5 +124,14 @@
   "serviceSpa": "Спа",
   "serviceConferences": "Конференц-залы",
   "serviceRestaurants": "Рестораны",
-  "serviceSport": "Тренажёрный зал"
+  "serviceSport": "Тренажёрный зал",
+  "seeCategoryResults": {
+    "one": "Показать: {cat}, {n}",
+    "other": "Показать: {cat}, {n}"
+  },
+  "fieldStars": "Звёзды",
+  "fieldPriceFrom": "От",
+  "fieldCapacity": "Вместимость",
+  "fieldServices": "Удобства",
+  "linkCopied": "Ссылка скопирована"
 }
