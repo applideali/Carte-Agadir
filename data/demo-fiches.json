@@ -1,135 +1,226 @@
 {
-  "_note": "Branche demo/video uniquement. Champs sourcés : OpenStreetMap (API 0.6, relevé du 7 dec 2026), Wikidata Q2065708, site officiel agadir-oufella.ma (page d'accueil). Champ absent = non trouvé, jamais invente. Mention 'donnee de demo' sur chaque fiche.",
-  "places": {
-    "x-demo-agadir-oufella": {
-      "website": "https://www.agadir-oufella.ma/en/",
-      "hours": {
-        "fr": "10 h à 19 h (site officiel, jours non précisés sur la page d'accueil)",
-        "ar": "من 10 صباحًا إلى 7 مساءً (الموقع الرسمي)",
-        "en": "10 AM to 7 PM (official site, days not stated on the home page)"
-      },
-      "tags": [
-        {
-          "fr": "Forteresse historique",
-          "ar": "حصن تاريخي",
-          "en": "Historic fortress"
-        }
-      ],
-      "photos": [
-        {
-          "url": "/demo-photos/oufella-1.jpg",
-          "credit": "Daniel*D, CC BY-SA 3.0, Wikimedia Commons"
-        },
-        {
-          "url": "/demo-photos/oufella-2.jpg",
-          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
-        },
-        {
-          "url": "/demo-photos/oufella-3.jpg",
-          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
-        },
-        {
-          "url": "/demo-photos/oufella-4.jpg",
-          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
-        },
-        {
-          "url": "/demo-photos/oufella-5.jpg",
-          "credit": "Mwintirew, CC BY-SA 4.0, Wikimedia Commons"
-        }
-      ]
-    },
-    "osm-9": {
-      "tags": [
-        {
-          "fr": "Sable (OpenStreetMap)",
-          "ar": "رمل (OpenStreetMap)",
-          "en": "Sand (OpenStreetMap)"
-        }
-      ],
-      "photos": [
-        {
-          "url": "/demo-photos/plage-1.jpg",
-          "credit": "Michel Terrier, CC0, Wikimedia Commons"
-        },
-        {
-          "url": "/demo-photos/plage-3.jpg",
-          "credit": "Rolf Dietrich Brecher, CC BY-SA 2.0, Wikimedia Commons"
-        },
-        {
-          "url": "/demo-photos/plage-4.jpg",
-          "credit": "AJSPARK4444, CC BY-SA 4.0, Wikimedia Commons"
-        }
-      ],
-      "description": {
-        "fr": "Longue plage de sable fin le long de la baie d'Agadir, bordée par la promenade de la Corniche.",
-        "ar": "شاطئ طويل من الرمل الناعم على امتداد خليج أكادير، يحاذيه ممشى الكورنيش.",
-        "en": "Long beach of fine sand along the bay of Agadir, lined by the Corniche promenade."
-      }
-    },
-    "osm-10": {
-      "phone": "+212 5 28 82 86 86",
-      "website": "https://marinaagadir.com/corniche-agadir/",
-      "tags": [
-        {
-          "fr": "Port de plaisance",
-          "ar": "ميناء ترفيهي",
-          "en": "Marina"
-        }
-      ],
-      "photos": [
-        {
-          "url": "/demo-photos/marina-1.jpg",
-          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
-        },
-        {
-          "url": "/demo-photos/marina-2.jpg",
-          "credit": "Hiba raissi, CC BY-SA 4.0, Wikimedia Commons"
-        },
-        {
-          "url": "/demo-photos/marina-3.jpg",
-          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
-        },
-        {
-          "url": "/demo-photos/marina-4.jpg",
-          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
-        }
-      ]
-    },
-    "osm-14": {
-      "hours": {
-        "fr": "Du mardi au dimanche, 24 h/24 (OpenStreetMap)",
-        "ar": "من الثلاثاء إلى الأحد، على مدار الساعة (OpenStreetMap)",
-        "en": "Tuesday to Sunday, 24 hours (OpenStreetMap)"
-      },
-      "address": {
-        "fr": "Agadir",
-        "ar": "أكادير",
-        "en": "Agadir"
-      },
-      "photos": [
-        {
-          "url": "/demo-photos/souk-1.jpg",
-          "credit": "Anass Sedrati, CC BY-SA 4.0, Wikimedia Commons"
-        },
-        {
-          "url": "/demo-photos/souk-2.jpg",
-          "credit": "Anass Sedrati, CC BY-SA 4.0, Wikimedia Commons"
-        },
-        {
-          "url": "/demo-photos/souk-3.jpg",
-          "credit": "Krzysztof Belczyński, CC BY-SA 2.0, Wikimedia Commons"
-        }
-      ]
+ "_note": "Branche demo/video uniquement. Champs sourcés : OpenStreetMap (API 0.6, relevé du 7 dec 2026), Wikidata Q2065708, site officiel agadir-oufella.ma (page d'accueil). Champ absent = non trouvé, jamais invente. Mention 'donnee de demo' sur chaque fiche.",
+ "places": {
+  "x-demo-agadir-oufella": {
+   "website": "https://www.agadir-oufella.ma/en/",
+   "hours": {
+    "fr": "10 h à 19 h (site officiel, jours non précisés sur la page d'accueil)",
+    "ar": "من 10 صباحًا إلى 7 مساءً (الموقع الرسمي)",
+    "en": "10 AM to 7 PM (official site, days not stated on the home page)"
+   },
+   "tags": [
+    {
+     "fr": "Forteresse historique",
+     "ar": "حصن تاريخي",
+     "en": "Historic fortress"
     }
+   ],
+   "photos": [
+    {
+     "url": "/demo-photos/oufella-1.jpg",
+     "credit": "Daniel*D, CC BY-SA 3.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/oufella-2.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/oufella-3.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/oufella-4.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/oufella-5.jpg",
+     "credit": "Mwintirew, CC BY-SA 4.0, Wikimedia Commons"
+    }
+   ]
   },
-  "demoTag": {
-    "fr": "Donnée de démo",
-    "ar": "بيانات تجريبية",
-    "en": "Demo data"
+  "osm-9": {
+   "tags": [
+    {
+     "fr": "Sable (OpenStreetMap)",
+     "ar": "رمل (OpenStreetMap)",
+     "en": "Sand (OpenStreetMap)"
+    }
+   ],
+   "photos": [
+    {
+     "url": "/demo-photos/plage-1.jpg",
+     "credit": "Michel Terrier, CC0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/plage-3.jpg",
+     "credit": "Rolf Dietrich Brecher, CC BY-SA 2.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/plage-4.jpg",
+     "credit": "AJSPARK4444, CC BY-SA 4.0, Wikimedia Commons"
+    }
+   ],
+   "description": {
+    "fr": "Longue plage de sable fin le long de la baie d'Agadir, bordée par la promenade de la Corniche.",
+    "ar": "شاطئ طويل من الرمل الناعم على امتداد خليج أكادير، يحاذيه ممشى الكورنيش.",
+    "en": "Long beach of fine sand along the bay of Agadir, lined by the Corniche promenade."
+   }
   },
-  "demoPhotoTag": {
-    "fr": "Photos de démonstration",
-    "ar": "صور تجريبية",
-    "en": "Demo photos"
+  "osm-10": {
+   "phone": "+212 5 28 82 86 86",
+   "website": "https://marinaagadir.com/corniche-agadir/",
+   "tags": [
+    {
+     "fr": "Port de plaisance",
+     "ar": "ميناء ترفيهي",
+     "en": "Marina"
+    }
+   ],
+   "photos": [
+    {
+     "url": "/demo-photos/marina-1.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/marina-2.jpg",
+     "credit": "Hiba raissi, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/marina-3.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/marina-4.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
+    }
+   ]
+  },
+  "osm-14": {
+   "hours": {
+    "fr": "Du mardi au dimanche, 24 h/24 (OpenStreetMap)",
+    "ar": "من الثلاثاء إلى الأحد، على مدار الساعة (OpenStreetMap)",
+    "en": "Tuesday to Sunday, 24 hours (OpenStreetMap)"
+   },
+   "address": {
+    "fr": "Agadir",
+    "ar": "أكادير",
+    "en": "Agadir"
+   },
+   "photos": [
+    {
+     "url": "/demo-photos/souk-1.jpg",
+     "credit": "Anass Sedrati, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/souk-2.jpg",
+     "credit": "Anass Sedrati, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/souk-3.jpg",
+     "credit": "Krzysztof Belczyński, CC BY-SA 2.0, Wikimedia Commons"
+    }
+   ]
   }
+ },
+ "demoTag": {
+  "fr": "Donnée de démo",
+  "ar": "بيانات تجريبية",
+  "en": "Demo data"
+ },
+ "demoPhotoTag": {
+  "fr": "Photos de démonstration",
+  "ar": "صور تجريبية",
+  "en": "Demo photos"
+ },
+ "additions": [
+  {
+   "id": "x-demo-hotel-exemple",
+   "category": "hebergement",
+   "name": {
+    "latin": "Hôtel d'exemple (démo)"
+   },
+   "lat": 30.4176,
+   "lng": -9.5934,
+   "stars": 4,
+   "capacity": {
+    "fr": "120 chambres (exemple)",
+    "en": "120 rooms (example)",
+    "ar": "120 غرفة (مثال)"
+   },
+   "services": [
+    "piscine",
+    "spa",
+    "restaurants",
+    "sport",
+    "conferences"
+   ],
+   "description": {
+    "fr": "Fiche de démonstration : hôtel fictif pour montrer les champs d'une fiche hébergement.",
+    "en": "Demo listing: a fictional hotel showing the fields of an accommodation page.",
+    "ar": "بطاقة تجريبية: فندق افتراضي لعرض حقول بطاقة الإقامة."
+   },
+   "photos": [
+    {
+     "url": "/demo-photos/hotel-1.jpg",
+     "credit": "Anass Sedrati, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/hotel-2.jpg",
+     "credit": "Mike Peel, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/hotel-3.jpg",
+     "credit": "Mike Peel, CC BY-SA 4.0, Wikimedia Commons"
+    }
+   ],
+   "tags": [],
+   "example": false
+  },
+  {
+   "id": "x-demo-resto-exemple",
+   "category": "restaurants",
+   "name": {
+    "latin": "Restaurant d'exemple (démo)"
+   },
+   "lat": 30.42,
+   "lng": -9.591,
+   "hours": {
+    "fr": "Tous les jours, 12 h à 23 h (exemple)",
+    "en": "Every day, 12 pm to 11 pm (example)",
+    "ar": "كل يوم من 12 إلى 23 (مثال)"
+   },
+   "cuisine": {
+    "fr": "Cuisine marocaine (exemple)",
+    "en": "Moroccan cuisine (example)",
+    "ar": "مطبخ مغربي (مثال)"
+   },
+   "description": {
+    "fr": "Fiche de démonstration : restaurant fictif, cuisine marocaine, terrasse.",
+    "en": "Demo listing: a fictional restaurant, Moroccan cuisine, terrace.",
+    "ar": "بطاقة تجريبية: مطعم افتراضي، مطبخ مغربي، شرفة."
+   },
+   "photos": [
+    {
+     "url": "/demo-photos/resto-1.jpg",
+     "credit": "Ypsilon, CC0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/resto-2.jpg",
+     "credit": "Karen and Brad Emerson, CC BY 2.0, Wikimedia Commons"
+    },
+    {
+     "url": "/demo-photos/resto-3.jpg",
+     "credit": "Sharon Hahn Darlin, CC BY 2.0, Wikimedia Commons"
+    }
+   ],
+   "tags": [
+    {
+     "fr": "Cuisine marocaine (exemple)",
+     "en": "Moroccan cuisine (example)",
+     "ar": "مطبخ مغربي (مثال)"
+    }
+   ],
+   "example": false
+  }
+ ]
 }
