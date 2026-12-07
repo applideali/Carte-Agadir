@@ -27,6 +27,11 @@ export function parseShortlinks(raw) {
 }
 
 // Regles Vercel : une par code, exacte (aucun joker), temporaire (permanent false = 307 ; 308 figerait le QR imprime).
+// Deux regles exactes par code : avec et sans barre oblique finale (verifie le 7 dec 2026 :
+// Vercel ne couvre pas /q/agadir/ avec la seule regle /q/agadir ; le joker reste interdit).
 export function redirectsFrom(cfg) {
-  return cfg.links.map((l) => ({ source: `/q/${l.code}`, destination: l.target, permanent: false }))
+  return cfg.links.flatMap((l) => [
+    { source: `/q/${l.code}`, destination: l.target, permanent: false },
+    { source: `/q/${l.code}/`, destination: l.target, permanent: false },
+  ])
 }

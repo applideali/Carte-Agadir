@@ -18,3 +18,10 @@ PRD F1.1-F1.3 (entree par QR, ancien QR renvoyé vers la carte actuelle) et F5.7
 
 ## Consequences
 - Deux sauts au scan : /q/<code> (307) -> / -> (script client) -> /<langue>/. Mesure locale en test e2e ; le 307 reel et l'en-tete Location sont verifies a la main sur le deploiement, la 4G reelle reste non prouvee.
+
+## Reserve de revue levee le 7 dec 2026
+
+- /q/<code>/ (barre oblique finale) : Vercel ne la couvre pas avec la seule regle exacte (verifie par curl, 404). Deux regles exactes generees par code desormais, toujours aucun joker.
+- make-qr.mjs avertit quand l'origine finit par vercel.app : "QR de test, non imprimable".
+- Controle de synchro : une seule voie, le test Vitest scripts/lib/shortlinks.sync.test.mjs ; le mode --check du script est retire.
+

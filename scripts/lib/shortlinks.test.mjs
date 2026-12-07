@@ -27,10 +27,13 @@ describe("config des liens courts : refusee si dangereuse, jamais de redirection
   })
 })
 
-describe("regles generees : une par code, temporaire (307), joker interdit", () => {
-  it("source /q/<code>, destination la cible, permanent false", () => {
+describe("regles generees : deux regles exactes par code, temporaire (307), joker interdit", () => {
+  it("/q/<code> et /q/<code>/ (Vercel ne couvre pas la barre finale), destination la cible, permanent false", () => {
     const rules = redirectsFrom(parseShortlinks(base))
-    expect(rules).toEqual([{ source: "/q/agadir", destination: "/", permanent: false }])
+    expect(rules).toEqual([
+      { source: "/q/agadir", destination: "/", permanent: false },
+      { source: "/q/agadir/", destination: "/", permanent: false },
+    ])
   })
   it("aucune regle a joker", () => {
     const rules = redirectsFrom(parseShortlinks({ ...base, links: [{ code: "a", target: "/" }, { code: "b2", target: "/" }] }))

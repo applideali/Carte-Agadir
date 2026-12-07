@@ -38,3 +38,15 @@ test("anti redirection ouverte : /q/https://evil.com ne redirige pas", async ({ 
   expect(res?.status()).toBe(404)
   await expect(page).toHaveURL(/evil\.com$/)
 })
+
+test("barre oblique finale : /q/agadir/ redirige aussi (reserve R1 de la revue)", async ({ browser }) => {
+  const ctx = await browser.newContext({ locale: "de-DE" })
+  const page = await ctx.newPage()
+  const hops: string[] = []
+  page.on("response", (r) => { if ([301, 302, 307, 308].includes(r.status())) hops.push(`${r.status()} ${r.url()} -> ${r.headers()["location"]}`) })
+  await page.goto("/q/agadir/")
+  await expect(page).toHaveURL(/\/de\/$/)
+  expect(page.url()).not.toContain("?")
+  expect(hops.filter((h) => h.startsWith("307")).length).toBeGreaterThanOrEqual(1)
+  await ctx.close()
+})

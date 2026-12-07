@@ -1,5 +1,7 @@
-// Genere vercel.json depuis config/shortlinks.json (source unique). --check : compare sans ecrire (CI).
-// Usage : node scripts/sync-shortlinks.mjs [--check]
+// Genere vercel.json depuis config/shortlinks.json (source unique).
+// Controle de synchro : scripts/lib/shortlinks.sync.test.mjs (Vitest) est la seule voie de controle,
+// pas de --check ici (decision du tech lead du 7 dec 2026).
+// Usage : node scripts/sync-shortlinks.mjs
 import { readFileSync, writeFileSync } from "node:fs"
 import { parseShortlinks, redirectsFrom } from "./lib/shortlinks.mjs"
 
@@ -9,12 +11,5 @@ let existing = {}
 try { existing = JSON.parse(readFileSync(path, "utf8")) } catch { /* premier run */ }
 const next = { ...existing, redirects: redirectsFrom(cfg) }
 
-if (process.argv.includes("--check")) {
-  const cur = JSON.stringify(existing.redirects ?? null)
-  const want = JSON.stringify(next.redirects)
-  if (cur !== want) { console.error("vercel.json n'est pas a jour : lancer node scripts/sync-shortlinks.mjs"); process.exit(1) }
-  console.log("vercel.json conforme a config/shortlinks.json")
-} else {
-  writeFileSync(path, JSON.stringify(next, null, 2) + "\n")
-  console.log("vercel.json ecrit :", next.redirects.length, "redirection(s) 307")
-}
+writeFileSync(path, JSON.stringify(next, null, 2) + "\n")
+console.log("vercel.json ecrit :", next.redirects.length, "redirection(s) 307")

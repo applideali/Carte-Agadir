@@ -4,6 +4,11 @@
       "source": "/q/agadir",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/q/agadir/",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

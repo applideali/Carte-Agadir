@@ -8,6 +8,8 @@ import { parseShortlinks } from "./lib/shortlinks.mjs"
 
 const raw = JSON.parse(readFileSync(new URL("../config/shortlinks.json", import.meta.url), "utf8"))
 const cfg = parseShortlinks(raw)
+// Garde-fou (revue tech lead 7 dec 2026) : sur le domaine de demo, les QR sont des tests, jamais pour impression.
+if (cfg.origin.endsWith("vercel.app")) console.warn(`AVERTISSEMENT : origine ${cfg.origin} (vercel.app) -> QR de test, non imprimable.`)
 // Valeurs de travail A VALIDER AVEC L'IMPRIMEUR (PRD F5.7 : 6 cm, zone de silence 4 modules).
 const qr = raw.qr ?? {}
 const ECC = qr.errorCorrection ?? "M"
