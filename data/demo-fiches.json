@@ -18,7 +18,23 @@
       "photos": [
         {
           "url": "/demo-photos/oufella-1.jpg",
-          "credit": "Daniel*D, CC BY-SA 3.0, Wikimedia Commons (photo provisoire, a remplacer par la selection du design)"
+          "credit": "Daniel*D, CC BY-SA 3.0, Wikimedia Commons"
+        },
+        {
+          "url": "/demo-photos/oufella-2.jpg",
+          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
+        },
+        {
+          "url": "/demo-photos/oufella-3.jpg",
+          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
+        },
+        {
+          "url": "/demo-photos/oufella-4.jpg",
+          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
+        },
+        {
+          "url": "/demo-photos/oufella-5.jpg",
+          "credit": "Mwintirew, CC BY-SA 4.0, Wikimedia Commons"
         }
       ]
     },
@@ -28,6 +44,20 @@
           "fr": "Sable (OpenStreetMap)",
           "ar": "رمل (OpenStreetMap)",
           "en": "Sand (OpenStreetMap)"
+        }
+      ],
+      "photos": [
+        {
+          "url": "/demo-photos/plage-1.jpg",
+          "credit": "Michel Terrier, CC0, Wikimedia Commons"
+        },
+        {
+          "url": "/demo-photos/plage-3.jpg",
+          "credit": "Rolf Dietrich Brecher, CC BY-SA 2.0, Wikimedia Commons"
+        },
+        {
+          "url": "/demo-photos/plage-4.jpg",
+          "credit": "AJSPARK4444, CC BY-SA 4.0, Wikimedia Commons"
         }
       ]
     },
@@ -39,6 +69,16 @@
           "fr": "Port de plaisance",
           "ar": "ميناء ترفيهي",
           "en": "Marina"
+        }
+      ],
+      "photos": [
+        {
+          "url": "/demo-photos/marina-1.jpg",
+          "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons"
+        },
+        {
+          "url": "/demo-photos/marina-2.jpg",
+          "credit": "Hiba raissi, CC BY-SA 4.0, Wikimedia Commons"
         }
       ]
     },
