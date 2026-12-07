@@ -1,0 +1,203 @@
+{
+ "_note": "Lieux de demonstration reels d'Agadir (decision d'Ali du 7 dec). demo=true dans Sanity, ids x-demo-*. Positions : Nominatim (estimees tant que non verifiees dans le Studio) sauf Agadir Oufella (Wikipedia/Wikidata Q2065708). Retirer = supprimer les documents place-x-demo-* dans le Studio.",
+ "rows": [
+  {
+   "id": "timoulay",
+   "nom": "Hôtel Timoulay",
+   "categorie": "Hébergement",
+   "lat": "30.3967183",
+   "lon": "-9.5939441",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "argana",
+   "nom": "Hôtel Argana",
+   "categorie": "Hébergement",
+   "lat": "30.4134319",
+   "lon": "-9.5982131",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "oasis",
+   "nom": "Oasis",
+   "categorie": "Hébergement",
+   "lat": "30.4228614",
+   "lon": "-9.6069114",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "sindibad",
+   "nom": "Hotel Sindibad",
+   "categorie": "Hébergement",
+   "lat": "30.4246962",
+   "lon": "-9.5929787",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "ardoise-gourmande",
+   "nom": "L'Ardoise Gourmande",
+   "categorie": "Restaurants",
+   "lat": "30.4229017",
+   "lon": "-9.6027282",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "petit-pecheur",
+   "nom": "Le Petit Pêcheur",
+   "categorie": "Restaurants",
+   "lat": "30.3958783",
+   "lon": "-9.5465216",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "la-fontaine",
+   "nom": "La Fontaine",
+   "categorie": "Restaurants",
+   "lat": "30.4161923",
+   "lon": "-9.5955963",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "le-dome",
+   "nom": "LE DOME",
+   "categorie": "Restaurants",
+   "lat": "30.4211783",
+   "lon": "-9.6002334",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "plage-anza",
+   "nom": "Plage d'Anza",
+   "categorie": "Plages et loisirs",
+   "lat": "30.4520064",
+   "lon": "-9.6590808",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim (noeud Anza)",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "agadir-oufella",
+   "nom": "Agadir Oufella (Kasbah)",
+   "categorie": "Culture et patrimoine",
+   "lat": "30.429439",
+   "lon": "-9.624170",
+   "locationSource": "manuel",
+   "source": "Wikipedia et Wikidata Q2065708",
+   "url": "https://fr.wikipedia.org/wiki/Agadir_Oufella",
+   "position_estimee": "non"
+  },
+  {
+   "id": "mosquee-loubnan",
+   "nom": "Mosquée Loubnan",
+   "categorie": "Culture et patrimoine",
+   "lat": "30.4227402",
+   "lon": "-9.6007472",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "theatre-de-verdure",
+   "nom": "Theatre De Verdure",
+   "categorie": "Culture et patrimoine",
+   "lat": "30.4144848",
+   "lon": "-9.5984158",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "sainte-anne",
+   "nom": "Église catholique Sainte-Anne",
+   "categorie": "Culture et patrimoine",
+   "lat": "30.4143898",
+   "lon": "-9.5877017",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "vallee-des-oiseaux",
+   "nom": "Vallée des Oiseaux",
+   "categorie": "Nature et parcs",
+   "lat": "30.4196283",
+   "lon": "-9.6019903",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "marina-agadir",
+   "nom": "Marina d'Agadir",
+   "categorie": "Pratique",
+   "lat": "30.4250461",
+   "lon": "-9.6170696",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "aswak-assalam",
+   "nom": "Aswak Assalam",
+   "categorie": "Pratique",
+   "lat": "30.4064546",
+   "lon": "-9.5379665",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "gare-routiere",
+   "nom": "Gare Routiere",
+   "categorie": "Pratique",
+   "lat": "30.4167358",
+   "lon": "-9.5660019",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  },
+  {
+   "id": "port-agadir",
+   "nom": "Port d'Agadir",
+   "categorie": "Pratique",
+   "lat": "30.4228299",
+   "lon": "-9.6419175",
+   "locationSource": "adresse",
+   "source": "OpenStreetMap via Nominatim (noeud quartier)",
+   "url": "https://nominatim.openstreetmap.org/",
+   "position_estimee": "oui"
+  }
+ ]
+}

@@ -64,6 +64,7 @@ Code partage dans scripts/lib/ : config (projet Sanity + chemins par variables d
 - `import-sanity.mjs` : import/rejeu des 20 OSM (createIfNotExists ; patch limite aux champs importes en rejeu).
 - `geocode-excel.mjs` : geocodage Nominatim conforme a la politique officielle (1 req/s, un fil, User-Agent identifiant sans email personnel, cache, usage unique). Les coordonnees visibles dans les liens Bing/Google sont extraites avant toute requete.
 - `import-excel.mjs` : import des 3 feuilles de l'Excel client. Essai a blanc par defaut, `--write` pour executer. NDJSON + rapport complet.
+- `import-demo.mjs` : import des lieux de demonstration (data/lieux_demo.json, ADR 2026-12-07-lieux-demo). Meme validation que l'Excel. Marquage demo : champ `demo: true` du schema et ids `x-demo-*` ; pour retirer les lieux demo, supprimer les documents `place-x-demo-*` dans le Studio. Positions Nominatim = estimees tant que non verifiees dans le Studio.
 - Jetons d'ecriture : crees dans Manage a chaque besoin, role minimal, expiration 30 jours, revoques juste apres usage, jamais dans le code, le zip ni les messages.
 - Regles d'import detaillees : ADR 2026-12-07-import-excel.
 
@@ -85,11 +86,11 @@ Une seule commande : `npm run test:all` = tsc racine + tsc studio + Vitest + ast
 carte/
   astro.config.mjs, package.json, playwright.config.ts, tsconfig.json, vitest.config.ts, components.json, README.md
   config/        categories.json, categories.provisional.json, languages.json, zones.json, services.json, sanity.json, iconNames.ts (dans src/config)
-  data/          lieux_agadir.json, lieux_agadir.csv, ATTRIBUTION.txt
+  data/          lieux_agadir.json, lieux_agadir.csv, lieux_demo.json, ATTRIBUTION.txt
   docs/          ARCHITECTURE.md (ce fichier), ETAT.md, TESTS.md, adr/ (une decision par fichier date)
   e2e/           specs Playwright par code AC + gabarits visuels (snapshots par langue et largeur)
   public/        agadir.pmtiles, tuiles vectorielles, fonts/, sprites/
-  scripts/       import-sanity.mjs, import-excel.mjs, geocode-excel.mjs, lib/ (config, text, geo, price, placeDocs, sanityClient)
+  scripts/       import-sanity.mjs, import-excel.mjs, import-demo.mjs, geocode-excel.mjs, lib/ (config, text, geo, price, placeDocs, sanityClient)
   src/
     adapters/    placeSource.ts (composition), jsonPlaces.ts, sanity/ (config, doc, query, parse, repository, serialize), localFavorites.ts, localLanguage.ts, places.contract.test.ts
     components/  BottomNav.astro, ui/ (badge, button, card, drawer, select — shadcn copie)

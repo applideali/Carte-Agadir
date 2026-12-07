@@ -124,6 +124,7 @@ export const place = defineType({
         return age > 365 * 24 * 3600 * 1000 ? ({ message: "Vérification de plus d'un an", level: "warning" } as never) : true
       }) }),
     defineField({ name: "example", title: "Donnée d'exemple", type: "boolean", group: "controle", initialValue: true }),
+    defineField({ name: "demo", title: "Lieu de démonstration (donnée réelle de test, facile à retirer : filtrer _id place-x-demo-*)", type: "boolean", group: "controle", initialValue: false }),
     defineField({ name: "source", title: "Source", type: "string", group: "controle" }),
     defineField({ name: "sourceUrl", title: "URL source", type: "url", group: "controle" }),
     defineField({ name: "licence", title: "Licence", type: "string", group: "controle" }),
