@@ -37,6 +37,7 @@ const icons = { hours: Clock, price: Star, visitDuration: Route, accessibility: 
 const keyLabel = { hours: "hours", price: "price", visitDuration: "visitDuration", accessibility: "accessibility", howToGet: "howToGet" } as const
 const tags = (p.tags ?? []).map((x) => pick(x, lang)).filter(Boolean) as string[]
 const area = pick(p.area, lang)
+const description = pick(p.description, lang)
 const verified = fiche.verifiedAt ? bidiSafe(formatDayMonth(fiche.verifiedAt), lang) : null
 const statusText = statusLine(fiche, lang)
 const line = previewLine(p, lang)
@@ -70,6 +71,7 @@ const photo = gallery[0]
         </div>
         <h1 class="fi-title">{nameIsLatinInArabicPage(p, lang) ? <bdi dir="ltr" lang={DEFAULT_LANG}>{fiche.name}</bdi> : fiche.name}</h1>
         {(area || line) && <p class="fi-sub">{[area, line].filter(Boolean).join(" · ")}</p>}
+        {description && <p class="fi-desc">{description}</p>}
         {fields.length > 0 && (
           <ul class="fi-fields">
             {fields.map((f) => (

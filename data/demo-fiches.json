@@ -59,7 +59,12 @@
           "url": "/demo-photos/plage-4.jpg",
           "credit": "AJSPARK4444, CC BY-SA 4.0, Wikimedia Commons"
         }
-      ]
+      ],
+      "description": {
+        "fr": "Longue plage de sable fin le long de la baie d'Agadir, bordée par la promenade de la Corniche.",
+        "ar": "شاطئ طويل من الرمل الناعم على امتداد خليج أكادير، يحاذيه ممشى الكورنيش.",
+        "en": "Long beach of fine sand along the bay of Agadir, lined by the Corniche promenade."
+      }
     },
     "osm-10": {
       "phone": "+212 5 28 82 86 86",
@@ -121,5 +126,10 @@
     "fr": "Donnée de démo",
     "ar": "بيانات تجريبية",
     "en": "Demo data"
+  },
+  "demoPhotoTag": {
+    "fr": "Photos de démonstration",
+    "ar": "صور تجريبية",
+    "en": "Demo photos"
   }
 }
