@@ -67,6 +67,7 @@ Code partage dans scripts/lib/ : config (projet Sanity + chemins par variables d
 - `import-demo.mjs` : import des lieux de demonstration (data/lieux_demo.json, ADR 2026-12-07-lieux-demo). Meme validation que l'Excel. Marquage demo : champ `demo: true` du schema et ids `x-demo-*` ; pour retirer les lieux demo, supprimer les documents `place-x-demo-*` dans le Studio. Positions Nominatim = estimees tant que non verifiees dans le Studio.
 - Jetons d'ecriture : crees dans Manage a chaque besoin, role minimal, expiration 30 jours, revoques juste apres usage, jamais dans le code, le zip ni les messages.
 - Regles d'import detaillees : ADR 2026-12-07-import-excel.
+- Liens courts et QR (ADR 2026-12-07-liens-courts-qr) : config/shortlinks.json est la source unique. `sync-shortlinks.mjs` en genere vercel.json (regles 307 exactes, aucun joker) ; `make-qr.mjs` produit SVG + PNG par code dans out/ (ignore par git). Le serveur de test rejoue les memes regles depuis la config ; le 307 reel est verifie a la main sur le deploiement.
 
 ## 4. Back-office Studio (studio/)
 

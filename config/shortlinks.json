@@ -1,0 +1,8 @@
+{
+  "_note": "Liens courts QR (brique 1, go d'Ali du 7 dec 2026, spec Hicham). Source unique : regles Vercel (scripts/sync-shortlinks.mjs -> vercel.json), script QR (scripts/make-qr.mjs) et tests. Cible de la brique 1 : la racine uniquement (detection de langue existante, aucun parametre). Le domaine client definitif remplacera origin quand Ali l'aura choisi : un QR imprime encode origin + /q/<code>, jamais la cible. Comptage des scans : hors perimetre (fonction + loi 09-08, plus tard).",
+  "origin": "https://carte-agadir.vercel.app",
+  "qr": { "errorCorrection": "M", "sizeCm": 6, "quietModules": 4, "dpiPrint": 300, "_note": "sizeCm, quietModules et dpiPrint : valeurs de travail A VALIDER AVEC L'IMPRIMEUR (PRD F5.7)" },
+  "links": [
+    { "code": "agadir", "target": "/" }
+  ]
+}

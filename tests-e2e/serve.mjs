@@ -2,7 +2,10 @@ import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
-export function start(root, port) {
+export function start(root, port, redirects) {
+// redirects : Map chemin exact -> cible (regles 307 lues depuis config/shortlinks.json).
+// Rejoue les regles de vercel.json pour les tests locaux : ce serveur n'est PAS Vercel,
+// le 307 reel est verifie a la main sur le deploiement.
 const types = { '.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.woff2':'font/woff2','.ico':'image/x-icon','.svg':'image/svg+xml','.txt':'text/plain','.pmtiles':'application/octet-stream' }
 const cache = new Map()
 function resolve(p) {
@@ -13,6 +16,9 @@ function resolve(p) {
   }
 }
 return http.createServer((req, res) => {
+  const pathname = decodeURIComponent((req.url || '/').split('?')[0])
+  const target = redirects?.get(pathname)
+  if (target) { res.writeHead(307, { location: target }); return res.end() }
   const f = resolve(req.url === '/' ? '/index.html' : req.url)
   if (!f) { const nf = path.join(root, '404.html'); if (fs.existsSync(nf)) { res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' }); return res.end(fs.readFileSync(nf)) } res.writeHead(404); return res.end('nf') }
   const ext = path.extname(f); const ct = types[ext] || 'application/octet-stream'

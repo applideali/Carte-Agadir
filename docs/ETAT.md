@@ -34,6 +34,13 @@ Carte et marqueurs (F2.3, AC-01), langue detectee et memorisee (F1.3, AC-16) ave
 - Lecteur d'ecran. Contraste des pictogrammes et pastilles (1.4.11), non couvert par axe-core. Police tifinagh sur un telephone qui n'en a pas.
 - Captures de reference : creees par la machine, non relues.
 
+## Brique liens courts / QR (7 dec, go d'Ali)
+
+- Construit : config/shortlinks.json (source unique, code agadir -> racine), vercel.json genere (une regle 307 exacte, aucun joker), scripts/make-qr.mjs (SVG + PNG par code dans out/qr/, correction M, 6 cm / zone 4 modules / 300 dpi a valider imprimeur), serveur de test rejouant les regles depuis la config.
+- Tests : config (cibles relatives, codes, doublons, origine), sync vercel.json, e2e de-DE stockage vide (chaine /q/agadir -> / -> /de/ sans parametre, interface en allemand, carte chargee, 307 exige, 301/308 refuse, temps mesure et annote), code inconnu = 404, /q/https://evil.com = 404.
+- Non prouve par les tests : le 307 REEL de Vercel et l'en-tete Location (verification manuelle sur le deploiement, consignee ici apres deploy), la 4G reelle.
+- Reporte (decisions d'Ali) : comptage des scans (fonction + loi 09-08), QR par lieu (option A), domaine client definitif (origin de la config a changer alors).
+
 ## Ecarts PRD connus (reels, a traiter)
 
 - Favoris : persistes (localStorage derriere FavoritesStore, tests AC-14), mais AUCUN ecran Favoris : l'onglet de la barre du bas est desactive (aria-disabled), aucune page /favoris/. Le PRD montre "Mes favoris" (pages 15 et 23, F4.1 Version 1).
