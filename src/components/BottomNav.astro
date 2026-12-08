@@ -8,7 +8,7 @@ const { lang, active = "map" } = Astro.props
 ---
 <nav class="ag-nav" aria-label={t(lang, "appName")}>
   <a href={`/${lang}/`} aria-current={active === "map" ? "page" : undefined}><MapPin size={22} aria-hidden="true" />{t(lang, "tabMap")}</a>
-  <a href={`/${lang}/explorer/`} aria-current={active === "explore" ? "page" : undefined}><Compass size={22} aria-hidden="true" />{t(lang, "tabExplore")}</a>
+  <a href={`/${lang}/explorer/`} aria-current={active === "explore" ? "page" : undefined}><Compass className="ag-nav-explore" size={22} aria-hidden="true" />{t(lang, "tabExplore")}</a>
   <a href={`/${lang}/favoris/`} aria-current={active === "favorites" ? "page" : undefined}><HeartIcon />{t(lang, "tabFavorites")}</a>
   <a href={`/${lang}/plus/`} aria-current={active === "more" ? "page" : undefined}><Ellipsis size={22} aria-hidden="true" />{t(lang, "tabMore")}</a>
 </nav>

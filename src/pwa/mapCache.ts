@@ -1,9 +1,9 @@
-/** Cache de la carte hors ligne (PWA). Reglage MAP_OFFLINE : desactive par defaut.
+/** Cache de la carte hors ligne (PWA). Reglage MAP_OFFLINE : ACTIVE le 8 dec sur ordre d'Ali (la carte doit s'ouvrir hors ligne).
  *  Le nom du cache est versionne par MAP_VERSION : a chaque nouveau fond de carte,
  *  incrementer MAP_VERSION, les anciens caches sont purges (purgeOutdatedMapCaches).
  *  L'archive garde son nom agadir.pmtiles ; la renommer changerait le chemin lu par la carte
  *  (a faire seulement au prochain changement de carte, voir ADR versioning de la carte). */
-export const MAP_OFFLINE = false
+export const MAP_OFFLINE = true
 export const MAP_VERSION = 1
 export const MAP_ARCHIVE_PATH = "/agadir.pmtiles"
 

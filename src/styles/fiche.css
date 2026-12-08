@@ -66,3 +66,5 @@
 .fi-keep .ag-fav-star { width: 28px; height: 28px; }
 .ag-row-heart { opacity: 1; }
 .fi-gmaps-icon { color: var(--gmaps-blue); }
+.ag-nav a .ag-nav-explore { color: var(--explorer-blue); }
+.ag-nav a .ag-fav-star { color: var(--favori); }

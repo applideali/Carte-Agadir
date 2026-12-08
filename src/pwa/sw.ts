@@ -9,7 +9,7 @@ import { NavigationRoute, registerRoute } from "workbox-routing"
 import { CacheFirst, NetworkFirst } from "workbox-strategies"
 import { langHomePath } from "./langFallback"
 import { CACHE_POLICY } from "./cachePolicy"
-import { MAP_OFFLINE, MAP_VERSION, isMapArchiveRequest, mapCacheName, purgeOutdatedMapCaches } from "./mapCache"
+import { MAP_ARCHIVE_PATH, MAP_OFFLINE, MAP_VERSION, downloadWholeMap, isMapArchiveRequest, mapCacheName, purgeOutdatedMapCaches } from "./mapCache"
 
 /** Portee minimale du worker (la lib "webworker" entre en conflit avec "dom" dans ce projet). */
 interface WorkerScope {
@@ -66,6 +66,11 @@ if (MAP_OFFLINE) {
     new CacheFirst({ cacheName: mapCacheName(MAP_VERSION), plugins: [new RangeRequestsPlugin()] })
   )
   self.addEventListener("activate", (event) => {
-    event.waitUntil(purgeOutdatedMapCaches())
+    // purge des anciennes versions, puis telechargement complet (200) de l'archive si absente ; un echec reseau ne bloque pas l'activation
+    event.waitUntil((async () => {
+      await purgeOutdatedMapCaches()
+      const cache = await caches.open(mapCacheName(MAP_VERSION))
+      if (!(await cache.match(MAP_ARCHIVE_PATH))) await downloadWholeMap().catch(() => {})
+    })())
   })
 }

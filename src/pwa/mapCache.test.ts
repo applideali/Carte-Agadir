@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest"
 import { MAP_ARCHIVE_PATH, MAP_OFFLINE, MAP_VERSION, isMapArchiveRequest, mapCacheName, outdatedMapCaches } from "./mapCache"
 
 describe("mapCache (cache de la carte hors ligne, reglage MAP_OFFLINE)", () => {
-  it("le reglage MAP_OFFLINE est desactive par defaut", () => {
-    expect(MAP_OFFLINE).toBe(false)
+  it("le reglage MAP_OFFLINE est active (ordre d'Ali, 8 dec)", () => {
+    expect(MAP_OFFLINE).toBe(true)
   })
   it("le nom de cache est versionne par MAP_VERSION", () => {
     expect(mapCacheName(1)).toBe("agadir-map-v1")
