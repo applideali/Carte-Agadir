@@ -31,3 +31,5 @@ Documents voisins : ../ARCHITECTURE.md (structure stable), ../ETAT.md (etat chif
 - [2026-12-07-zgh-normalisation.md](2026-12-07-zgh-normalisation.md) : 2026-12-07 : normalisation de l'amazigh (zgh). Statut : EN ATTENTE (point ouvert, a voir plus tard).
 - [2026-12-07-zones-rectangles.md](2026-12-07-zones-rectangles.md) : 2026-12-07 : zones et rectangles de validation. Statut : acceptee pour le mecanisme ; rectangle souss-massa PROPOSE, A CONFIRMER.
 - [2026-12-08-pwa-prod-hors-ligne.md](2026-12-08-pwa-prod-hors-ligne.md) : 2026-12-08 : PWA en production, carte hors ligne activee, etoile doree, boussole Explorer. Statut : DECIDE par Ali.
+
+Documentation d'ensemble de la PWA : [../PWA.md](../PWA.md).
