@@ -1,0 +1,290 @@
+{
+ "_note": "Jeu mock data. Photos Wikimedia Commons sous licence libre, credit auteur+licence par photo. Donnee de demonstration, a remplacer par les vraies donnees.",
+ "demoTag": {
+  "fr": "Donnée de démo",
+  "ar": "بيانات تجريبية",
+  "en": "Demo data"
+ },
+ "demoPhotoTag": {
+  "fr": "Photos de démonstration",
+  "ar": "صور تجريبية",
+  "en": "Demo photos"
+ },
+ "patches": {
+  "x-demo-agadir-oufella": {
+   "website": "https://www.agadir-oufella.ma/en/",
+   "hours": {
+    "fr": "10 h à 19 h (site officiel, jours non précisés sur la page d'accueil)",
+    "ar": "من 10 صباحًا إلى 7 مساءً (الموقع الرسمي)",
+    "en": "10 AM to 7 PM (official site, days not stated on the home page)"
+   },
+   "tags": [
+    {
+     "fr": "Forteresse historique",
+     "ar": "حصن تاريخي",
+     "en": "Historic fortress"
+    }
+   ],
+   "photos": [
+    {
+     "file": "oufella-1.jpg",
+     "credit": "Daniel*D, CC BY-SA 3.0, Wikimedia Commons",
+     "author": "Daniel*D",
+     "licence": "CC BY-SA 3.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_ruines_Kasbah_0001.JPG"
+    },
+    {
+     "file": "oufella-2.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Abdeaitali",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Camels_stand_after_renovation_-_Kasbah_of_Agadir_Oufella_2.jpg"
+    },
+    {
+     "file": "oufella-3.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Abdeaitali",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Port_of_Agadir_from_Kasbah_of_Agadir_Oufella.jpg"
+    },
+    {
+     "file": "oufella-4.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Abdeaitali",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:South_view_from_the_Kasbah_of_Agadir_Oufella_2.jpg"
+    },
+    {
+     "file": "oufella-5.jpg",
+     "credit": "Mwintirew, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Mwintirew",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Kasbah_of_Agadir_Oufella.jpg"
+    }
+   ]
+  },
+  "osm-9": {
+   "tags": [
+    {
+     "fr": "Sable (OpenStreetMap)",
+     "ar": "رمل (OpenStreetMap)",
+     "en": "Sand (OpenStreetMap)"
+    }
+   ],
+   "photos": [
+    {
+     "file": "plage-1.jpg",
+     "credit": "Michel Terrier, CC0, Wikimedia Commons",
+     "author": "Michel Terrier",
+     "licence": "CC0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_-_2013.jpg"
+    },
+    {
+     "file": "plage-3.jpg",
+     "credit": "Rolf Dietrich Brecher, CC BY-SA 2.0, Wikimedia Commons",
+     "author": "Rolf Dietrich Brecher",
+     "licence": "CC BY-SA 2.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_Beach_(16749781061).jpg"
+    },
+    {
+     "file": "plage-4.jpg",
+     "credit": "AJSPARK4444, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "AJSPARK4444",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_bay.jpg"
+    }
+   ],
+   "description": {
+    "fr": "Longue plage de sable fin le long de la baie d'Agadir, bordée par la promenade de la Corniche.",
+    "ar": "شاطئ طويل من الرمل الناعم على امتداد خليج أكادير، يحاذيه ممشى الكورنيش.",
+    "en": "Long beach of fine sand along the bay of Agadir, lined by the Corniche promenade."
+   }
+  },
+  "osm-10": {
+   "phone": "+212 5 28 82 86 86",
+   "website": "https://marinaagadir.com/corniche-agadir/",
+   "tags": [
+    {
+     "fr": "Port de plaisance",
+     "ar": "ميناء ترفيهي",
+     "en": "Marina"
+    }
+   ],
+   "photos": [
+    {
+     "file": "marina-1.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Abdeaitali",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Entrance_Marina_Agadir.jpg"
+    },
+    {
+     "file": "marina-2.jpg",
+     "credit": "Hiba raissi, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Hiba raissi",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Marina_agadir_au_coucher_du_soleil.jpg"
+    },
+    {
+     "file": "marina-3.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Abdeaitali",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Marina_Agadir_yacht_terminal_2020.jpg"
+    },
+    {
+     "file": "marina-4.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Abdeaitali",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Boat_in_Agadir_Marina_2020.jpg"
+    }
+   ]
+  },
+  "osm-14": {
+   "hours": {
+    "fr": "Du mardi au dimanche, 24 h/24 (OpenStreetMap)",
+    "ar": "من الثلاثاء إلى الأحد، على مدار الساعة (OpenStreetMap)",
+    "en": "Tuesday to Sunday, 24 hours (OpenStreetMap)"
+   },
+   "address": {
+    "fr": "Agadir",
+    "ar": "أكادير",
+    "en": "Agadir"
+   },
+   "photos": [
+    {
+     "file": "souk-1.jpg",
+     "credit": "Anass Sedrati, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Anass Sedrati",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Souk_El_Had_Entrance.jpg"
+    },
+    {
+     "file": "souk-2.jpg",
+     "credit": "Anass Sedrati, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Anass Sedrati",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Souk_El_Had_Bab_Demnate.jpg"
+    },
+    {
+     "file": "souk-3.jpg",
+     "credit": "Krzysztof Belczyński, CC BY-SA 2.0, Wikimedia Commons",
+     "author": "Krzysztof Belczyński",
+     "licence": "CC BY-SA 2.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Maroko_(25331494614).jpg"
+    }
+   ]
+  }
+ },
+ "additions": [
+  {
+   "id": "x-mock-hotel-exemple",
+   "category": "hebergement",
+   "name": {
+    "latin": "Hôtel d'exemple (démo)"
+   },
+   "lat": 30.4176,
+   "lng": -9.5934,
+   "stars": 4,
+   "capacity": {
+    "fr": "120 chambres (exemple)",
+    "en": "120 rooms (example)",
+    "ar": "120 غرفة (مثال)"
+   },
+   "services": [
+    "piscine",
+    "spa",
+    "restaurants",
+    "sport",
+    "conferences"
+   ],
+   "description": {
+    "fr": "Fiche de démonstration : hôtel fictif pour montrer les champs d'une fiche hébergement.",
+    "en": "Demo listing: a fictional hotel showing the fields of an accommodation page.",
+    "ar": "بطاقة تجريبية: فندق افتراضي لعرض حقول بطاقة الإقامة."
+   },
+   "photos": [
+    {
+     "file": "hotel-1.jpg",
+     "credit": "Anass Sedrati, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Anass Sedrati",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Swimming_Pool_Dunes_D'or_-_November_2023.jpg"
+    },
+    {
+     "file": "hotel-2.jpg",
+     "credit": "Mike Peel, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Mike Peel",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:At_Morocco_2023_33.jpg"
+    },
+    {
+     "file": "hotel-3.jpg",
+     "credit": "Mike Peel, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Mike Peel",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:At_Morocco_2023_32.jpg"
+    }
+   ],
+   "tags": [],
+   "example": false
+  },
+  {
+   "id": "x-mock-resto-exemple",
+   "category": "restaurants",
+   "name": {
+    "latin": "Restaurant d'exemple (démo)"
+   },
+   "lat": 30.42,
+   "lng": -9.591,
+   "hours": {
+    "fr": "Tous les jours, 12 h à 23 h (exemple)",
+    "en": "Every day, 12 pm to 11 pm (example)",
+    "ar": "كل يوم من 12 إلى 23 (مثال)"
+   },
+   "cuisine": {
+    "fr": "Cuisine marocaine (exemple)",
+    "en": "Moroccan cuisine (example)",
+    "ar": "مطبخ مغربي (مثال)"
+   },
+   "description": {
+    "fr": "Fiche de démonstration : restaurant fictif, cuisine marocaine, terrasse.",
+    "en": "Demo listing: a fictional restaurant, Moroccan cuisine, terrace.",
+    "ar": "بطاقة تجريبية: مطعم افتراضي، مطبخ مغربي، شرفة."
+   },
+   "photos": [
+    {
+     "file": "resto-1.jpg",
+     "credit": "Ypsilon, CC0, Wikimedia Commons",
+     "author": "Ypsilon",
+     "licence": "CC0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Chicken_couscous_in_Tangier.jpg"
+    },
+    {
+     "file": "resto-2.jpg",
+     "credit": "Karen and Brad Emerson, CC BY 2.0, Wikimedia Commons",
+     "author": "Karen and Brad Emerson",
+     "licence": "CC BY 2.0",
+     "commonsUrl": null,
+     "note": "page Commons non retrouvee (recherche par empreinte sans resultat) : auteur et licence connus"
+    },
+    {
+     "file": "resto-3.jpg",
+     "credit": "Sharon Hahn Darlin, CC BY 2.0, Wikimedia Commons",
+     "author": "Sharon Hahn Darlin",
+     "licence": "CC BY 2.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Oualidia,_Casablanca-Settat_region,_Morocco_November_2023_-_Meal_with_a_view.jpg"
+    }
+   ],
+   "tags": [
+    {
+     "fr": "Cuisine marocaine (exemple)",
+     "en": "Moroccan cuisine (example)",
+     "ar": "مطبخ مغربي (مثال)"
+    }
+   ],
+   "example": false
+  }
+ ]
+}

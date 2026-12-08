@@ -33,7 +33,7 @@ export function parseDocs(json: unknown, defs: CategoryDef[] = CATEGORY_DEFS): P
     }
     const loc: [keyof Place, IntlEntry[] | undefined][] = [
       ["area", d.area], ["hours", d.hours], ["price", d.price], ["visitDuration", d.visitDuration],
-      ["accessibility", d.accessibility], ["howToGet", d.howToGet], ["capacity", d.capacity],
+      ["accessibility", d.accessibility], ["howToGet", d.howToGet], ["description", d.description], ["capacity", d.capacity],
       ["cuisine", d.cuisine], ["address", d.address],
     ]
     for (const [key, arr] of loc) { const v = toLocalized(arr); if (v) (place as unknown as Record<string, unknown>)[key] = v }

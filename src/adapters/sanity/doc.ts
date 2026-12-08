@@ -19,6 +19,7 @@ export interface SanityDoc {
   visitDuration?: IntlEntry[]
   accessibility?: IntlEntry[]
   howToGet?: IntlEntry[]
+  description?: IntlEntry[]
   capacity?: IntlEntry[]
   cuisine?: IntlEntry[]
   address?: IntlEntry[]

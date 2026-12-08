@@ -74,3 +74,16 @@ if (MAP_OFFLINE) {
     })())
   })
 }
+
+/** Photos des fiches (assets Sanity, cdn.sanity.io) : a la demande, cache d'abord, 60 entrees au plus.
+ *  Origine croisee sans CORS : la reponse est opaque (statut 0), acceptee ici ; une photo jamais ouverte en ligne n'est pas disponible hors ligne. */
+registerRoute(
+  ({ url, request }) => url.hostname === "cdn.sanity.io" && request.destination === "image",
+  new CacheFirst({
+    cacheName: CACHE_POLICY.photos.cacheName,
+    plugins: [
+      { cacheWillUpdate: async ({ response }) => (response.status === 0 || response.status === 200 ? response : null) },
+      new ExpirationPlugin({ maxEntries: CACHE_POLICY.photos.maxEntries, maxAgeSeconds: CACHE_POLICY.photos.maxAgeSeconds }),
+    ],
+  })
+)

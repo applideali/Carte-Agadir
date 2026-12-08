@@ -30,6 +30,7 @@ export interface Place {
   visitDuration?: Localized
   accessibility?: Localized
   howToGet?: Localized
+  description?: Localized
   tags?: Localized[]
   services?: string[]
   capacity?: Localized

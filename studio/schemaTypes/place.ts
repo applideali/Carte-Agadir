@@ -105,6 +105,7 @@ export const place = defineType({
     defineField({ name: "services", title: "Services (identifiants)", type: "array", group: "pratique", of: [{ type: "string" }],
       options: { list: (servicesRaw as { services: { id: string; messageKey: string }[] }).services.map((sv) => ({ value: sv.id, title: sv.id })) },
       hidden: ({ document }) => (document as { category?: string })?.category !== hotelCategoryId }),
+    intlText("description", "Description (une ou deux phrases)", "pratique"),
     intlText("capacity", "Capacité (ex. chambres)", "pratique"),
     // Restaurants
     intlText("cuisine", "Type de cuisine", "pratique"),
@@ -128,6 +129,7 @@ export const place = defineType({
       }) }),
     defineField({ name: "example", title: "Donnée d'exemple", type: "boolean", group: "controle", initialValue: true }),
     defineField({ name: "demo", title: "Lieu de démonstration (donnée réelle de test, facile à retirer : filtrer _id place-x-demo-*)", type: "boolean", group: "controle", initialValue: false }),
+    defineField({ name: "mockData", title: "Jeu « mock data » (donnée de démonstration : photos libres de droits, à remplacer par les vraies données ; _id place-x-mock-*)", type: "boolean", group: "controle", initialValue: false }),
     defineField({ name: "source", title: "Source", type: "string", group: "controle" }),
     defineField({ name: "sourceUrl", title: "URL source", type: "url", group: "controle" }),
     defineField({ name: "licence", title: "Licence", type: "string", group: "controle" }),

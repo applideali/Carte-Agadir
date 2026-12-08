@@ -88,3 +88,6 @@ Les liens courts /q/agadir viennent de vercel.json, genere par scripts/sync-shor
 ## 10. Fichiers
 
 src/pwa/ (sw, register, mapCache, cachePolicy, langFallback), scripts/check-precache.mjs, scripts/lib/precacheCheck.mjs, tests-e2e/pwa-sw.mjs, docs/JOURNAL-PWA.md, docs/adr/2026-12-07-pwa-*.md, docs/adr/2026-12-08-pwa-prod-hors-ligne.md.
+
+## Photos Sanity (mock data) et hors ligne
+Les photos des fiches viennent de cdn.sanity.io (voir MOCK-DATA.md). Elles ne sont pas précachées : cache à la demande `photos-sanity-v1` (CacheFirst, 60 entrées, 30 jours, réponses opaques acceptées). Hors ligne, seules les photos déjà ouvertes en ligne s'affichent. À mesurer sur prod après import.

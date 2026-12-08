@@ -8,7 +8,7 @@
 .fi-share { inset-inline-end: 72px; }
 .fi-keep { inset-inline-end: 12px; }
 .fi-roundbtn[aria-disabled="true"] { opacity: 0.75; }
-.fi-credit { position: absolute; inset-inline-start: 12px; bottom: 28px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+.fi-credit { position: absolute; inset-inline-start: 12px; bottom: 28px; font-size: 13px; font-weight: 700; color: var(--text); background: color-mix(in srgb, var(--surface) 88%, transparent); padding: 4px 8px; border-radius: 8px; max-width: calc(100% - 24px); }
 .fi-card { position: relative; margin-top: -20px; padding: 16px; background: var(--surface); border-start-start-radius: 24px; border-start-end-radius: 24px; }
 .fi-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .fi-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding-inline: 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--surface-warm); color: var(--text); }
@@ -68,3 +68,4 @@
 .fi-gmaps-icon { color: var(--gmaps-blue); }
 .ag-nav a .ag-nav-explore { color: var(--explorer-blue); }
 .ag-nav a .ag-fav-star { color: var(--favori); }
+.fi-desc { margin: 6px 0 8px; font-size: 16px; line-height: 1.45; color: var(--text); }

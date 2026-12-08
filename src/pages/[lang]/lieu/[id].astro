@@ -19,6 +19,7 @@ import ShareButton from "../../../islands/ShareButton"
 import { ficheCategoryFields } from "../../../lib/ficheFields"
 import Gallery from "../../../islands/Gallery"
 import { galleryPhotos } from "../../../domain/gallery"
+import { galleryIslandProps } from "../../../lib/galleryProps"
 import OfflineBanner from "../../../islands/OfflineBanner"
 import { CategoryDot } from "../../../islands/categoryIcons"
 import { getFiche } from "../../../usecases/places"
@@ -36,6 +37,7 @@ const icons = { hours: Clock, price: Star, visitDuration: Route, accessibility: 
 const keyLabel = { hours: "hours", price: "price", visitDuration: "visitDuration", accessibility: "accessibility", howToGet: "howToGet" } as const
 const tags = (p.tags ?? []).map((x) => pick(x, lang)).filter(Boolean) as string[]
 const area = pick(p.area, lang)
+const description = pick(p.description, lang)
 const verified = fiche.verifiedAt ? bidiSafe(formatDayMonth(fiche.verifiedAt), lang) : null
 const statusText = statusLine(fiche, lang)
 const line = previewLine(p, lang)
@@ -51,7 +53,7 @@ const photo = gallery[0]
     <div class="fi-wrap">
       <div class={photo?.url ? "fi-hero" : "fi-hero fi-hero-missing"}>
         {photo?.url ? (
-          <Gallery client:load photos={gallery.map((g) => ({ url: g.url as string, credit: g.credit }))} creditLabel={(c) => (c ? t(lang, "photoCredit", { credit: c }) : t(lang, "creditMissing"))} closeLabel={t(lang, "close")} zoomInLabel={t(lang, "zoomIn")} zoomOutLabel={t(lang, "zoomOut")} />
+          <Gallery client:load {...galleryIslandProps(gallery, lang)} />
         ) : (
           <div class="fi-nophoto"><ImageIcon size={28} aria-hidden="true" /><span>{t(lang, "photoMissing")}</span></div>
         )}
@@ -69,6 +71,7 @@ const photo = gallery[0]
         </div>
         <h1 class="fi-title">{nameIsLatinInArabicPage(p, lang) ? <bdi dir="ltr" lang={DEFAULT_LANG}>{fiche.name}</bdi> : fiche.name}</h1>
         {(area || line) && <p class="fi-sub">{[area, line].filter(Boolean).join(" · ")}</p>}
+        {description && <p class="fi-desc">{description}</p>}
         {fields.length > 0 && (
           <ul class="fi-fields">
             {fields.map((f) => (
@@ -76,6 +79,12 @@ const photo = gallery[0]
                 <strong>{f.label}</strong> <span>{f.text}</span>
               </li>
             ))}
+          </ul>
+        )}
+        {(p.phone || p.website) && (
+          <ul class="fi-fields">
+            {p.phone && <li class="fi-field"><strong>{t(lang, "phone")}</strong> <a href={`tel:${p.phone.replace(/\s/g, "")}`} dir="ltr">{p.phone}</a></li>}
+            {p.website && <li class="fi-field"><strong>{t(lang, "website")}</strong> <a href={p.website} rel="noopener" dir="ltr">{p.website.replace(/^https?:\/\/(www\.)?/, "")}</a></li>}
           </ul>
         )}
         {(tags.length > 0 || verified) && (
