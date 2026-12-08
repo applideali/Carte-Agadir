@@ -175,6 +175,149 @@
      "commonsUrl": "https://commons.wikimedia.org/wiki/File:Maroko_(25331494614).jpg"
     }
    ]
+  },
+  "osm-18": {
+   "photos": [
+    {
+     "file": "crocoparc-1.jpg",
+     "credit": "Veronik80000, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Veronik80000",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Crocoparc_Agadir_Cascades.JPG"
+    },
+    {
+     "file": "crocoparc-2.jpg",
+     "credit": "Veronik80000, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Veronik80000",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Crocoparc_Agadir_Espace_Détente.JPG"
+    },
+    {
+     "file": "crocoparc-3.jpg",
+     "credit": "Veronik80000, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Veronik80000",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Crocoparc_Agadir_Espèces_végétales_(1).JPG"
+    },
+    {
+     "file": "crocoparc-4.jpg",
+     "credit": "DomiMacMan, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "DomiMacMan",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:CROCOPARC-Agadir-Iguane.jpg"
+    }
+   ]
+  },
+  "x-demo-vallee-des-oiseaux": {
+   "photos": [
+    {
+     "file": "vallee-1.jpg",
+     "credit": "Rudko, CC0, Wikimedia Commons",
+     "author": "Rudko",
+     "licence": "CC0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_27.01.2011_18-39-49.JPG"
+    },
+    {
+     "file": "vallee-2.jpg",
+     "credit": "Rudko, CC0, Wikimedia Commons",
+     "author": "Rudko",
+     "licence": "CC0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_27.01.2011_18-45-57.JPG"
+    },
+    {
+     "file": "vallee-3.jpg",
+     "credit": "Rudko, CC0, Wikimedia Commons",
+     "author": "Rudko",
+     "licence": "CC0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_27.01.2011_18-51-26.JPG"
+    },
+    {
+     "file": "vallee-4.jpg",
+     "credit": "Lil d agadir, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Lil d agadir",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Paon_d_agadir.jpg"
+    }
+   ]
+  },
+  "x-demo-port-agadir": {
+   "photos": [
+    {
+     "file": "port-1.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Abdeaitali",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Main_entrance_Port_of_Agadir_2020.jpg"
+    },
+    {
+     "file": "port-2.jpg",
+     "credit": "Niels Johannes, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Niels Johannes",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_port_2018.jpg"
+    },
+    {
+     "file": "port-3.jpg",
+     "credit": "Adville, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Adville",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Commercial_port_of_Agadir.jpg"
+    }
+   ]
+  },
+  "osm-12": {
+   "photos": [
+    {
+     "file": "musee-1.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Abdeaitali",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Building_Amazigh_Culture_Museum_Agadir.jpg"
+    },
+    {
+     "file": "musee-2.jpg",
+     "credit": "abdeaitali, CC BY-SA 3.0, Wikimedia Commons",
+     "author": "abdeaitali",
+     "licence": "CC BY-SA 3.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_Amazigh_Culture_Museum_(116).jpg"
+    },
+    {
+     "file": "musee-3.jpg",
+     "credit": "abdeaitali, CC BY-SA 3.0, Wikimedia Commons",
+     "author": "abdeaitali",
+     "licence": "CC BY-SA 3.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_Amazigh_Culture_Museum_(138).jpg"
+    },
+    {
+     "file": "musee-4.jpg",
+     "credit": "abdeaitali, CC BY-SA 3.0, Wikimedia Commons",
+     "author": "abdeaitali",
+     "licence": "CC BY-SA 3.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_Amazigh_Culture_Museum_(147).jpg"
+    }
+   ]
+  },
+  "x-demo-sainte-anne": {
+   "photos": [
+    {
+     "file": "anne-1.jpg",
+     "credit": "Abdeaitali, CC BY-SA 4.0, Wikimedia Commons",
+     "author": "Abdeaitali",
+     "licence": "CC BY-SA 4.0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Eglise_Sainte_Anne_d'Agadir_2019.jpg"
+    }
+   ]
+  },
+  "x-demo-theatre-de-verdure": {
+   "photos": [
+    {
+     "file": "theatre-1.jpg",
+     "credit": "Rudko, CC0, Wikimedia Commons",
+     "author": "Rudko",
+     "licence": "CC0",
+     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Agadir_27.01.2011_17-12-08.JPG"
+    }
+   ]
   }
  },
  "additions": [

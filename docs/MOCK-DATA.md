@@ -8,7 +8,7 @@ Décision d'Ali (8 déc. 2026, 19:57 UTC) : toute personne qui installe l'applic
 3. **Hors ligne / cache** : les photos distantes ne sont pas dans le précache. Un cache à la demande (CacheFirst, entrées limitées) pour cdn.sanity.io garde les photos déjà vues. Une photo jamais ouverte en ligne n'est pas disponible hors ligne (limite assumée, voir PWA.md).
 
 ## Contenu
-- 4 lieux existants enrichis (champs absents seulement) : Kasbah d'Agadir Oufella, Plage d'Agadir (osm-9), Marina (osm-10), Souk El Had (osm-14).
+- 10 lieux existants enrichis (champs absents seulement) : Kasbah Oufella, Plage d’Agadir, Marina, Souk El Had, CrocoParc, Musée de la culture amazighe, Vallée des Oiseaux, Port, église Sainte-Anne, Théâtre de Verdure.
 - 2 lieux d'exemple : `x-mock-hotel-exemple`, `x-mock-resto-exemple` (noms « (démo) », aucun prix ni note).
 - Tous portent `mockData: true` et les badges « Donnée de démo » / « Photos de démonstration ».
 
