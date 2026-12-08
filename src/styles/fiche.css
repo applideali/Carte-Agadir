@@ -60,3 +60,9 @@
 /* F4.5 : reglages, retirer ses favoris */
 .pl-clear { padding: 8px 16px; }
 .pl-clear-empty { color: var(--text-muted); padding: 0; }
+
+/* Favori : etoile doree bien visible (demande d'Ali, 8 dec) */
+.ag-fav-star { color: var(--favori); stroke-width: 2.25; }
+.fi-keep .ag-fav-star { width: 28px; height: 28px; }
+.ag-row-heart { opacity: 1; }
+.fi-gmaps-icon { color: var(--gmaps-blue); }

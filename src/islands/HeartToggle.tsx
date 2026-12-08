@@ -1,8 +1,8 @@
-import { Heart } from "lucide-react"
+import { Star } from "lucide-react"
 
 /** Coeur unique de l'application (AC-14) : icone seule, utilisee par la barre, la liste et la fiche. DRY. */
 export function HeartIcon({ on = false, size = 22 }: { on?: boolean; size?: number }) {
-  return <Heart size={size} aria-hidden="true" fill={on ? "currentColor" : "none"} />
+  return <Star className="ag-fav-star" size={size} aria-hidden="true" fill={on ? "currentColor" : "none"} />
 }
 
 /** Bouton coeur presentatif : l'etat vient de l'appelant, aucun acces au stockage ici. */

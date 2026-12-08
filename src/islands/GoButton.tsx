@@ -1,4 +1,4 @@
-import { Navigation } from "lucide-react"
+import { MapPin, Navigation } from "lucide-react"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "../components/ui/drawer"
 import { directionsLinks } from "../usecases/directions"
 
@@ -16,7 +16,7 @@ export default function GoButton({ lat, lng, label, chooseApp, appSystem }: Prop
         <DrawerHeader><DrawerTitle>{chooseApp}</DrawerTitle></DrawerHeader>
         <ul className="m-0 list-none p-4 pt-0">
           {directionsLinks({ lat, lng }).map((l) => (
-            <li key={l.id}><a className="fi-btn fi-btn-outline mb-2" href={l.url} rel="noopener">{names[l.id]}</a></li>
+            <li key={l.id}><a className="fi-btn fi-btn-outline mb-2" href={l.url} rel="noopener">{l.id === "google" && <MapPin className="fi-gmaps-icon" size={20} fill="currentColor" aria-hidden="true" />}{names[l.id]}</a></li>
           ))}
         </ul>
       </DrawerContent>
