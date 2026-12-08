@@ -89,7 +89,7 @@ Decisions en attente d'Ali (liste exhaustive, rien de construit sans elles) :
 4. T4 (panneau de filtres riche) : proposition PM documentee "a venir, hors version actuelle", a trancher.
 5. Porte 2 (incontournables) : liste editoriale a choisir, aucune donnee.
 6. Porte 4 (ma journee / circuits, F2.2) : trace complet "a decider", rien de construit.
-7. PWA / mode hors ligne : bloque la preuve du "meme sans reseau" du PRD (favoris, cache).
+7. (RESOLU le 8 dec, ordre d'Ali : PWA en prod, carte hors ligne, voir ADR 2026-12-08) PWA / mode hors ligne : bloquait la preuve du "meme sans reseau" du PRD (favoris, cache).
 8. QR perime (F1.2) : comportement non construit, le lien ?cat= n'est pas ecrit au PRD.
 9. QR par lieu : decision restee ouverte.
 10. Bouton "Tout effacer" des recherches recentes : non construit, non demande ; la liste tourne toute seule (5 max).
@@ -114,3 +114,8 @@ Restes techniques connus (pas des decisions, suivis ici pour la reprise) :
 
 - Deploiement du Studio : build tue localement (2 Go de RAM). Options dans ADR 2026-12-07-deploiement-studio, en attente d'Ali.
 - Aucun autre blocage technique. Decisions ouvertes : voir les ADR "en attente d'Ali" dans docs/adr/.
+
+## 8 dec (soir) : PWA en prod, hors ligne, UI
+
+- Ordre d'Ali (vocaux 18:10-18:18 UTC) : PWA sur main, ouverte a tous, installable, carte hors ligne ; favoris = etoile doree ; Explorer = boussole bleue ; icone Google Maps bleue dans "Ouvrir avec". Detail et preuves : docs/adr/2026-12-08-pwa-prod-hors-ligne.md.
+- Non prouve : installation reelle Android/iOS, quota iOS, 4G.

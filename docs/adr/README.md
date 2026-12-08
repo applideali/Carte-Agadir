@@ -19,7 +19,7 @@ Documents voisins : ../ARCHITECTURE.md (structure stable), ../ETAT.md (etat chif
 - [2026-12-07-performance-carte.md](2026-12-07-performance-carte.md) : 2026-12-07 : performance de la carte, defi a trancher. Statut : OUVERT, A TRANCHER PAR ALI. Aucune modification de code n'est decidee par cet ADR. Redige par Hicham, relu par le PM. Version lisible pour Ali : Google Doc "ADR 2026-12-07 : challenge performance de la carte, a trancher" (dossier Cartes). Ce fichier est la source de verite versionnee  ; les mesures detaillees et l'audit classe sont en annexe de ce meme fichier (un seul fichier par decision, voulu par Ali).
 - [2026-12-07-pwa-autoupdate.md](2026-12-07-pwa-autoupdate.md) : 2026-12-07 : Mise a jour automatique (autoUpdate). Statut : DECIDE (Hicham), applique.
 - [2026-12-07-pwa-buildsw.md](2026-12-07-pwa-buildsw.md) : 2026-12-07 : buildSW contre generateSW. Statut : DECIDE (Hicham), applique.
-- [2026-12-07-pwa-cache-carte.md](2026-12-07-pwa-cache-carte.md) : 2026-12-07 : Cache de la carte et correction sur les 206. Statut : DECIDE (Hicham), code ecrit, DESACTIVE (MAP_OFFLINE = false).
+- [2026-12-07-pwa-cache-carte.md](2026-12-07-pwa-cache-carte.md) : 2026-12-07 : Cache de la carte et correction sur les 206. Statut : DECIDE (Hicham), ACTIVE le 8 dec sur ordre d'Ali (MAP_OFFLINE = true).
 - [2026-12-07-pwa-niveaux.md](2026-12-07-pwa-niveaux.md) : 2026-12-07 : PWA, portee et niveaux. Statut : DECIDE (Hicham) ; les elements visibles restent a la revue d'Ali. Complete 2026-12-07-pwa-portee.md.
 - [2026-12-07-pwa-portee.md](2026-12-07-pwa-portee.md) : 2026-12-07 : portee du mode hors ligne (PWA). Statut : EN ATTENTE D'ALI.
 - [2026-12-07-pwa-precache-restreint.md](2026-12-07-pwa-precache-restreint.md) : 2026-12-07 : precache restreint. Statut : DECIDE (Hicham). Cible initiale 1,5 Mo remplacee par : "ce dont l'application a besoin pour demarrer hors ligne", plafond dur 3 Mo.
@@ -30,3 +30,4 @@ Documents voisins : ../ARCHITECTURE.md (structure stable), ../ETAT.md (etat chif
 - [2026-12-07-services-identifiants.md](2026-12-07-services-identifiants.md) : 2026-12-07 : services d'hotel en identifiants. Statut : acceptee pour le stockage ; arbitrage d'affichage EN ATTENTE D'ALI.
 - [2026-12-07-zgh-normalisation.md](2026-12-07-zgh-normalisation.md) : 2026-12-07 : normalisation de l'amazigh (zgh). Statut : EN ATTENTE (point ouvert, a voir plus tard).
 - [2026-12-07-zones-rectangles.md](2026-12-07-zones-rectangles.md) : 2026-12-07 : zones et rectangles de validation. Statut : acceptee pour le mecanisme ; rectangle souss-massa PROPOSE, A CONFIRMER.
+- [2026-12-08-pwa-prod-hors-ligne.md](2026-12-08-pwa-prod-hors-ligne.md) : 2026-12-08 : PWA en production, carte hors ligne activee, etoile doree, boussole Explorer. Statut : DECIDE par Ali.

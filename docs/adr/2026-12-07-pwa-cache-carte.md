@@ -1,6 +1,6 @@
 # ADR 2026-12-07 : Cache de la carte et correction sur les 206
 
-Statut : DECIDE (Hicham), code ecrit, DESACTIVE (MAP_OFFLINE = false).
+Statut : DECIDE (Hicham). ACTIVE le 8 dec sur ordre d'Ali (MAP_OFFLINE = true) : voir 2026-12-08-pwa-prod-hors-ligne.md.
 
 ## Contexte
 La carte lit agadir.pmtiles par requetes Range (reponses 206). L'API Cache refuse de stocker un 206 : la phrase "tuiles deja consultees disponibles hors ligne" etait fausse.
