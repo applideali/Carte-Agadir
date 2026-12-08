@@ -6,18 +6,25 @@ import { dirOf } from "../domain/language"
 import { categoryCssVars } from "../lib/categoryCss"
 import { CATEGORY_DEFS } from "../config/categories"
 import { LANGUAGES } from "../config/languages"
+import themeCss from "../styles/theme.css?raw"
+import { readThemeToken } from "../lib/pwaTheme"
 interface Props { lang: Lang; title: string }
 const { lang, title } = Astro.props
+const PWA_THEME_COLOR = readThemeToken(themeCss, "--brand")
 ---
 <!doctype html>
 <html lang={lang} dir={dirOf(lang, LANGUAGES)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content={PWA_THEME_COLOR} />
     <title>{title}</title>
     <style set:html={categoryCssVars(CATEGORY_DEFS)}></style>
   </head>
   <body>
     <slot />
+    <script>import "../pwa/register"</script>
   </body>
 </html>
