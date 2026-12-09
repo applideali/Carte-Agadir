@@ -1,7 +1,7 @@
 /* marqueurs et clusters */
 .ag-marker { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 999px; border: 2px solid var(--on-color); box-shadow: 0 1px 5px var(--shadow); cursor: pointer; transition: width 120ms, height 120ms; position: relative; }
 .ag-marker::after { content: ""; position: absolute; inset: -6px; } /* cible tactile 44 px */
-.ag-marker.is-selected { width: 44px; height: 44px; z-index: var(--z-under); }
+.ag-marker.is-selected { width: 44px; height: 44px; z-index: var(--z-under); border: 4px solid var(--deep-blue); box-shadow: 0 0 0 5px var(--halo), 0 2px 8px var(--shadow); }
 .ag-cluster { display: grid; place-items: center; width: 44px; height: 44px; transition: width 120ms, height 120ms; padding: 0; border-radius: 999px; background: var(--cluster); color: var(--on-color); border: 2px solid var(--on-color); box-shadow: 0 1px 5px var(--shadow); font-weight: 700; font-size: 14px; cursor: pointer; }
 
 .ag-locate { z-index: var(--z-ui); position: absolute; inset-inline-end: 12px; bottom: calc(var(--sheet-h, 120px) + var(--nav-h) + 16px); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; background: var(--surface); color: var(--text); box-shadow: 0 2px 10px var(--shadow); }

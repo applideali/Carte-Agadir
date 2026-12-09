@@ -11,6 +11,7 @@
   /* marque */
   --favori: #c58a13; /* etoile des favoris, ambre (remplace D1) */
   --gmaps-blue: #4285f4; /* D5 : bleu Google conserve */
+  --halo: rgb(18 43 58 / 0.28); /* halo du marqueur selectionne */
   --gmaps-shadow: rgb(66 133 244 / 0.4); /* ombre legere du bouton Y aller */
   --explorer-blue: #087f8c; /* boussole alignee Atlantic Teal */
   --brand-foreground: #ffffff;

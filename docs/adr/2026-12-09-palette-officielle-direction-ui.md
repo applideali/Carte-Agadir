@@ -98,7 +98,7 @@ Statut : DECIDE par Ali (validation vocale via Instinct le 9 dec 2026, « infini
 ### Regles visuelles (direction d'Ali)
 
 - Marqueur standard : couleur pleine de la categorie + pictogramme blanc + contour blanc.
-- Marqueur selectionne : meme couleur + contour Navy epais + halo.
+- Marqueur selectionne : meme couleur + contour Navy epais + halo. (Absent du lot 7 déployé à 590c91e ; livré par le correctif fix/marqueur-selectionne : contour Navy 4 px + halo, test rouge puis vert.)
 - Boutons principaux : Atlantic Teal, sauf Y aller qui reste bleu Google (D5).
 - Filtres actifs : fond teinte de leur categorie.
 - Couleurs categorielles jamais utilisees pour succes, erreur ou alerte.
@@ -122,4 +122,4 @@ Statut : DECIDE par Ali (validation vocale via Instinct le 9 dec 2026, « infini
 - Jetons seulement : theme.css (--brand #087F8C, --deep-blue #122B3A, --bg et --surface-muted #F3F6F7, --nav-inactive #647985, --favori #C58A13, --explorer-blue #087F8C, --cluster #122B3A), config/categories.json (7 teintes, pictogramme blanc partout). Anciens jetons --turquoise, --sun-yellow, --coral supprimés (aucun usage). Fond de carte non touché. Icônes PWA régénérées en Teal.
 - Patrimoine : pictogramme blanc 2,99:1, appliqué tel quel sur ordre d'Ali ; seuil de test abaissé à 2,99 pour cette seule catégorie (contrast.test.ts et palette-agadir.test.ts), à trancher.
 - Boutons (maquettes d'Anne-Sophie validées par Ali) : pastilles filtres = pill blanc 44 px, disque teinté 16 %, picto en encre foncée par catégorie (champ ink de categories.json, variable --cat-<id>-ink), libellé Navy 700 ; actif = fond teinté, disque plein, picto blanc. Pastille de catégorie de la fiche = même style. Y aller = bleu Google #4285F4, 52 px, rayon 14, ombre bleue (--gmaps-shadow). Partager = contour Navy 2 px sur blanc. Typographie non touchée.
-- Écarts constatés : voir le rapport de branche (Y aller était Atlantic avant ce lot, pas Google blue).
+- Écarts constatés : Y aller était Atlantic avant ce lot, pas Google blue. Marqueur sélectionné sans contour Navy ni halo au lot 7 (590c91e) : corrigé par le correctif suivant. Encre Activités en repli sur la couleur de catégorie (4,23:1, conforme au seuil 4:1) au lieu de l'encre dédiée #6844A3 (5,76) ; catégorie inactive. Patrimoine 2,99:1 : exception datée, à trancher par Ali. Règle U-54 (boutons et pastilles) ajoutée à l'UIG.
