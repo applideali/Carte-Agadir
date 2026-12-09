@@ -42,7 +42,7 @@ Principe : une règle chiffrée n'est pas écrite comme si le code la respectait
 
 ## 5. Contraste et couleur
 - U-21 (Auto) Texte normal 4,5:1, grand texte 3:1 (PRD "contraste AA"), test contrast.test.ts.
-  EXCEPTIONS NOMMÉES, acceptées par Ali (config/categories.json) : couleur Restaurants, ratio 3,73:1 ; couleur Plages, ratio 3,45:1. Valeurs de Hicham, non revérifiées par moi. Ces deux écarts restent des exceptions tant qu'Ali ne revient pas dessus.
+  EXCEPTIONS NOMMÉES CADUQUES (9 déc 2026) : les écarts Restaurants 3,73:1 et Plages 3,45:1 acceptés par Ali étaient attachés aux anciennes couleurs ; la palette officielle du 9 déc les remplace. Nouvelle règle des pastilles : pictogramme Deep Blue #123F55 sur pastille claire (corail, turquoise, jaune), blanc sur foncée (atlantique, violet), déclaré par catégorie dans onColor (config/categories.json) ; chaque paire >= 3:1 (U-22), mesurée dans src/styles/palette-agadir.test.ts. Le jaune #FFCA28 n'est jamais utilisé en texte sur fond clair (mesure 1,6:1).
 - U-22 (Visuel) Pictogrammes et contours de composants 3:1 minimum (WCAG 1.4.11) ; pas de test automatique aujourd'hui (ETAT.md).
 - U-23 (Auto) Aucune couleur en dur hors theme.css. ÉTAT : un rgba en dur dans fiche.css:46. MIGRATION : variable de thème.
 - U-24 (Visuel) L'information ne repose jamais sur la couleur seule : couleur de catégorie + pictogramme (PRD F2.8, AC-31).
@@ -82,6 +82,12 @@ Principe : une règle chiffrée n'est pas écrite comme si le code la respectait
 - U-43 lang/dir par bloc (section 6).
 - U-49 (Auto) Nommage des classes : préfixe par zone, ag- pour carte et composants, fi- pour fiche (convention déjà présente), jamais de nom décrivant l'apparence.
 - U-42 mode sombre hors périmètre (section 5).
+
+## 5 bis. Palette officielle (direction UI du 9 déc 2026, ADR 2026-12-09)
+- U-50 (Auto) Palette officielle : Atlantic Blue #087F9C (principale), Turquoise #20B8A8, Sun Yellow #FFCA28, Coral Orange #F47745, Deep Blue #123F55, Background #F5F8F8, White #FFFFFF ; jetons de theme.css, test palette-agadir.test.ts.
+- U-51 (Auto) Couleurs de catégories (config/categories.json) : hébergement atlantique, restaurants corail, plages turquoise, culture jaune, nature turquoise (D2), pratique atlantique (D2), activités violet #7C5CBF préparée inactive (D3). Shopping non intégré (D6), Deep Blue réservé. Deux catégories peuvent partager une couleur : le pictogramme diffère (U-24).
+- U-52 (Auto) Clusters : Atlantic Blue, chiffres blancs, contour blanc. Icônes inactives de la navigation #5C7A87 (D7). Étoile des favoris dorée #C28A00 (D1), icône Maps bleu Google (D5), boussole Explorer atlantique (D4).
+- U-53 (Visuel) Fond de carte hors périmètre (décision du 9 déc) : seuls mer et terre suivent les jetons. Une seule couleur d'accent par écran, sauf la carte (catégories simultanées, F2.2).
 
 ## 10. Automatisation
 - Un test lit les CSS et vérifie : valeurs d'espacement et de texte dans l'échelle (U-01, U-34), absence de left/right physiques (U-28), absence de couleur hors theme.css (U-23), absence de uppercase (U-36), tailles tactiles (U-17).

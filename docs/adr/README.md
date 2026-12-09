@@ -32,6 +32,7 @@ Documents voisins : ../ARCHITECTURE.md (structure stable), ../ETAT.md (etat chif
 - [2026-12-07-zones-rectangles.md](2026-12-07-zones-rectangles.md) : 2026-12-07 : zones et rectangles de validation. Statut : acceptee pour le mecanisme ; rectangle souss-massa PROPOSE, A CONFIRMER.
 - [2026-12-08-pwa-prod-hors-ligne.md](2026-12-08-pwa-prod-hors-ligne.md) : 2026-12-08 : PWA en production, carte hors ligne activee, etoile doree, boussole Explorer. Statut : DECIDE par Ali.
 - [2026-12-09-hors-ligne-lot.md](2026-12-09-hors-ligne-lot.md) : 2026-12-09 : lot hors ligne (repli, photos, enregistrement SW, doublon Telephone). Statut : ACCEPTE et IMPLEMENTE (9f01e53, prod 9 dec.).
+- [2026-12-09-palette-officielle-direction-ui.md](2026-12-09-palette-officielle-direction-ui.md) : 2026-12-09 : palette officielle et direction UI, decisions D1-D7, lot 1 jetons. Statut : DECIDE par Ali ; lot 1 IMPLEMENTE sur branche, EN ATTENTE de sa validation sur captures avant prod.
 
 Documentation d'ensemble de la PWA : [../PWA.md](../PWA.md).
 - [2026-12-09-ui-lot1-jetons.md](2026-12-09-ui-lot1-jetons.md) : 2026-12-09 : refonte UI, lot 1 (jetons de palette). Statut : IMPLEMENTE sur branche, en attente du oui d'Ali.

@@ -1,13 +1,20 @@
 /* FICHIER DE THEME UNIQUE. Toutes les couleurs de l'application viennent d'ici.
-   Valeurs PROVISOIRES relevees sur les pages du PRD v6.2 (charte client non recue, decision C2).
-   Les couleurs de categorie sont "Propose" au PRD (decision C4). */
+   Palette officielle du 9 dec 2026 (direction UI d'Ali, decisions D1-D7) ; remplace les valeurs
+   provisoires relevees sur le PRD v6.2 (charte annoncee provisoire par le PRD lui-meme).
+   Fond de carte hors perimetre (decision du 9 dec) : --map-sea et --map-land inchanges. */
 :root {
+  /* palette officielle (guidelines du 9 dec, section 1) */
+  --brand: #087f9c; /* Atlantic Blue, principale */
+  --turquoise: #20b8a8;
+  --sun-yellow: #ffca28;
+  --coral: #f47745;
+  --deep-blue: #123f55;
+  --bg: #f5f8f8; /* Background */
+  --nav-inactive: #5c7a87; /* D7 : gris bleute des icones inactives */
   /* marque */
-  --brand: #087f9c;
-  --brand-deep: #123f55;
-  --favori: #c28a00;
-  --gmaps-blue: #4285f4;
-  --explorer-blue: var(--brand);
+  --favori: #c28a00; /* D1 : etoile doree conservee (demande d'Ali, 8 dec) */
+  --gmaps-blue: #4285f4; /* D5 : bleu Google conserve */
+  --explorer-blue: #087f9c; /* D4 : boussole alignee Atlantic Blue */
   --brand-foreground: #ffffff;
   --moment-arrive: #b05438;
   --moment-trouve: var(--brand);
@@ -16,9 +23,7 @@
   --moment-garde: #1c5830;
   /* surfaces */
   --surface: #ffffff;
-  --surface-muted: #e8ecf0;
-  --page-bg: #f5f8f8;
-  --nav-inactive: #5c7a87;
+  --surface-muted: #f5f8f8; /* Background de la palette officielle */
   --surface-warm: #f8f4e8;
   --on-color: #ffffff;
   --shadow: rgb(16 24 28 / 0.22);
@@ -33,9 +38,9 @@
   /* fond de carte de secours (mer, terre) */
   --map-sea: #a8d0dc;
   --map-land: #e0dcc8;
-  /* clusters : Atlantic Blue (decision d'Ali du 9 dec, chiffres et contour blancs) */
-  --cluster: var(--brand);
-  /* couleurs --cat-<id> : injectees depuis config/categories.json (Base.astro) */
+  /* clusters : Atlantic Blue, chiffres blancs, contour blanc (guidelines du 9 dec, section 3) */
+  --cluster: #087f9c;
+  /* couleurs --cat-<id> et pictogrammes --cat-<id>-on : injectes depuis config/categories.json (Base.astro) */
 
   /* jetons shadcn mappes sur la charte */
   --background: var(--surface);

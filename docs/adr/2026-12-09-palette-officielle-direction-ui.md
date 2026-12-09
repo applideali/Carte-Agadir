@@ -1,0 +1,32 @@
+# ADR 2026-12-09 : palette officielle et direction UI (decisions D1-D7)
+
+Statut : DECIDE (direction UI transmise par Ali le 9 dec 2026, decisions D1-D7 tranchees le meme jour ; confrontation PRD v6.2 faite par le PM le 9 dec, aucun ecart fonctionnel ni de perimetre).
+
+## Contexte
+
+Le PRD v6.2 porte la mention « charte provisoire » sur chaque page. Les couleurs d'origine etaient echantillonnees sur le PRD (decision C2) et les categories « Propose » (decision C4) en attente de la reponse du client. La direction UI du 9 dec (« UI Design Guidelines, Agadir PWA ») est cette reponse ; elle remplace la proposition feat/palette-vive (branche non deployee, a ne pas fusionner). Le fond de carte n'est pas touche (decision du 9 dec : seuls mer et terre suivent les jetons, comme deja le cas).
+
+## Decisions (Ali, 9 dec 2026)
+
+- Palette officielle (section 1 des guidelines) : Atlantic Blue #087F9C (principale), Turquoise #20B8A8, Sun Yellow #FFCA28, Coral Orange #F47745, Deep Blue #123F55, Background #F5F8F8, White #FFFFFF. Jetons crees dans theme.css : --brand, --turquoise, --sun-yellow, --coral, --deep-blue, --bg, --nav-inactive.
+- D1 : etoile des favoris doree #C28A00 conservee (demande d'Ali du 8 dec) ; Sun Yellow ne s'applique pas a l'etoile.
+- D2 : Nature turquoise #20B8A8, Pratique Atlantic Blue #087F9C. Deux categories peuvent partager une couleur : l'information ne repose jamais sur la couleur seule, le pictogramme differe (U-24).
+- D3 : Activites violet #7C5CBF, categorie preparee dans categories.json mais inactive (contenu client a venir). Icone sparkles ajoutee au registre.
+- D4 : boussole Explorer alignee Atlantic Blue #087F9C (remplace #1A73E8).
+- D5 : icone Google Maps conservee en bleu Google #4285F4 (couleur de marque, hors palette).
+- D6 : Shopping non integre pour l'instant ; Deep Blue reserve aux textes forts et a Shopping s'il est introduit.
+- D7 : icones inactives de la navigation #5C7A87 ; indicateur de selection = petite barre arrondie (mise en oeuvre au lot 2).
+- Clusters : Atlantic Blue uniquement, chiffres blancs, contour blanc (remplace le gris ardoise #3C4850).
+- Regle des pastilles : pictogramme Deep Blue sur pastille claire (corail, turquoise, jaune), blanc sur pastille foncee (atlantique, violet). Declare par categorie dans le champ onColor de categories.json ; seuil U-22 (3:1) verifie par tests. Le jaune n'est jamais utilise en texte sur fond clair (mesure 1,6:1).
+- Regle « une seule couleur d'accent par ecran » : valable pour l'interface classique ; la carte fait exception (plusieurs categories colorees simultanees, inherent a F2.2).
+- Un seul systeme graphique pour les 6 lots (couleurs, icones, marqueurs, fiches, composants).
+
+## Consequences
+
+- Les ecarts AA du jalon 2 (restaurants 3,73:1, plages 3,45:1), acceptes par Ali et figes dans contrast.test.ts, etaient attaches aux anciennes couleurs : ils sont caducs. Les nouvelles paires pastille/pictogramme sont toutes >= 3:1 (mesures dans src/styles/palette-agadir.test.ts).
+- contrast.test.ts : le bloc categories teste desormais onColor sur couleur (>= 3:1, U-22) au lieu du blanc systematique avec exceptions.
+- categories.json : couleurs mises a jour, onColor ajoute, activites preparee (inactive), note de config recrite. Shopping absent (D6).
+- categoryCss.ts injecte --cat-<id>-on a cote de --cat-<id> ; les marqueurs carte, pastilles et listes l'utilisent (fallback blanc).
+- theme.css : --surface-muted prend le Background #F5F8F8 ; --map-sea et --map-land inchanges (fond de carte hors perimetre).
+- Lot 1 (jetons) en TDD : src/styles/palette-agadir.test.ts (rouge puis vert), suite complete verte (265 tests), typecheck et build OK, captures avant/apres FR + AR. Mise en production seulement apres validation d'Ali sur captures.
+- Lots suivants : 2 bottom navigation (outline/filled, indicateur barre arrondie), 3 marqueurs + clusters (controle densite turquoise/mer), 4 fiche lieu, 5 composants communs, 6 etats vides/chargement. Controle crea (Anne-Sophie) et fidelite (PM) a chaque lot, captures FR + AR avant prod.

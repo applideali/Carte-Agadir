@@ -1,5 +1,5 @@
 {
-  "_note": "Source unique des categories. PRD v6.2, decision C4 (Propose) : liste proposee jusqu'a la reponse du client ; Sante reste Plus tard (inactive). Couleurs : echantillonnees sur le PRD (restaurants et plages : ecart AA accepte par Ali). Libelles EN, DE, RU, PL, AR provisoires, a valider par un locuteur (DE et RU : fichier a part config/categories.provisional.json). ZGH : pas de libelle, repli sur le francais. Seule la langue sans repli (fr) est obligatoire. Ajouter une categorie = ajouter un objet ici, sans toucher au code.",
+  "_note": "Source unique des categories. Palette officielle du 9 dec 2026 (direction UI d'Ali, decisions D1-D7) : les couleurs provisoires echantillonnees sur le PRD sont remplacees ; les ecarts AA du jalon 2 (restaurants 3.73, plages 3.45) etaient attaches aux anciennes couleurs et sont caducs. onColor = couleur du pictogramme sur la pastille (U-22, 3:1 minimum) : Deep Blue sur pastille claire, blanc sur pastille foncee. Nature (turquoise) et Pratique (atlantique) partagent leur couleur avec Plages et Hebergement : l'information ne repose jamais sur la couleur seule, le pictogramme differe (U-24). Activites : preparee, inactive (contenu client a venir). Shopping : non integre (D6), Deep Blue reserve. Sante reste Plus tard (inactive). Libelles EN, DE, RU, PL, AR provisoires, a valider par un locuteur (DE et RU : fichier a part config/categories.provisional.json). ZGH : pas de libelle, repli sur le francais. Seule la langue sans repli (fr) est obligatoire. Ajouter une categorie = ajouter un objet ici, sans toucher au code.",
   "categories": [
     {
       "id": "hebergement",
@@ -22,6 +22,7 @@
         "ar": "الإقامة"
       },
       "color": "#087F9C",
+      "onColor": "#FFFFFF",
       "icon": "bed-double",
       "countLabel": {
         "fr": "hébergements",
@@ -54,6 +55,7 @@
         "ar": "المطاعم"
       },
       "color": "#F47745",
+      "onColor": "#123F55",
       "icon": "utensils-crossed",
       "countLabel": {
         "fr": "restaurants",
@@ -83,6 +85,7 @@
         "ar": "الشواطئ والترفيه"
       },
       "color": "#20B8A8",
+      "onColor": "#123F55",
       "icon": "waves",
       "countLabel": {
         "fr": "plages",
@@ -112,6 +115,7 @@
         "ar": "الثقافة والتراث"
       },
       "color": "#FFCA28",
+      "onColor": "#123F55",
       "icon": "landmark",
       "countLabel": {
         "fr": "lieux de culture",
@@ -141,6 +145,7 @@
         "ar": "الطبيعة والمتنزهات"
       },
       "color": "#20B8A8",
+      "onColor": "#123F55",
       "icon": "tree-pine",
       "countLabel": {
         "fr": "lieux nature",
@@ -170,6 +175,7 @@
         "ar": "معلومات عملية"
       },
       "color": "#087F9C",
+      "onColor": "#FFFFFF",
       "icon": "info",
       "countLabel": {
         "fr": "adresses pratiques",
@@ -179,8 +185,39 @@
       }
     },
     {
-      "id": "sante",
+      "id": "activites",
       "order": 7,
+      "active": false,
+      "sourceLabels": [
+        "Activités",
+        "Activite",
+        "Activités et tours"
+      ],
+      "short": {
+        "fr": "Activités",
+        "en": "Activities",
+        "pl": "Atrakcje",
+        "ar": "الأنشطة"
+      },
+      "full": {
+        "fr": "Activités",
+        "en": "Activities and tours",
+        "pl": "Atrakcje i zajęcia",
+        "ar": "الأنشطة والجولات"
+      },
+      "color": "#7C5CBF",
+      "onColor": "#FFFFFF",
+      "icon": "sparkles",
+      "countLabel": {
+        "fr": "activités",
+        "en": "activities",
+        "pl": "atrakcje",
+        "ar": "أنشطة"
+      }
+    },
+    {
+      "id": "sante",
+      "order": 8,
       "active": false,
       "sourceLabels": [
         "Santé"

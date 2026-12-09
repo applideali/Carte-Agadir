@@ -1,4 +1,4 @@
-import { BedDouble, Info, Landmark, TreePine, UtensilsCrossed, Waves, type LucideIcon } from "lucide-react"
+import { BedDouble, Info, Landmark, Sparkles, TreePine, UtensilsCrossed, Waves, type LucideIcon } from "lucide-react"
 
 /** Registre des pictogrammes (lucide, PROVISOIRES) par nom. Etendre : registerIcon("nom", Composant). */
 const icons: Record<string, LucideIcon> = {
@@ -8,6 +8,7 @@ const icons: Record<string, LucideIcon> = {
   landmark: Landmark,
   "tree-pine": TreePine,
   info: Info,
+  sparkles: Sparkles,
 }
 
 export function registerIcon(name: string, icon: LucideIcon): void {

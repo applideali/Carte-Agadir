@@ -3,24 +3,14 @@ import { describe, expect, it } from "vitest"
 
 const css = readFileSync(new URL("./theme.css", import.meta.url), "utf8")
 const vars: Record<string, string> = {}
-const cfg = JSON.parse(readFileSync(new URL("../../config/categories.json", import.meta.url), "utf8")) as { categories: { id: string; active: boolean; color?: string }[] }
-/** Ecarts AA acceptes par Ali (jalon 2), figes : categorie -> ratio attendu. Toute autre categorie active doit passer 4,5. */
-const ACCEPTED_GAP: Record<string, number> = { restaurants: 4.05 } // lot 1 : Deep Blue sur Corail (non-texte >= 3:1) ; a confirmer par Ali
+const cfg = JSON.parse(readFileSync(new URL("../../config/categories.json", import.meta.url), "utf8")) as { categories: { id: string; active: boolean; color?: string; onColor?: string }[] }
 for (const m of css.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)) vars[m[1]] = m[2]
 // alias d'un jeton (--text: var(--brand-deep)) : resolu sur un niveau
 for (const m of css.matchAll(/--([\w-]+):\s*var\(--([\w-]+)\)/g)) if (vars[m[2]]) vars[m[1]] = vars[m[2]]
 
 for (const c of cfg.categories) if (c.active && c.color) vars[`cat-${c.id}`] = c.color
 
-function lum(hex: string): number {
-  const f = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
-  const [r, g, b] = [1, 3, 5].map((i) => f(parseInt(hex.slice(i, i + 2), 16) / 255))
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b
-}
-export function ratio(a: string, b: string): number {
-  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x)
-  return (hi + 0.05) / (lo + 0.05)
-}
+import { ratio } from "../lib/contrast"
 
 /** Paires texte / fond reellement utilisees par l'application. Seuil AA 4,5:1. */
 const PAIRS: [string, string][] = [
@@ -40,15 +30,16 @@ describe("contraste AA des paires du theme", () => {
   }
 })
 
-describe("categories de la config : pictogramme (blanc ou Deep Blue selon glyph) sur la couleur, AA sauf ecart fige", () => {
-  const glyphOf = (c: { glyph?: string }) => (c.glyph === "dark" ? vars["brand-deep"] : vars["on-color"])
-  for (const c of (cfg.categories as { id: string; active: boolean; color?: string; glyph?: string }[]).filter((x) => x.active)) {
-    const gap = ACCEPTED_GAP[c.id]
-    it(`${c.id} ${gap ? `(ecart accepte ${gap})` : ">= 4,5"}`, () => {
-      const r = ratio(glyphOf(c), c.color as string)
-      console.log(`${c.id} ${c.color} glyphe ${c.glyph ?? "light"} : ${r.toFixed(2)}`)
-      if (gap) expect(r).toBeCloseTo(gap, 1)
-      else expect(r).toBeGreaterThanOrEqual(4.5)
+describe("categories de la config : pictogramme lisible sur la pastille (U-22, 3:1)", () => {
+  /* Depuis la palette du 9 dec : regle "pictogramme Deep Blue sur pastille claire, blanc sur foncee",
+     declaree par categorie dans onColor. Les ecarts AA du jalon 2 (restaurants 3.73, plages 3.45)
+     etaient attaches aux anciennes couleurs et sont caducs. */
+  for (const c of cfg.categories.filter((x) => x.color)) {
+    it(`${c.id} >= 3`, () => {
+      expect(c.onColor, `${c.id} sans onColor`).toBeTruthy()
+      const r = ratio(c.onColor as string, c.color as string)
+      console.log(`${c.id} ${c.onColor} / ${c.color} : ${r.toFixed(2)}`)
+      expect(r).toBeGreaterThanOrEqual(3)
     })
   }
 })

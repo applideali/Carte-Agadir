@@ -78,10 +78,9 @@ describe("categories : donnees, pas code", () => {
     const hits: string[] = []
     for (const f of files) {
       if (f.includes("/i18n/")) continue // textes d'interface generiques, verifies ci-dessous
+      const isTheme = f.endsWith("styles/theme.css") // U-23 : theme.css est la source des couleurs ; ses jetons de palette peuvent egaler une couleur de categorie (le mapping vit dans la config)
       const text = readFileSync(f, "utf8").toLowerCase()
-      // theme.css est la source des couleurs de marque : Atlantic Blue y est aussi la couleur de deux categories (decision d'Ali, lot 1)
-      const themeFile = f.endsWith("/styles/theme.css")
-      for (const n of needles) if (!(themeFile && n.startsWith("#")) && text.includes(n.toLowerCase())) hits.push(`${f.replace(root, "src/")} : ${n}`)
+      for (const n of needles) if (!(isTheme && n.startsWith("#")) && text.includes(n.toLowerCase())) hits.push(`${f.replace(root, "src/")} : ${n}`)
     }
     expect(hits).toEqual([])
     for (const f of files.filter((x) => x.includes("/i18n/"))) {

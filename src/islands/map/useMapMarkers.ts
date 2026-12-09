@@ -65,7 +65,7 @@ export function useMapMarkers({ mapRef, attempt, places, shown, zoneRows, catByI
           node.className = "ag-marker"
           node.dataset.id = p.id
           node.style.background = `var(--cat-${p.category})`
-          node.innerHTML = iconSvg(catRef.current.get(p.category)?.icon ?? "", 16, 2, p.category)
+          node.innerHTML = iconSvg(catRef.current.get(p.category)?.icon ?? "", 16, 2, `var(--cat-${p.category}-on, var(--on-color))`)
           node.setAttribute("aria-label", p.name)
           node.onclick = (ev) => {
             ev.stopPropagation()
