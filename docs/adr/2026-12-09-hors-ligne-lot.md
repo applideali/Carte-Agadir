@@ -1,6 +1,6 @@
 # ADR : lot « hors ligne » (problème, compromis, solution, justification)
 
-Date : 9 déc. 2026. Statut : PROPOSÉ, en attente de validation d'Ali. Aucun code n'est écrit pour ce lot.
+Date : 9 déc. 2026. Statut : ACCEPTÉ (Ali : « Implémentez alors », 9 déc.) et IMPLÉMENTÉ, commit 9f01e53, déployé en prod le 9 déc. (mesures et écarts en section 7).
 Convention : **constaté** = lu ou mesuré, **déduit** = raisonnement, **opinion** = avis (Youssef, Hicham). Sources en annexe.
 
 ## 1. Problème initial
@@ -44,7 +44,7 @@ Avant de coder (point 0) : vérifier si cdn.sanity.io répond avec CORS à nos r
 - Accord : pas de précache total, repli clair, photos redimensionnées + purge, test sur vrais appareils.
 - Désaccord : l'ordre. Tranché ici : bug visible d'abord (il n'a pas de risque), puis repli.
 
-## 5. Changements prévus par fichier (rien n'est fait)
+## 5. Changements par fichier (réalisés, voir section 7)
 - `src/pages/[lang]/lieu/[id].astro` : un seul `<ul class="fi-fields">` (fusion du bloc téléphone/site) ; lien `tel:` construit sur le premier numéro extrait du texte.
 - `src/lib/ficheFields.ts` (ou nouvel utilitaire) : extraction du premier numéro de téléphone ; test unitaire.
 - Donnée Sanity osm-2 : retirer le libellé « Téléphone: » du champ phone. Demande un jeton d'écriture : à faire seulement avec l'accord d'Ali.
@@ -61,6 +61,22 @@ Critères de réussite : un seul bloc de champs sur toute fiche ; hors ligne, fi
 
 ## 6. Risques
 Safari iOS : quota et éviction non mesurés. Mise à jour d'un SW réel vers un autre : jamais observée en prod. La page de repli doit rester hors du précache lourd (quelques Ko). Les caches pages/photos/glyphes/polices n'ont pas de purge des anciennes versions : à décider après ce lot.
+
+## 7. Résultat de l'implémentation (9 déc. 2026, TDD : tests rouges constatés avant le code)
+
+Point 0 (CORS) : MESURÉ. Une requête GET vers cdn.sanity.io avec un en-tête Origin (https://carte-agadir.vercel.app ou http://localhost:4175), ce qu'enverrait `crossorigin="anonymous"`, reçoit 403 (JSON). Les `<img>` simples n'envoient pas Origin et passent. Écart avec l'ADR : les réponses restent OPAQUES, on ne peut pas les rendre non opaques sans ajouter notre origine dans les origines CORS du projet Sanity (réglage manage.sanity.io, accès d'Ali, NON FAIT). La parade retenue ne change pas : `purgeOnQuotaError: true` + limite 60 entrées.
+
+Mesures en prod (Chrome réel, https://carte-agadir.vercel.app) :
+- Fiche Oufella, 3 photos chargées à 800 px : 28 860 o (avif), 67 179 o, 48 562 o, contre 122 420 / 284 381 / 216 715 o avant. Toutes < 110 Ko.
+- osm-2 : 1 seul bloc `ul.fi-fields`, lien `tel:+212528388484` (texte « +212 528 38 84 84 »). La donnée Sanity sale n'est PAS nettoyée (accord d'Ali requis).
+- Hors ligne, fiche jamais visitée (osm-9) : page « Hors ligne » (h1), plus la page d'accueil. Fiche visitée (Oufella) : contenu et 3 photos chargées ; les photos 4 et 5 (lazy, jamais ouvertes) ne sont pas disponibles hors ligne (comportement prévu).
+- Précache : 43 entrées, 2 420 Ko (35 entrées, 2 387 Ko avant : +7 pages hors-ligne +1).
+- Stockage Chrome (storage.estimate) : 35,9 Mo après carte + 3 photos (21,9 Mo mesuré avant, avec un précache plus petit et sans photos 800 ; ce chiffre a augmenté, cause non isolée). Les réponses opaques sont comptées avec une marge élevée par Chrome ; la purge sur quota protège.
+- Tests : vitest 236/236, Playwright 101 OK en 3 parties après régénération de 8 snapshots (fiches fr/ar ×3 tailles et carte 1280 fr/ar). Cause du KO carte 1280 (déduit du diff image) : la liste de lieux contient désormais les données de démo.
+
+Écarts : (1) réponses opaques conservées (CORS 403). (2) Le précache de la page de repli est une clé `/fr/hors-ligne?__WB_REVISION__=...` : la lecture se fait avec `matchPrecache` de Workbox (un `caches.match` direct échouait, trouvé par le test e2e). (3) Les 2 tests périmés utilisent osm-1 (fiche sans photo ni champs) au lieu d'osm-10.
+
+NON PROUVÉ : test sur iPhone/Android réels ; rechargement automatique d'un onglet ouvert lors d'une mise à jour du SW (non testé) ; stabilité des snapshots de fiches qui chargent des photos distantes (cdn.sanity.io).
 
 ## Annexe : sources officielles
 - Quota, réponses opaques (~7 Mo en Chrome), purgeOnQuotaError : https://developer.chrome.com/docs/workbox/understanding-storage-quota

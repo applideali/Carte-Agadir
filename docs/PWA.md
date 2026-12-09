@@ -114,3 +114,9 @@ Mise a jour d'un SW reel vers un nouveau, eviction a 60 entrees, quota bas, Safa
 
 ### Etat des tests de bout en bout (9 dec., sur dist = code prod)
 106 tests, 95 OK, 11 KO : 1 regression reelle (fiche avec telephone : deux blocs `.fi-fields`, test "fiche hotel osm-2"), 2 tests perimes (osm-10 n'est plus une fiche vide depuis l'import), 8 ecarts de captures visuelles (fiches : attendu ; carte 1280 : cause non elucidee). Constate en prod : le telephone d'osm-2 est saisi "Telephone: +212 ... Reservations: ..." et s'affiche avec le libelle en double. Aucun correctif applique a ce jour.
+
+## Lot hors ligne (9 dec 2026, ADR 2026-12-09-hors-ligne-lot)
+- Page de repli `/<lang>/hors-ligne/` (7 langues), precachee ; le SW la sert pour une navigation jamais visitee (via `matchPrecache`), sinon l'accueil de la langue.
+- Photos Sanity : miniature `?w=800&auto=format`, plein ecran `?w=1600&auto=format` (`src/lib/sanityImage.ts`) ; cache `photos-sanity-v1`, 60 entrees, 30 j, `purgeOnQuotaError: true`. Reponses opaques (CORS Sanity refuse Origin : 403).
+- Enregistrement du SW par `virtual:pwa-register` (`registerSW({immediate:true})`).
+- Fiche : un seul bloc de champs ; telephone = premier numero extrait (`src/lib/phone.ts`).
