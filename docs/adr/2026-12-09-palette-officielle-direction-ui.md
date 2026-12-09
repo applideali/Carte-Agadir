@@ -66,3 +66,10 @@ Le PRD v6.2 porte la mention « charte provisoire » sur chaque page. Les couleu
 - Ajouts (src/styles/topbar.css) : transitions 120-150 ms (couleur, ombre, échelle) sur pastilles, bouton liste, bouton position ; retour tactile scale 0,97 ; anneau Atlantic Blue 2 px sur la barre de recherche au focus. Mouvement réduit : règle globale base.css.
 - Non touchés : feuille (déjà 20 px de rayon, ombre), cartes de liste, états vide/chargement (StateNotice) : conformes aux guidelines à la lecture, aucune modification (non prouvé par mesure autre que la lecture).
 - Tests : e2e/lot5-composants.spec.ts (6, fr + ar) ; rouge constaté 4 échecs / 2 verts (focus déjà conforme), puis vert 6/6. Vitest 280/280, Playwright 148/148 (59+41+48).
+
+## Mise en oeuvre du lot 6 : icônes PWA et contrôle global
+
+- Constaté avant : les 4 icônes PNG (apple-touch 180, 192, 512, maskable 512) avaient l'ancien fond (12, 60, 76). Régénérées par `scripts/build-pwa-icons.mjs` (lit --brand dans theme.css, jamais recopié) : fond Atlantic Blue (8, 127, 156), pin blanc. Icônes toujours provisoires (pas de logo client dans le dépôt).
+- Tests : src/lib/pwaIcons.test.ts (5), rouge constaté 4 échecs (ancienne couleur) puis vert après régénération. Vitest 285/285, Playwright 148/148 (59+41+48).
+- Contrôle global : tests de contraste existants verts (lots 1 à 6). Point à confirmer par Ali : corail / Deep Blue 4,05:1 (pictogramme, 3:1 requis) ; étoile or #C28A00 sur blanc 3,03:1 (pictogramme seulement).
+- Animations : transitions 120-200 ms, mouvement réduit couvert par base.css (testé au lot 2).
