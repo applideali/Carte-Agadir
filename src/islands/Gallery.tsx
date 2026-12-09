@@ -9,6 +9,8 @@ import { clampZoom, slideIndex } from "../lib/galleryView"
  */
 export interface GalleryPhoto {
   url: string
+  /** version plein ecran (1600 px) */
+  fullUrl?: string
   /** credit deja traduit ("Photo : auteur, licence" ou "Credit a renseigner") : une chaine, jamais une fonction (props d'ilot serialisees) */
   label: string
 }
@@ -44,7 +46,7 @@ export default function Gallery(props: { photos: GalleryPhoto[]; closeLabel: str
       </p>
       {full && (
         <div className="gal-full" role="dialog" aria-modal="true" onClick={() => setFull(false)}>
-          <img src={cur.url} alt="" style={{ transform: `scale(${zoom})` }} onClick={(e) => e.stopPropagation()} />
+          <img src={cur.fullUrl ?? cur.url} alt="" style={{ transform: `scale(${zoom})` }} onClick={(e) => e.stopPropagation()} />
           <div className="gal-full-bar" onClick={(e) => e.stopPropagation()}>
             <button type="button" aria-label={props.zoomOutLabel} onClick={() => setZoom((z) => clampZoom(z - 0.5))}><ZoomOut size={22} aria-hidden="true" /></button>
             <span dir="ltr">{index + 1}/{props.photos.length} · {cur.label}</span>

@@ -8,7 +8,7 @@ import { expect, test } from "@playwright/test"
  */
 
 test("AC-23 : sans photo, l'etat 'Photo non communiquée' reste affiche, aucune galerie vide", async ({ page }) => {
-  await page.goto("/fr/lieu/osm-10/")
+  await page.goto("/fr/lieu/osm-1/")
   await expect(page.getByText("Photo non communiquée")).toBeVisible()
   await expect(page.locator("[data-testid=gallery]")).toHaveCount(0)
   await expect(page.locator(".fi-credit")).toHaveCount(0)

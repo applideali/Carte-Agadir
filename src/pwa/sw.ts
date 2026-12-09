@@ -3,7 +3,7 @@
  *  precache restreint (globs dans astro.config.mjs), aucun rechargement force. */
 import { clientsClaim } from "workbox-core"
 import { ExpirationPlugin } from "workbox-expiration"
-import { cleanupOutdatedCaches, precacheAndRoute } from "workbox-precaching"
+import { cleanupOutdatedCaches, matchPrecache, precacheAndRoute } from "workbox-precaching"
 import { RangeRequestsPlugin } from "workbox-range-requests"
 import { NavigationRoute, registerRoute } from "workbox-routing"
 import { CacheFirst, NetworkFirst } from "workbox-strategies"
@@ -39,7 +39,9 @@ const pages = new NetworkFirst({
       handlerDidError: async ({ request }) => {
         const accueil = langHomePath(new URL(request.url).pathname)
         if (!accueil) return Response.error()
-        return (await caches.match(accueil)) ?? Response.error()
+        // page jamais visitee : page de repli hors ligne (precachee) de la langue, sinon l'accueil
+        const repli = accueil + "hors-ligne"
+        return (await matchPrecache(repli)) ?? (await caches.match(accueil)) ?? Response.error()
       },
     },
   ],
@@ -83,7 +85,7 @@ registerRoute(
     cacheName: CACHE_POLICY.photos.cacheName,
     plugins: [
       { cacheWillUpdate: async ({ response }) => (response.status === 0 || response.status === 200 ? response : null) },
-      new ExpirationPlugin({ maxEntries: CACHE_POLICY.photos.maxEntries, maxAgeSeconds: CACHE_POLICY.photos.maxAgeSeconds }),
+      new ExpirationPlugin({ maxEntries: CACHE_POLICY.photos.maxEntries, maxAgeSeconds: CACHE_POLICY.photos.maxAgeSeconds, purgeOnQuotaError: CACHE_POLICY.photos.purgeOnQuotaError }),
     ],
   })
 )

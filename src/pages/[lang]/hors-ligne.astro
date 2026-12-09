@@ -1,0 +1,16 @@
+---
+import { LANGS } from "../../config/languages"
+import type { Lang } from "../../domain/types"
+import Base from "../../layouts/Base.astro"
+import { t } from "../../i18n"
+
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })) }
+const lang = Astro.params.lang as Lang
+---
+<Base lang={lang} title={`${t(lang, "offlineTitle")} · ${t(lang, "appName")}`}>
+  <main class="fav">
+    <h1>{t(lang, "offlineTitle")}</h1>
+    <p>{t(lang, "offlineBody")}</p>
+    <p><a href={`/${lang}/`}>{t(lang, "offlineBack")}</a></p>
+  </main>
+</Base>

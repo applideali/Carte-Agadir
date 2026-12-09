@@ -19,7 +19,7 @@ export default defineConfig({
       // Precache restreint (ADR precache-restreint) : JS/CSS applicatifs, manifeste,
       // icones, sprites. JAMAIS agadir.pmtiles, ni les glyphes (a la demande), ni les pages.
       // Le manifeste et les icones du manifeste sont ajoutes par le plugin : ne pas les repeter ici (doublons).
-      globPatterns: ['_astro/**/*.{js,css}', 'map-assets/sprites/**/*.{png,json}', 'icons/apple-touch-icon.png'],
+      globPatterns: ['_astro/**/*.{js,css}', 'map-assets/sprites/**/*.{png,json}', 'icons/apple-touch-icon.png', '*/hors-ligne/index.html'],
       globIgnores: ['**/agadir.pmtiles', 'map-assets/fonts/**', 'fr/lieu/**', 'ar/lieu/**', 'de/lieu/**', 'en/lieu/**', 'pl/lieu/**', 'ru/lieu/**', 'zgh/lieu/**'],
     },
     manifest: {

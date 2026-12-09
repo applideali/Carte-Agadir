@@ -136,5 +136,8 @@
   "seeOnMap": "Auf der Karte ansehen",
   "moreOthers": "+ {n} weitere",
   "recentSearches": "Zuletzt",
-  "clearFavorites": "Meine Favoriten entfernen ({n})"
+  "clearFavorites": "Meine Favoriten entfernen ({n})",
+  "offlineTitle": "Offline",
+  "offlineBody": "Diese Seite wurde noch nie mit Netz geöffnet und ist daher offline nicht verfügbar. Bereits besuchte Seiten und die Karte bleiben verfügbar.",
+  "offlineBack": "Zurück zur Karte"
 }

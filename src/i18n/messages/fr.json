@@ -136,5 +136,8 @@
   "seeOnMap": "Voir sur la carte",
   "moreOthers": "+ {n} autres",
   "recentSearches": "Récents",
-  "clearFavorites": "Retirer mes favoris ({n})"
+  "clearFavorites": "Retirer mes favoris ({n})",
+  "offlineTitle": "Hors ligne",
+  "offlineBody": "Cette page n'a pas encore été ouverte avec du réseau, elle n'est donc pas disponible hors ligne. Les pages déjà visitées et la carte restent accessibles.",
+  "offlineBack": "Retour à la carte"
 }

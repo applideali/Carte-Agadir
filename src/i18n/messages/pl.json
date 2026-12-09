@@ -142,5 +142,8 @@
   "seeOnMap": "Zobacz na mapie",
   "moreOthers": "+ {n} więcej",
   "recentSearches": "Ostatnie",
-  "clearFavorites": "Usuń moje ulubione ({n})"
+  "clearFavorites": "Usuń moje ulubione ({n})",
+  "offlineTitle": "Brak sieci",
+  "offlineBody": "Ta strona nie była jeszcze otwierana z dostępem do sieci, więc jest niedostępna offline. Odwiedzone strony i mapa pozostają dostępne.",
+  "offlineBack": "Wróć do mapy"
 }

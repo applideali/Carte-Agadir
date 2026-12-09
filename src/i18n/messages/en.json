@@ -136,5 +136,8 @@
   "seeOnMap": "See on the map",
   "moreOthers": "+ {n} more",
   "recentSearches": "Recent",
-  "clearFavorites": "Remove my favourites ({n})"
+  "clearFavorites": "Remove my favourites ({n})",
+  "offlineTitle": "Offline",
+  "offlineBody": "This page hasn't been opened online yet, so it isn't available offline. Pages you already visited and the map remain available.",
+  "offlineBack": "Back to the map"
 }

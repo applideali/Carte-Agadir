@@ -1,5 +1,6 @@
 ---
 import { Accessibility, ArrowLeft, Bus, Check, Clock, Image as ImageIcon, Route, Star } from "lucide-react"
+import { firstPhone } from "../../../lib/phone"
 import BottomNav from "../../../components/BottomNav.astro"
 import { placeRepository } from "../../../adapters/placeSource"
 import { DEFAULT_LANG, LANGUAGES } from "../../../config/languages"
@@ -47,6 +48,7 @@ const sharePath = `/${lang}/lieu/${p.id}/`
 const cat = categoryLabel(def!, "short", lang)
 const gallery = galleryPhotos(fiche.photos)
 const photo = gallery[0]
+const phone = p.phone ? firstPhone(p.phone) : null
 ---
 <Base lang={lang} title={`${fiche.name} · ${t(lang, "appName")}`}>
   <main class="fi">
@@ -72,18 +74,14 @@ const photo = gallery[0]
         <h1 class="fi-title">{nameIsLatinInArabicPage(p, lang) ? <bdi dir="ltr" lang={DEFAULT_LANG}>{fiche.name}</bdi> : fiche.name}</h1>
         {(area || line) && <p class="fi-sub">{[area, line].filter(Boolean).join(" · ")}</p>}
         {description && <p class="fi-desc">{description}</p>}
-        {fields.length > 0 && (
+        {(fields.length > 0 || p.phone || p.website) && (
           <ul class="fi-fields">
             {fields.map((f) => (
               <li class="fi-field">
                 <strong>{f.label}</strong> <span>{f.text}</span>
               </li>
             ))}
-          </ul>
-        )}
-        {(p.phone || p.website) && (
-          <ul class="fi-fields">
-            {p.phone && <li class="fi-field"><strong>{t(lang, "phone")}</strong> <a href={`tel:${p.phone.replace(/\s/g, "")}`} dir="ltr">{p.phone}</a></li>}
+            {phone && <li class="fi-field"><strong>{t(lang, "phone")}</strong> <a href={phone.href} dir="ltr">{phone.text}</a></li>}
             {p.website && <li class="fi-field"><strong>{t(lang, "website")}</strong> <a href={p.website} rel="noopener" dir="ltr">{p.website.replace(/^https?:\/\/(www\.)?/, "")}</a></li>}
           </ul>
         )}

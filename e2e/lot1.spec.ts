@@ -44,7 +44,7 @@ test("AC-32 : fiche hotel, etoiles et prix sous le titre (maquette PRD), service
 })
 
 test("AC-32/AC-09 : fiche sans champs de categorie, aucune ligne affichee", async ({ page }) => {
-  await page.goto("/fr/lieu/osm-10/")
+  await page.goto("/fr/lieu/osm-1/")
   await expect(page.locator("h1")).toBeVisible()
   await expect(page.locator(".fi-fields")).toHaveCount(0)
 })
