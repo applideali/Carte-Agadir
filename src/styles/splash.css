@@ -1,7 +1,7 @@
 /* Voile de lancement : visible seulement en mode installe. Animation d'apparition (spec splash 1bad2b3c) : opacity + transform uniquement. */
 .ag-splash { display: none; }
 @media (display-mode: standalone) {
-  .ag-splash { position: fixed; inset: 0; z-index: var(--z-full); display: flex; align-items: center; justify-content: center; padding-bottom: 4vh; background: var(--brand); transition: opacity 0.2s ease; }
+  .ag-splash { position: fixed; inset: 0; z-index: var(--z-full); display: flex; align-items: center; justify-content: center; padding-bottom: 2vh; background: var(--brand); transition: opacity 0.2s ease; }
   .ag-splash.is-out { opacity: 0; pointer-events: none; }
   .ag-splash-logo { width: 150px; animation: ag-splash-in 400ms cubic-bezier(0.2, 0, 0, 1) both; }
   .ag-splash-logo img { display: block; width: 100%; height: auto; }
