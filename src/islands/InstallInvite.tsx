@@ -34,6 +34,17 @@ export default function InstallInvite({ texts, dir }: { texts: InviteTexts; dir:
     return () => { clearTimeout(timer); window.removeEventListener("beforeinstallprompt", onPrompt); window.removeEventListener("appinstalled", onInstalled) }
   }, [])
 
+  const box = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    // Les boutons flottants (Legende, Me localiser, attribution) passent au-dessus du bandeau : --invite-h = hauteur + marge basse.
+    const root = document.documentElement
+    if (kind === "none" || !box.current) { root.style.removeProperty("--invite-h"); return }
+    const el = box.current
+    const set = () => root.style.setProperty("--invite-h", `${Math.ceil(el.getBoundingClientRect().height) + 12}px`)
+    set()
+    const ro = new ResizeObserver(set); ro.observe(el)
+    return () => { ro.disconnect(); root.style.removeProperty("--invite-h") }
+  }, [kind])
   if (kind === "none") return null
   const hide = (s: InviteState) => { save(s); setKind("none") }
   const install = async () => {
@@ -45,7 +56,7 @@ export default function InstallInvite({ texts, dir }: { texts: InviteTexts; dir:
     hide(outcome === "accepted" ? markInstalled(state.current) : dismissLater(state.current, Date.now()))
   }
   return (
-    <section className="ag-invite" dir={dir} role="region" aria-label={texts.title}>
+    <section ref={box} className="ag-invite" dir={dir} role="region" aria-label={texts.title}>
       <img className="ag-invite-logo" src="/icons/pictogramme-v9-1.svg" alt="" width="32" height="45" />
       <div className="ag-invite-body">
         <p className="ag-invite-title">{texts.title}</p>

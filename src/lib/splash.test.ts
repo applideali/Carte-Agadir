@@ -22,7 +22,7 @@ describe("splash : animation d'apparition (CSS pur)", () => {
   it("seulement opacity et transform animes", () => { expect(css).not.toMatch(/@keyframes[^}]*\b(top|left|width|height|margin)\s*:/) })
   it("prefers-reduced-motion : pas d'animation", () => expect(css).toMatch(/prefers-reduced-motion:\s*reduce[\s\S]*animation:\s*none/))
   it("voile visible seulement en mode installe", () => expect(css).toMatch(/display-mode:\s*standalone/))
-  it("fond Teal par jeton, pictogramme 150 px", () => { expect(css).toContain("var(--brand)"); expect(css).toMatch(/150px/) })
+  it("fond Teal par jeton, pictogramme 150 px visibles (169 px d'element, viewBox 440 pour 390 visibles)", () => { expect(css).toContain("var(--brand)"); expect(css).toMatch(/169px/) })
 })
 describe("splash iOS : images apple-touch-startup-image", () => {
   const files = existsSync("public/splash") ? readdirSync("public/splash").filter((f) => f.endsWith(".png")) : []

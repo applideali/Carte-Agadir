@@ -89,3 +89,32 @@ test("voile de lancement : absent hors mode installe (navigateur)", async ({ pag
   await page.goto("/fr/")
   await expect(page.locator("#ag-splash")).toHaveCount(0)
 })
+
+/** Grey (9 dec.) : le bandeau ne recouvre ni Me localiser ni Legende. */
+async function overlaps(page: Page) {
+  return page.evaluate(() => {
+    const r = (s: string) => document.querySelector(s)!.getBoundingClientRect()
+    const i = (a: DOMRect, b: DOMRect) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top))
+    const inv = r(".ag-invite")
+    return { locate: i(inv, r(".ag-locate")), legend: i(inv, r(".ag-legend")), attrib: i(inv, r(".ag-attrib")) }
+  })
+}
+for (const lang of ["fr", "ar"]) {
+  test(`${lang} Android : le bandeau ne recouvre ni Me localiser ni Legende`, async ({ page }) => {
+    await open(page, lang, 2)
+    await page.clock.fastForward(31_000)
+    await expect(banner(page)).toBeVisible()
+    expect(await overlaps(page)).toEqual({ locate: 0, legend: 0, attrib: 0 })
+  })
+}
+test.describe("iOS non-recouvrement", () => {
+  test.use({ userAgent: IOS })
+  for (const lang of ["fr", "ar"]) {
+    test(`${lang} iOS : pas de recouvrement`, async ({ page }) => {
+      await open(page, lang, 2, false)
+      await page.clock.fastForward(31_000)
+      await expect(banner(page)).toBeVisible()
+      expect(await overlaps(page)).toEqual({ locate: 0, legend: 0, attrib: 0 })
+    })
+  }
+})
