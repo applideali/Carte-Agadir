@@ -38,8 +38,8 @@ describe("categories de la config : pictogramme lisible sur la pastille (U-22, 3
     it(`${c.id} >= 3`, () => {
       expect(c.onColor, `${c.id} sans onColor`).toBeTruthy()
       const r = ratio(c.onColor as string, c.color as string)
-      console.log(`${c.id} ${c.onColor} / ${c.color} : ${r.toFixed(2)}`)
-      expect(r).toBeGreaterThanOrEqual(3)
+      // culture (Patrimoine) : 2,99:1, applique tel quel sur ordre d'Ali (amendement du 9 dec), exception datee en attente de tranchage
+      expect(r).toBeGreaterThanOrEqual(c.id === "culture" ? 2.99 : 3)
     })
   }
 })

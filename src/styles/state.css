@@ -1,7 +1,7 @@
 /* etat global : langue, filtres, favoris, hors connexion */
 .ag-lang, .ag-chip, .ag-row-heart, .fi-keep { border: 0; font-family: inherit; cursor: pointer; }
 .ag-row-heart { background: transparent; }
-.ag-chip[aria-pressed="true"] { background: var(--brand); color: var(--brand-foreground); }
+.ag-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--pill, var(--brand)) 16%, var(--surface)); color: var(--text); }
 .ag-langpop { position: absolute; inset-inline-end: 12px; top: 68px; z-index: var(--z-nav); min-width: 180px; background: var(--surface); border-radius: 12px; box-shadow: 0 4px 18px var(--shadow); padding: 4px; }
 .ag-langlist { list-style: none; margin: 0; padding: 0; }
 .ag-langlist a { display: flex; align-items: center; min-height: var(--tap); padding-inline: 14px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 500; }

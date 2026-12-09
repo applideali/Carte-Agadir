@@ -1,5 +1,5 @@
 {
-  "_note": "Source unique des categories. Palette officielle du 9 dec 2026 (direction UI d'Ali, decisions D1-D7) : les couleurs provisoires echantillonnees sur le PRD sont remplacees ; les ecarts AA du jalon 2 (restaurants 3.73, plages 3.45) etaient attaches aux anciennes couleurs et sont caducs. onColor = couleur du pictogramme sur la pastille (U-22, 3:1 minimum) : Deep Blue sur pastille claire, blanc sur pastille foncee. Nature (turquoise) et Pratique (atlantique) partagent leur couleur avec Plages et Hebergement : l'information ne repose jamais sur la couleur seule, le pictogramme differe (U-24). Activites : preparee, inactive (contenu client a venir). Shopping : non integre (D6), Deep Blue reserve. Sante reste Plus tard (inactive). Libelles EN, DE, RU, PL, AR provisoires, a valider par un locuteur (DE et RU : fichier a part config/categories.provisional.json). ZGH : pas de libelle, repli sur le francais. Seule la langue sans repli (fr) est obligatoire. Ajouter une categorie = ajouter un objet ici, sans toucher au code.",
+  "_note": "Source unique des categories. Palette Atlantic Modern (amendement ADR du 9 dec 2026, decision d'Ali) : 7 teintes distinctes (Nature #15965B, Plages #079BC4, Restauration #E65D42, Patrimoine #C58A13, Activites #8054C7, Pratique #3569D4, Hebergement #B34B89), pictogramme blanc partout (U-22, 3:1 ; Patrimoine mesure 2,99:1, exception datee en attente de tranchage). L'information ne repose jamais sur la couleur seule (U-24). Activites : preparee, inactive (contenu client a venir). Shopping : non integre. Sante reste Plus tard (inactive). Libelles EN, DE, RU, PL, AR provisoires, a valider par un locuteur (DE et RU : fichier a part config/categories.provisional.json). ZGH : pas de libelle, repli sur le francais. Seule la langue sans repli (fr) est obligatoire. Ajouter une categorie = ajouter un objet ici, sans toucher au code.",
   "categories": [
     {
       "id": "hebergement",
@@ -21,7 +21,7 @@
         "pl": "Noclegi",
         "ar": "الإقامة"
       },
-      "color": "#087F9C",
+      "color": "#B34B89",
       "onColor": "#FFFFFF",
       "icon": "bed-double",
       "countLabel": {
@@ -33,7 +33,8 @@
       "ficheFields": [
         "capacity",
         "services"
-      ]
+      ],
+      "ink": "#8F3A6D"
     },
     {
       "id": "restaurants",
@@ -54,15 +55,16 @@
         "pl": "Restauracje",
         "ar": "المطاعم"
       },
-      "color": "#F47745",
-      "onColor": "#123F55",
+      "color": "#E65D42",
+      "onColor": "#FFFFFF",
       "icon": "utensils-crossed",
       "countLabel": {
         "fr": "restaurants",
         "en": "restaurants",
         "pl": "restauracje",
         "ar": "مطاعم"
-      }
+      },
+      "ink": "#C24A33"
     },
     {
       "id": "plages",
@@ -83,15 +85,16 @@
         "pl": "Plaże i rozrywka",
         "ar": "الشواطئ والترفيه"
       },
-      "color": "#20B8A8",
-      "onColor": "#123F55",
+      "color": "#079BC4",
+      "onColor": "#FFFFFF",
       "icon": "waves",
       "countLabel": {
         "fr": "plages",
         "en": "beaches",
         "pl": "plaże",
         "ar": "شواطئ"
-      }
+      },
+      "ink": "#06708F"
     },
     {
       "id": "culture",
@@ -112,15 +115,16 @@
         "pl": "Kultura i dziedzictwo",
         "ar": "الثقافة والتراث"
       },
-      "color": "#FFCA28",
-      "onColor": "#123F55",
+      "color": "#C58A13",
+      "onColor": "#FFFFFF",
       "icon": "landmark",
       "countLabel": {
         "fr": "lieux de culture",
         "en": "cultural sights",
         "pl": "miejsca kultury",
         "ar": "أماكن ثقافية"
-      }
+      },
+      "ink": "#8A620C"
     },
     {
       "id": "nature",
@@ -141,15 +145,16 @@
         "pl": "Natura i parki",
         "ar": "الطبيعة والمتنزهات"
       },
-      "color": "#20B8A8",
-      "onColor": "#123F55",
+      "color": "#15965B",
+      "onColor": "#FFFFFF",
       "icon": "tree-pine",
       "countLabel": {
         "fr": "lieux nature",
         "en": "nature spots",
         "pl": "miejsca natury",
         "ar": "أماكن طبيعية"
-      }
+      },
+      "ink": "#0E6B3F"
     },
     {
       "id": "pratique",
@@ -170,7 +175,7 @@
         "pl": "Praktyczne",
         "ar": "معلومات عملية"
       },
-      "color": "#087F9C",
+      "color": "#3569D4",
       "onColor": "#FFFFFF",
       "icon": "info",
       "countLabel": {
@@ -178,7 +183,8 @@
         "en": "practical places",
         "pl": "miejsca praktyczne",
         "ar": "أماكن عملية"
-      }
+      },
+      "ink": "#2A4FA8"
     },
     {
       "id": "activites",
@@ -201,7 +207,7 @@
         "pl": "Atrakcje i zajęcia",
         "ar": "الأنشطة والجولات"
       },
-      "color": "#7C5CBF",
+      "color": "#8054C7",
       "onColor": "#FFFFFF",
       "icon": "sparkles",
       "countLabel": {

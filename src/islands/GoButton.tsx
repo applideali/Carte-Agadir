@@ -10,7 +10,7 @@ export default function GoButton({ lat, lng, label, chooseApp, appSystem }: Prop
   return (
     <Drawer>
       <DrawerTrigger asChild>
-        <button type="button" className="fi-btn fi-btn-primary"><Navigation size={20} aria-hidden="true" />{label}</button>
+        <button type="button" className="fi-btn fi-btn-primary fi-btn-go"><Navigation size={20} aria-hidden="true" />{label}</button>
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader><DrawerTitle>{chooseApp}</DrawerTitle></DrawerHeader>

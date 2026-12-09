@@ -27,5 +27,5 @@ describe("icones PWA", () => {
   for (const f of ["apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"]) {
     it(`${f} : fond = --brand (${brand.join(",")})`, () => { expect(px(`public/icons/${f}`, 2, 2)).toEqual(brand) })
   }
-  it("--brand = Atlantic Blue #087F9C", () => { expect(brand).toEqual([8, 127, 156]) })
+  it("--brand = Atlantic Teal #087F8C", () => { expect(brand).toEqual([8, 127, 140]) })
 })

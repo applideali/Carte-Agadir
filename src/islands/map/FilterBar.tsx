@@ -23,8 +23,8 @@ export default function FilterBar({ labels, places, filters, onFit }: {
       ) : null}
       <div className="ag-chips">
         {labels.categories.map((c) => (
-          <button key={c.id} type="button" className="ag-chip" aria-pressed={filters.categories.includes(c.id)} onClick={() => toggleCategoryFilter(c.id)}>
-            <CategoryDot id={c.id} icon={c.icon} size={22} />
+          <button key={c.id} type="button" className="ag-chip" data-cat={c.id} aria-pressed={filters.categories.includes(c.id)} onClick={() => toggleCategoryFilter(c.id)}>
+            <CategoryDot id={c.id} icon={c.icon} size={32} tint />
             <span>{c.short}</span>
             {filters.categories.includes(c.id) ? <X size={14} aria-hidden="true" /> : null}
           </button>

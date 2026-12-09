@@ -12,6 +12,7 @@ export interface CategoryDef {
   color?: string
   /** couleur du pictogramme sur la pastille de la categorie (U-22, 3:1 minimum) ; defaut blanc */
   onColor?: string
+  ink?: string
   icon?: string
   /** nom pluriel pour "Voir N <categorie>" (F2.5/T2) ; absent = libelle "lieux" generique */
   countLabel?: Localized
@@ -42,7 +43,7 @@ export function parseCategories(raw: unknown, opts: { langs: readonly Lang[]; ic
       if (c.onColor && !HEX.test(c.onColor)) throw new CategoryConfigError(`${where} : onColor invalide (attendu #rrggbb)`)
       if (!c.icon || !opts.icons.includes(c.icon)) throw new CategoryConfigError(`${where} : icone inconnue "${c.icon ?? ""}" (connues : ${opts.icons.join(", ")})`)
     }
-    return { id: c.id, order: c.order as number, active: c.active, sourceLabels: c.sourceLabels ?? [], short: c.short ?? {}, full: c.full ?? {}, ...(c.color ? { color: c.color } : {}), ...(c.onColor ? { onColor: c.onColor } : {}), ...(c.icon ? { icon: c.icon } : {}), ...(c.countLabel ? { countLabel: c.countLabel } : {}), ...(c.ficheFields ? { ficheFields: c.ficheFields } : {}) }
+    return { id: c.id, order: c.order as number, active: c.active, sourceLabels: c.sourceLabels ?? [], short: c.short ?? {}, full: c.full ?? {}, ...(c.color ? { color: c.color } : {}), ...(c.onColor ? { onColor: c.onColor } : {}), ...(c.ink ? { ink: c.ink } : {}), ...(c.icon ? { icon: c.icon } : {}), ...(c.countLabel ? { countLabel: c.countLabel } : {}), ...(c.ficheFields ? { ficheFields: c.ficheFields } : {}) }
   })
   return out.sort((a, b) => a.order - b.order)
 }

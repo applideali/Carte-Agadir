@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-/** Lot 2 (direction UI du 9 dec) : barre du bas. Actif = icone pleine + barre arrondie ; inactif = contour gris bleute #5C7A87 ; libelles gardes ; transitions courtes. */
+/** Lot 2 (direction UI du 9 dec) : barre du bas. Actif = icone pleine + barre arrondie ; inactif = contour gris bleute #647985 ; libelles gardes ; transitions courtes. */
 const PAGES: [string, string, number][] = [["/fr/", "Carte", 0], ["/fr/explorer/", "Explorer", 1], ["/fr/favoris/", "Favoris", 2], ["/fr/plus/", "Plus", 3]]
 
 for (const [path, label, idx] of PAGES) {
@@ -27,11 +27,11 @@ for (const [path, label, idx] of PAGES) {
     await expect(other.locator(".ag-nav-bar")).toHaveCSS("opacity", "0")
   })
 }
-test("nav inactif Carte/Plus en gris bleute #5C7A87, actif en Atlantic Blue #087F9C", async ({ page }) => {
+test("nav inactif Carte/Plus en gris bleute #647985, actif en Atlantic Teal #087F8C", async ({ page }) => {
   await page.goto("/fr/explorer/")
-  expect(await page.locator(".ag-nav a").nth(0).evaluate((e) => getComputedStyle(e).color)).toBe("rgb(92, 122, 135)")
-  expect(await page.locator(".ag-nav a").nth(3).evaluate((e) => getComputedStyle(e).color)).toBe("rgb(92, 122, 135)")
-  expect(await page.locator(".ag-nav a").nth(1).evaluate((e) => getComputedStyle(e).color)).toBe("rgb(8, 127, 156)")
+  expect(await page.locator(".ag-nav a").nth(0).evaluate((e) => getComputedStyle(e).color)).toBe("rgb(100, 121, 133)")
+  expect(await page.locator(".ag-nav a").nth(3).evaluate((e) => getComputedStyle(e).color)).toBe("rgb(100, 121, 133)")
+  expect(await page.locator(".ag-nav a").nth(1).evaluate((e) => getComputedStyle(e).color)).toBe("rgb(8, 127, 140)")
 })
 test("transitions legeres (<= 250 ms), coupees si mouvement reduit", async ({ page }) => {
   await page.goto("/fr/")
@@ -59,11 +59,11 @@ test("actif : le trou du pin et l'aiguille de la boussole restent visibles (coul
   const st = await page.locator(".ag-nav a").nth(1).locator("svg circle + path").evaluate((e) => ({ f: getComputedStyle(e).fill, s: getComputedStyle(e).stroke }))
   expect(st.f).toBe("rgb(255, 255, 255)"); expect(st.s).toBe("rgb(255, 255, 255)")
 })
-test("Favoris (decision Ali 05:30) : etoile pleine doree #C28A00 en actif ET inactif, ar compris", async ({ page }) => {
+test("Favoris (decision Ali 05:30) : etoile pleine doree #C58A13 en actif ET inactif, ar compris", async ({ page }) => {
   for (const path of ["/fr/", "/fr/favoris/", "/ar/", "/ar/favoris/"]) {
     await page.goto(path)
     const st = await page.locator(".ag-nav a").nth(2).locator("svg").evaluate((e) => { const c = getComputedStyle(e); return { fill: c.fill, color: c.color } })
-    expect(st.color, path).toBe("rgb(194, 138, 0)")
-    expect(st.fill, path).toBe("rgb(194, 138, 0)")
+    expect(st.color, path).toBe("rgb(197, 138, 19)")
+    expect(st.fill, path).toBe("rgb(197, 138, 19)")
   }
 })

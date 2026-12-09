@@ -83,11 +83,11 @@ Principe : une règle chiffrée n'est pas écrite comme si le code la respectait
 - U-49 (Auto) Nommage des classes : préfixe par zone, ag- pour carte et composants, fi- pour fiche (convention déjà présente), jamais de nom décrivant l'apparence.
 - U-42 mode sombre hors périmètre (section 5).
 
-## 5 bis. Palette officielle (direction UI du 9 déc 2026, ADR 2026-12-09)
-- U-50 (Auto) Palette officielle : Atlantic Blue #087F9C (principale), Turquoise #20B8A8, Sun Yellow #FFCA28, Coral Orange #F47745, Deep Blue #123F55, Background #F5F8F8, White #FFFFFF ; jetons de theme.css, test palette-agadir.test.ts.
-- U-51 (Auto) Couleurs de catégories (config/categories.json) : hébergement atlantique, restaurants corail, plages turquoise, culture jaune, nature turquoise (D2), pratique atlantique (D2), activités violet #7C5CBF préparée inactive (D3). Shopping non intégré (D6), Deep Blue réservé. Deux catégories peuvent partager une couleur : le pictogramme diffère (U-24).
-- U-52 (Auto) Clusters : Atlantic Blue, chiffres blancs, contour blanc. Icônes inactives de la navigation #5C7A87 (D7), sauf Explorer (Atlantic) et Favoris (or) qui restent colorés même inactifs (écart à D7 tranché par Ali, 9 déc). Étoile des favoris dorée #C28A00 (D1), remplie (pas vide) dans la barre du bas, très visible car menu principal (décision d'Ali, 9 déc). Icône Maps bleu Google (D5), boussole Explorer atlantique (D4).
-- U-53 (Visuel) Fond de carte hors périmètre (décision du 9 déc) : seuls mer et terre suivent les jetons. Une seule couleur d'accent par écran, sauf la carte (catégories simultanées, F2.2).
+## 5 bis. Palette officielle Atlantic Modern (direction d'Ali du 9 dec 2026, ADR 2026-12-09 amende)
+- U-50 (Auto) Palette : Atlantic Teal #087F8C (marque), Deep Navy #122B3A (textes, titres, clusters), Mist #F3F6F7 (fond), Blanc #FFFFFF ; jetons de theme.css, test palette-agadir.test.ts.
+- U-51 (Auto) Couleurs de categories (config/categories.json), 7 teintes distinctes : Nature #15965B, Plages #079BC4, Restauration #E65D42, Patrimoine #C58A13, Activites #8054C7 (preparee inactive, D3), Pratique #3569D4, Hebergement #B34B89. Shopping non integre. Pictogramme blanc sur chaque teinte, seuil 3:1 (U-22) ; Patrimoine mesure 2,99:1, exception datee (9 dec) en attente de tranchage Ali.
+- U-52 (Auto) Clusters Deep Navy, compteur blanc, contour blanc. Marqueur standard : couleur pleine + pictogramme blanc + contour blanc ; selectionne : contour Navy epais + halo. Nav inactive #647985, sauf Explorer (teal) et Favoris (ambre) colores meme inactifs, etoile Favoris remplie. Etoile des favoris ambre #C58A13. Bouton Y aller et icone Maps bleu Google #4285F4 (D5). Filtres actifs teintes de leur categorie. Couleurs categorielles jamais pour succes, erreur ou alerte.
+- U-53 (Visuel) Fond de carte hors perimetre : seuls mer et terre suivent les jetons. Une seule couleur d'accent par ecran, sauf la carte (categories simultanees, F2.2).
 
 ## 10. Automatisation
 - Un test lit les CSS et vérifie : valeurs d'espacement et de texte dans l'échelle (U-01, U-34), absence de left/right physiques (U-28), absence de couleur hors theme.css (U-23), absence de uppercase (U-36), tailles tactiles (U-17).

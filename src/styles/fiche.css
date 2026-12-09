@@ -14,7 +14,7 @@
 .fi-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding-inline: 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--surface-warm); color: var(--text); }
 .fi-pill-ok { background: var(--ok-bg); color: var(--ok); }
 .fi-pill-unknown { background: var(--surface-muted); color: var(--text); }
-.fi-pill-cat { color: var(--deep-blue); background: color-mix(in srgb, var(--pill, var(--brand)) 16%, var(--surface)); }
+.fi-pill-cat { color: var(--deep-blue); background: var(--surface); font-weight: 700; box-shadow: 0 1px 6px var(--shadow); padding-inline: 4px 12px; min-height: 36px; }
 .fi-title { margin: 12px 0 4px; font-size: 28px; line-height: 1.15; font-weight: 800; }
 .fi-sub { margin: 0 0 12px; color: var(--text-muted); font-size: 16px; }
 .fi-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-block: 16px 24px; }
@@ -22,7 +22,8 @@
 .fi-btn { transition: transform 120ms ease, box-shadow 120ms ease; }
 .fi-btn:active { transform: scale(0.98); }
 .fi-btn-primary { background: var(--brand); color: var(--brand-foreground); box-shadow: 0 2px 8px var(--shadow); }
-.fi-btn-outline { background: var(--surface); color: var(--brand); }
+.fi-btn-outline { background: var(--surface); color: var(--deep-blue); border-color: var(--deep-blue); }
+.fi-btn-go { background: var(--gmaps-blue); border-color: var(--gmaps-blue); box-shadow: 0 3px 10px var(--gmaps-shadow); }
 .fi-btn[aria-disabled="true"] { opacity: 0.6; }
 .fi-h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
 .fi-sections { list-style: none; margin: 0; padding: 0; }
@@ -71,3 +72,8 @@
 .ag-nav a .ag-nav-explore { color: var(--explorer-blue); }
 .ag-nav a .ag-fav-star { color: var(--favori); }
 .fi-desc { margin: 6px 0 8px; font-size: 16px; line-height: 1.45; color: var(--text); }
+
+/* pastille teintee (chips filtres et pastille de fiche, maquettes du 9 dec) : disque 16 % de la categorie, picto en encre ; actif = disque plein, picto blanc */
+.ag-dot { display: inline-flex; flex: none; align-items: center; justify-content: center; border-radius: 999px; background: color-mix(in srgb, var(--dot) 16%, var(--surface)); --dot-ico: var(--ink); transition: background-color 150ms ease; }
+.ag-dot svg { color: var(--dot-ico); }
+.ag-chip[aria-pressed="true"] .ag-dot { background: var(--dot); --dot-ico: var(--on-color); }

@@ -18,13 +18,13 @@ for (const lang of ["fr", "ar"]) {
     if (await input.count()) await input.focus()
     await page.waitForTimeout(300) // fin de la transition 150 ms
     const sh = await bar.evaluate((e) => getComputedStyle(e).boxShadow)
-    expect(sh).toContain("rgb(8, 127, 156)")
+    expect(sh).toContain("rgb(8, 127, 140)")
   })
   test(`composants (${lang}) : pastille au clavier, contour de focus Atlantic Blue visible`, async ({ page }) => {
     await page.goto(`/${lang}/`)
     await page.locator(".ag-chip").first().focus()
     await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab")
     const o = await page.locator(".ag-chip").first().evaluate((e) => { const c = getComputedStyle(e); return { w: parseFloat(c.outlineWidth), col: c.outlineColor, st: c.outlineStyle } })
-    expect(o.st).not.toBe("none"); expect(o.w).toBeGreaterThanOrEqual(2); expect(o.col).toBe("rgb(8, 127, 156)")
+    expect(o.st).not.toBe("none"); expect(o.w).toBeGreaterThanOrEqual(2); expect(o.col).toBe("rgb(8, 127, 140)")
   })
 }

@@ -73,3 +73,53 @@ Le PRD v6.2 porte la mention « charte provisoire » sur chaque page. Les couleu
 - Tests : src/lib/pwaIcons.test.ts (5), rouge constaté 4 échecs (ancienne couleur) puis vert après régénération. Vitest 285/285, Playwright 148/148 (59+41+48).
 - Contrôle global : tests de contraste existants verts (lots 1 à 6). Point à confirmer par Ali : corail / Deep Blue 4,05:1 (pictogramme, 3:1 requis) ; étoile or #C28A00 sur blanc 3,03:1 (pictogramme seulement).
 - Animations : transitions 120-200 ms, mouvement réduit couvert par base.css (testé au lot 2).
+
+## Amendement du 9 dec 2026 (apres-midi) : palette Atlantic Modern (decision d'Ali)
+
+Statut : DECIDE par Ali (validation vocale via Instinct le 9 dec 2026, « infiniment mieux que l'ancienne »), apres planche comparative actuelle vs Atlantic Modern relue par lui. Remplace D1, D2, D4, D6 et les regles clusters, marqueurs et pastilles de l'ADR initial ; D3 et D5 maintenues ; D7 maintenue dans son principe, teinte remplacee. La proposition feat/palette-vive reste archivee, non fusionnee.
+
+### Nouvelle palette officielle (Atlantic Modern)
+
+- Marque : Atlantic Teal #087F8C (remplace Atlantic Blue #087F9C ; mesure 1,02:1 entre les deux, imperceptible, jeton --brand mis a jour).
+- Textes et titres : Deep Navy #122B3A (remplace Deep Blue #123F55 ; 13,50:1 sur Mist).
+- Fond : Mist #F3F6F7 (remplace Background #F5F8F8 ; 1,02:1, imperceptible).
+- Blanc #FFFFFF (surfaces, compteurs, contours) : inchange.
+- Categories (7 teintes distinctes, remplace D2) : Nature #15965B, Plages #079BC4, Restauration #E65D42, Patrimoine #C58A13 (ambre, ex-culture), Activites #8054C7 (D3 maintenue : categorie preparee inactive), Pratique #3569D4, Hebergement #B34B89.
+- Nav inactive #647985 (remplace la teinte #5C7A87 de D7 ; 4,55:1 sur blanc). L'ecart tranche par Ali le 9 dec au matin reste : Explorer (teal) et Favoris (ambre) restent colores meme inactifs, etoile Favoris de la barre remplie.
+
+### Decisions remplacees ou maintenues
+
+- D1 remplacee : etoile des favoris ambre #C58A13 (mesure 1,01:1 avec l'or #C28A00, imperceptible), sans recolorer le marqueur (le marqueur garde la couleur de sa categorie).
+- D2 remplacee : chaque categorie a sa propre teinte (7 distinctes) ; la regle U-24 (jamais la couleur seule, pictogramme distinct) reste.
+- D4 remplacee : clusters Deep Navy #122B3A, compteur blanc, contour blanc (14,66:1, remplace Atlantic 4,64:1). Boussole Explorer alignee Atlantic Teal.
+- D5 maintenue : bouton Y aller et icone Maps en bleu Google #4285F4, hors palette.
+- D6 caduque en l'etat : Deep Blue n'est plus reserve ; Shopping toujours non integre ; Pratique prend le bleu #3569D4.
+
+### Regles visuelles (direction d'Ali)
+
+- Marqueur standard : couleur pleine de la categorie + pictogramme blanc + contour blanc.
+- Marqueur selectionne : meme couleur + contour Navy epais + halo.
+- Boutons principaux : Atlantic Teal, sauf Y aller qui reste bleu Google (D5).
+- Filtres actifs : fond teinte de leur categorie.
+- Couleurs categorielles jamais utilisees pour succes, erreur ou alerte.
+- Contrastes verifies sur le fond reel de la carte, petits marqueurs inclus.
+
+### Contrastes mesures (calcul WCAG 2.1, Grey, 9 dec)
+
+- Pictogramme blanc sur teinte : Nature 3,79 ; Plages 3,23 ; Restauration 3,49 ; Patrimoine 2,99 ; Activites 5,24 ; Pratique 5,09 ; Hebergement 4,90. Seuil pictogramme 3:1 (U-22) : Patrimoine a 2,99, a la limite ; exception datee proposee ou teinte ambre a assombrir, a trancher par Ali si souhaite.
+- Sur fonds de carte (terre #E0DCC8, mer #A8D0DC) : Plages 2,35 et 1,96 ; Patrimoine 2,17 et 1,81 ; detourage assure par l'anneau blanc et l'ombre, a verifier sur captures reelles (regle d'Ali ci-dessus).
+- Navy sur Mist 13,50 ; inactif #647985 sur blanc 4,55 ; ambre #C58A13 sur blanc 2,99 (pictogramme, meme niveau que l'or D1 a 3,03).
+
+### Mise en oeuvre
+
+- Branche dediee empilee sur lot 6 (5fd47b8), TDD (palette-agadir.test.ts, contrast.test.ts et tests concernes mis a jour d'abord), captures FR + AR avant toute prod. Rien sur main sans oui final d'Ali.
+- Icones PWA du lot 6 (fond Atlantic #087F9C) a regenerer en Atlantic Teal #087F8C (difference imperceptible, non urgent, a faire avec la branche palette).
+- Fond de carte : hors perimetre, inchage (U-53) ; mer #A8D0DC et terre #E0DCC8 conserves comme fonds de secours et de reference de contraste.
+- Boutons : proposition d'Anne-Sophie demandee par Ali le 9 dec (pastilles filtres, Y aller, etc.), conception seule, a valider avant implementation. Typographie Manrope + IBM Plex Sans Arabic : option distincte proposee par Anne-Sophie, non tranchee, hors de cet amendement.
+
+## Mise en oeuvre de la palette Atlantic Modern et des boutons (branche lot 7)
+
+- Jetons seulement : theme.css (--brand #087F8C, --deep-blue #122B3A, --bg et --surface-muted #F3F6F7, --nav-inactive #647985, --favori #C58A13, --explorer-blue #087F8C, --cluster #122B3A), config/categories.json (7 teintes, pictogramme blanc partout). Anciens jetons --turquoise, --sun-yellow, --coral supprimés (aucun usage). Fond de carte non touché. Icônes PWA régénérées en Teal.
+- Patrimoine : pictogramme blanc 2,99:1, appliqué tel quel sur ordre d'Ali ; seuil de test abaissé à 2,99 pour cette seule catégorie (contrast.test.ts et palette-agadir.test.ts), à trancher.
+- Boutons (maquettes d'Anne-Sophie validées par Ali) : pastilles filtres = pill blanc 44 px, disque teinté 16 %, picto en encre foncée par catégorie (champ ink de categories.json, variable --cat-<id>-ink), libellé Navy 700 ; actif = fond teinté, disque plein, picto blanc. Pastille de catégorie de la fiche = même style. Y aller = bleu Google #4285F4, 52 px, rayon 14, ombre bleue (--gmaps-shadow). Partager = contour Navy 2 px sur blanc. Typographie non touchée.
+- Écarts constatés : voir le rapport de branche (Y aller était Atlantic avant ce lot, pas Google blue).

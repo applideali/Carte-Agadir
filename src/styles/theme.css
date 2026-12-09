@@ -4,17 +4,15 @@
    Fond de carte hors perimetre (decision du 9 dec) : --map-sea et --map-land inchanges. */
 :root {
   /* palette officielle (guidelines du 9 dec, section 1) */
-  --brand: #087f9c; /* Atlantic Blue, principale */
-  --turquoise: #20b8a8;
-  --sun-yellow: #ffca28;
-  --coral: #f47745;
-  --deep-blue: #123f55;
-  --bg: #f5f8f8; /* Background */
-  --nav-inactive: #5c7a87; /* D7 : gris bleute des icones inactives */
+  --brand: #087f8c; /* Atlantic Teal, principale (Atlantic Modern, 9 dec apres-midi) */
+  --deep-blue: #122b3a; /* Deep Navy : textes, titres, clusters */
+  --bg: #f3f6f7; /* Mist */
+  --nav-inactive: #647985; /* gris bleute des icones inactives, 4,55:1 sur blanc */
   /* marque */
-  --favori: #c28a00; /* D1 : etoile doree conservee (demande d'Ali, 8 dec) */
+  --favori: #c58a13; /* etoile des favoris, ambre (remplace D1) */
   --gmaps-blue: #4285f4; /* D5 : bleu Google conserve */
-  --explorer-blue: #087f9c; /* D4 : boussole alignee Atlantic Blue */
+  --gmaps-shadow: rgb(66 133 244 / 0.4); /* ombre legere du bouton Y aller */
+  --explorer-blue: #087f8c; /* boussole alignee Atlantic Teal */
   --brand-foreground: #ffffff;
   --moment-arrive: #b05438;
   --moment-trouve: var(--brand);
@@ -23,7 +21,7 @@
   --moment-garde: #1c5830;
   /* surfaces */
   --surface: #ffffff;
-  --surface-muted: #f5f8f8; /* Background de la palette officielle */
+  --surface-muted: #f3f6f7; /* Mist */
   --surface-warm: #f8f4e8;
   --on-color: #ffffff;
   --shadow: rgb(16 24 28 / 0.22);
@@ -38,8 +36,8 @@
   /* fond de carte de secours (mer, terre) */
   --map-sea: #a8d0dc;
   --map-land: #e0dcc8;
-  /* clusters : Atlantic Blue, chiffres blancs, contour blanc (guidelines du 9 dec, section 3) */
-  --cluster: #087f9c;
+  /* clusters : Deep Navy, chiffres blancs, contour blanc (guidelines du 9 dec, section 3) */
+  --cluster: #122b3a; /* Deep Navy */
   /* couleurs --cat-<id> et pictogrammes --cat-<id>-on : injectes depuis config/categories.json (Base.astro) */
 
   /* jetons shadcn mappes sur la charte */
