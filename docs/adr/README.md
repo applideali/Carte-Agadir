@@ -36,8 +36,8 @@ Documents voisins : ../ARCHITECTURE.md (structure stable), ../ETAT.md (etat chif
 
 - [2026-12-09-pmtiles-range-vercel.md](2026-12-09-pmtiles-range-vercel.md) : 2026-12-09 : réponses 416 sur agadir.pmtiles en prod (CDN). Statut : PROPOSE, correctif validé en preview seulement, prod EN ATTENTE du go d Ali.
 
-- [2026-12-09-logo-v9-1.md](2026-12-09-logo-v9-1.md) : 2026-12-09 : logo V9-1 (icônes PWA, favicon). Statut : DECIDE par Ali, implémenté sur branche, prod après contrôle Grey.
+- [2026-12-09-logo-v9-1.md](2026-12-09-logo-v9-1.md) : 2026-12-09 : logo V9-1 (icônes PWA, favicon). Statut : FAIT (prod 9 dec., main bbda9f4).
 
-- [2026-12-09-splash-et-invitation-installation.md](2026-12-09-splash-et-invitation-installation.md) : 2026-12-09 : splash Teal et invitation à installer. Statut : DECIDE par Ali, implémenté sur branche ; arabe à relire par un natif.
+- [2026-12-09-splash-et-invitation-installation.md](2026-12-09-splash-et-invitation-installation.md) : 2026-12-09 : splash Teal et invitation à installer. Statut : FAIT (prod 9 dec., main b403ef2) ; arabe à relire par un natif.
 
 Documentation d'ensemble de la PWA : [../PWA.md](../PWA.md).

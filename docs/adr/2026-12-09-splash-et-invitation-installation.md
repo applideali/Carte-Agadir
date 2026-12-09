@@ -1,6 +1,6 @@
 # ADR : splash screen Teal et invitation à installer la PWA
 
-Date : 9 déc. 2026. Statut : DÉCIDÉ par Ali (option A splash Teal, maquette teal2, animation d'apparition légère, bandeau Android et iOS fr+ar à la 2e visite ; « validez et déployez », 9 déc. 09:37-09:38) ; IMPLÉMENTÉ sur feat/splash-bandeau, prod après contrôle Grey.
+Date : 9 déc. 2026. Statut : DÉCIDÉ par Ali (option A splash Teal, maquette teal2, animation d'apparition légère, bandeau Android et iOS fr+ar à la 2e visite ; « validez et déployez », 9 déc. 09:37-09:38) ; FAIT : en prod le 9 déc., main b403ef2, contrôle Grey OK.
 Sources : spec-splash-screen-1bad2b3c, spec-invitation-installation-84e3ff62 (Grey), maquettes teal2 et bandeaux. Convention : **constaté** / **déduit** / **non prouvé**.
 
 ## 1. Splash
@@ -25,3 +25,7 @@ Logique pure (src/pwa/installInvite.test.ts), manifest, CSS d'animation, images 
 - Recouvrement constaté : le bandeau couvrait la moitié basse de Me localiser (26 px sur 48) et Légende (iOS). Correctif : l'îlot mesure le bandeau et pose --invite-h ; Légende, Me localiser et l'attribution se placent au-dessus (max(--sheet-h, --invite-h)). E2E de non-recouvrement (fr+ar, Android+iOS), rouge observé 4/4 avant correctif.
 - Taille du pictogramme : le SVG a des marges (viewBox 440 pour ~390 visibles) ; élément passé à 169 px et images iOS recalculées pour ~150 px visibles.
 - Reporté (lot suivant, décision de Grey) : icône Partager dans la phrase iOS.
+
+## 5. Mesures prod (9 déc., ~10:27 UTC)
+Mesuré : /fr/ et /ar/ en 200 ; 10 liens apple-touch-startup-image dans /fr/ ; images iOS et SVG blanc en 200 ; e2e pmtiles 3 passages sur 3 ; bandeau fr+ar (Android simulé) : 0 px² de recouvrement avec Me localiser et Légende, pas de modale d'erreur, 0 réponse >= 400 sur agadir.pmtiles. Captures : /downloads/prod4.
+Non prouvé : rendu sur appareil réel (iPhone, Android installé) ; arabe à relire par un natif.
