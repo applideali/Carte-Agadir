@@ -38,4 +38,6 @@ Documents voisins : ../ARCHITECTURE.md (structure stable), ../ETAT.md (etat chif
 
 - [2026-12-09-logo-v9-1.md](2026-12-09-logo-v9-1.md) : 2026-12-09 : logo V9-1 (icônes PWA, favicon). Statut : DECIDE par Ali, implémenté sur branche, prod après contrôle Grey.
 
+- [2026-12-09-splash-et-invitation-installation.md](2026-12-09-splash-et-invitation-installation.md) : 2026-12-09 : splash Teal et invitation à installer. Statut : DECIDE par Ali, implémenté sur branche ; arabe à relire par un natif.
+
 Documentation d'ensemble de la PWA : [../PWA.md](../PWA.md).
