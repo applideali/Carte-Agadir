@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react"
 import * as maplibregl from "maplibre-gl"
 import type { MapPlace } from "../../lib/mapContract"
 import { iconSvg } from "../categoryIcons"
+import { clusterSize } from "./clusterSize"
 
 /** Source geojson + marqueurs HTML + suivi de la zone visible. Les marqueurs sont des elements HTML :
     une source sans couche ne charge pas ses tuiles, d'ou la couche invisible places-keepalive. */
@@ -54,6 +55,7 @@ export function useMapMarkers({ mapRef, attempt, places, shown, zoneRows, catByI
         if (isCluster) {
           node.className = "ag-cluster"
           node.textContent = String(props.point_count)
+          { const d = clusterSize(Number(props.point_count)); node.style.width = `${d}px`; node.style.height = `${d}px` }
           node.setAttribute("aria-label", `${props.point_count}`)
           node.onclick = async (ev) => {
             ev.stopPropagation()

@@ -45,3 +45,10 @@ Le PRD v6.2 porte la mention « charte provisoire » sur chaque page. Les couleu
 - Transitions 200 ms (couleur, remplissage, barre) ; mouvement reduit : la regle globale de base.css les ramene a 0,01 ms (verifie par test).
 - Ecart a D7 TRANCHE par Ali (vocal, 9 dec vers 05:30 UTC) : Explorer (Atlantic) et Favoris (or D1) restent colores meme inactifs. Le gris bleute #5C7A87 ne s'applique qu'a Carte et Plus. De plus, l'etoile Favoris de la barre du bas est REMPLIE (pas vide), tres visible car menu principal. Implementation : Youssef.
 - Tests : e2e/lot2-nav.spec.ts (14), vert EXECUTE par Youssef le 9 dec vers 05:42 UTC (commit d1d8472) : lot2-nav 14/14, suite complete Playwright 132/132, Vitest 278/278. Reserves : rouge du test etoile non observe (TDD incomplet sur ce test) ; contraste etoile #C28A00 sur blanc = 3,03:1, conforme pictogramme (>= 3:1) mais marge faible, a signaler a Ali.
+
+## Mise en oeuvre du lot 3 : marqueurs et clusters
+
+- Constaté avant le lot : clusters déjà Atlantic Blue, chiffres et contour blancs, ombre légère ; marqueurs par catégorie avec pictogramme homogène (onColor, lot 1). Manquait : taille selon le nombre.
+- Ajout : `clusterSize(count)` (src/islands/map/clusterSize.ts), 4 paliers 44 / 48 / 54 / 60 px (2-9, 10-49, 50-199, 200+), jamais sous 44 px (cible tactile), transition 120 ms. Éclatement progressif à l'agrandissement : comportement MapLibre existant (clusterRadius 44, clusterMaxZoom 14), inchangé.
+- Tests : clusterSize.test.ts (2, rouge constaté puis vert) ; e2e/lot3-marqueurs.spec.ts (2, fr + ar, écrits après le code : pas de rouge constaté). Vitest 280/280, Playwright 134/134 (45+45+44).
+- Hors périmètre : fond de carte non touché.
