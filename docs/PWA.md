@@ -1,6 +1,6 @@
 # PWA Carte Agadir : documentation complete
 
-Mise a jour : 8 decembre 2026 (Youssef). Etat : EN PRODUCTION sur https://carte-agadir.vercel.app/ depuis le 8 dec 2026 (code sur main au commit 7e50fe9, deploiement Vercel jbcd2n32a). Decision d'Ali (vocaux du 8 dec, 18:10 a 18:35 UTC) : PWA sur main, ouverte a tous, installable, carte hors ligne, documentee.
+Mise a jour : 9 decembre 2026 (Youssef). Etat : EN PRODUCTION sur https://carte-agadir.vercel.app/ depuis le 8 dec 2026 ; code en prod = commit 9f01e53 (lot hors ligne), deploiement Vercel carte-agadir-luvd5f81v (7e50fe9 / jbcd2n32a = premiere mise en prod du 8 dec). Decision d'Ali (vocaux du 8 dec, 18:10 a 18:35 UTC) : PWA sur main, ouverte a tous, installable, carte hors ligne, documentee.
 
 Convention : constate = lu ou mesure ; deduit = raisonnement ; non prouve = jamais teste dans les conditions reelles.
 

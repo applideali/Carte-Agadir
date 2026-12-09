@@ -1,5 +1,7 @@
 # 2026-12-07 — Liens courts et QR (brique 1)
 
+Statut : DÉCIDÉ (go d'Ali du 7 déc., d'après docs/ETAT.md, brique liens courts / QR).
+
 ## Contexte
 PRD F1.1-F1.3 (entree par QR, ancien QR renvoyé vers la carte actuelle) et F5.7 (kit QR, lien dynamique pour que changer d'hebergement ne change pas le QR imprime). Plan valide par Ali le matin meme : lien court stable d'abord, generation QR par script, comptage plus tard. Specs precisees par Hicham, go d'Ali le 7 dec.
 
