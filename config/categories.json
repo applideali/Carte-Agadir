@@ -62,8 +62,7 @@
         "en": "restaurants",
         "pl": "restauracje",
         "ar": "مطاعم"
-      },
-      "glyph": "dark"
+      }
     },
     {
       "id": "plages",
@@ -92,8 +91,7 @@
         "en": "beaches",
         "pl": "plaże",
         "ar": "شواطئ"
-      },
-      "glyph": "dark"
+      }
     },
     {
       "id": "culture",
@@ -122,8 +120,7 @@
         "en": "cultural sights",
         "pl": "miejsca kultury",
         "ar": "أماكن ثقافية"
-      },
-      "glyph": "dark"
+      }
     },
     {
       "id": "nature",
@@ -152,8 +149,7 @@
         "en": "nature spots",
         "pl": "miejsca natury",
         "ar": "أماكن طبيعية"
-      },
-      "glyph": "dark"
+      }
     },
     {
       "id": "pratique",

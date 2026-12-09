@@ -35,4 +35,3 @@ Documents voisins : ../ARCHITECTURE.md (structure stable), ../ETAT.md (etat chif
 - [2026-12-09-palette-officielle-direction-ui.md](2026-12-09-palette-officielle-direction-ui.md) : 2026-12-09 : palette officielle et direction UI, decisions D1-D7, lot 1 jetons. Statut : DECIDE par Ali ; lot 1 IMPLEMENTE sur branche, EN ATTENTE de sa validation sur captures avant prod.
 
 Documentation d'ensemble de la PWA : [../PWA.md](../PWA.md).
-- [2026-12-09-ui-lot1-jetons.md](2026-12-09-ui-lot1-jetons.md) : 2026-12-09 : refonte UI, lot 1 (jetons de palette). Statut : IMPLEMENTE sur branche, en attente du oui d'Ali.

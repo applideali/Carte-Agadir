@@ -5,7 +5,7 @@ const css = readFileSync(new URL("./theme.css", import.meta.url), "utf8")
 const vars: Record<string, string> = {}
 const cfg = JSON.parse(readFileSync(new URL("../../config/categories.json", import.meta.url), "utf8")) as { categories: { id: string; active: boolean; color?: string; onColor?: string }[] }
 for (const m of css.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)) vars[m[1]] = m[2]
-// alias d'un jeton (--text: var(--brand-deep)) : resolu sur un niveau
+// alias d'un jeton (--text: var(--deep-blue)) : resolu sur un niveau
 for (const m of css.matchAll(/--([\w-]+):\s*var\(--([\w-]+)\)/g)) if (vars[m[2]]) vars[m[1]] = vars[m[2]]
 
 for (const c of cfg.categories) if (c.active && c.color) vars[`cat-${c.id}`] = c.color
@@ -15,7 +15,7 @@ import { ratio } from "../lib/contrast"
 /** Paires texte / fond reellement utilisees par l'application. Seuil AA 4,5:1. */
 const PAIRS: [string, string][] = [
   ["text", "surface"], ["text-muted", "surface"], ["text-muted", "surface-muted"], ["text", "surface-muted"], ["text", "surface-warm"],
-  ["brand-foreground", "brand"], ["brand", "surface"], ["ok", "ok-bg"], ["warn-text", "warn-bg"], ["on-color", "cluster"], ["nav-inactive", "surface"], ["text", "page-bg"], ["brand-deep", "page-bg"],
+  ["brand-foreground", "brand"], ["brand", "surface"], ["ok", "ok-bg"], ["warn-text", "warn-bg"], ["on-color", "cluster"], ["nav-inactive", "surface"], ["text", "bg"], ["deep-blue", "bg"],
 ]
 
 describe("contraste AA des paires du theme", () => {

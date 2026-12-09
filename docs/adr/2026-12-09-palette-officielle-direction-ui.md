@@ -30,3 +30,10 @@ Le PRD v6.2 porte la mention « charte provisoire » sur chaque page. Les couleu
 - theme.css : --surface-muted prend le Background #F5F8F8 ; --map-sea et --map-land inchanges (fond de carte hors perimetre).
 - Lot 1 (jetons) en TDD : src/styles/palette-agadir.test.ts (rouge puis vert), suite complete verte (265 tests), typecheck et build OK, captures avant/apres FR + AR. Mise en production seulement apres validation d'Ali sur captures.
 - Lots suivants : 2 bottom navigation (outline/filled, indicateur barre arrondie), 3 marqueurs + clusters (controle densite turquoise/mer), 4 fiche lieu, 5 composants communs, 6 etats vides/chargement. Controle crea (Anne-Sophie) et fidelite (PM) a chaque lot, captures FR + AR avant prod.
+
+## Mise en oeuvre du lot 1 : mesures et écarts (Youssef, 9 déc. 2026, branche feat/lot1-jetons)
+
+- Jetons branchés en plus de la palette : --text = --deep-blue ; fond de page = --bg ; onglets inactifs = --nav-inactive (couleur seule, barre arrondie au lot 2) ; voile du Drawer = --scrim-soft (plus de bg-black/10). Test : src/styles/lot1-extras.test.ts (rouge d'abord).
+- Contrastes mesurés (calcul WCAG) : blanc sur Atlantic 4,64 ; Deep Blue sur turquoise 4,54, jaune 7,35, corail 4,05 ; texte Deep Blue sur blanc 11,24, sur #F5F8F8 10,53 ; nav inactive sur blanc 4,58. Atlantic en texte sur #F5F8F8 : 4,34 (sous 4,5 : ne pas l'utiliser en petit texte sur fond de page). Corail 4,05 : accepté pour un pictogramme (3:1), À CONFIRMER par Ali.
+- Écarts à connaître : plages = nature (turquoise) et hébergement = pratique (Atlantic) (D2), distingués par l'icône et le libellé seulement ; icônes PNG de l'app (apple-touch 180, 192, 512, maskable 512) gardent l'ancienne couleur de marque, à régénérer au lot 6.
+- Intégration : deux versions du lot 1 existaient (Grey et Youssef) ; fusionnées sur une seule branche. Choix gardés : champ onColor (hex) de Grey au lieu du champ glyph de Youssef, jetons nommés comme les guidelines, catégorie Activités préparée inactive.
