@@ -72,7 +72,7 @@ Mesures en prod (Chrome réel, https://carte-agadir.vercel.app) :
 - Hors ligne, fiche jamais visitée (osm-9) : page « Hors ligne » (h1), plus la page d'accueil. Fiche visitée (Oufella) : contenu et 3 photos chargées ; les photos 4 et 5 (lazy, jamais ouvertes) ne sont pas disponibles hors ligne (comportement prévu).
 - Précache : 43 entrées, 2 420 Ko (35 entrées, 2 387 Ko avant : +7 pages hors-ligne +1).
 - Stockage Chrome (storage.estimate) : 35,9 Mo après carte + 3 photos (21,9 Mo mesuré avant, avec un précache plus petit et sans photos 800 ; ce chiffre a augmenté, cause non isolée). Les réponses opaques sont comptées avec une marge élevée par Chrome ; la purge sur quota protège.
-- Tests : vitest 236/236, Playwright 101 OK en 3 parties après régénération de 8 snapshots (fiches fr/ar ×3 tailles et carte 1280 fr/ar). Cause du KO carte 1280 (déduit du diff image) : la liste de lieux contient désormais les données de démo.
+- Tests : vitest 236/236, Playwright 109/109 OK en 3 parties (39+34+36) après régénération de 8 snapshots (fiches fr/ar ×3 tailles et carte 1280 fr/ar). Cause du KO carte 1280 (déduit du diff image) : la liste de lieux contient désormais les données de démo.
 
 Écarts : (1) réponses opaques conservées (CORS 403). (2) Le précache de la page de repli est une clé `/fr/hors-ligne?__WB_REVISION__=...` : la lecture se fait avec `matchPrecache` de Workbox (un `caches.match` direct échouait, trouvé par le test e2e). (3) Les 2 tests périmés utilisent osm-1 (fiche sans photo ni champs) au lieu d'osm-10.
 
