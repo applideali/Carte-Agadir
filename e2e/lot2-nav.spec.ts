@@ -23,7 +23,7 @@ for (const [path, label, idx] of PAGES) {
     await page.goto(path)
     const other = page.locator(".ag-nav a").nth((idx + 1) % 4)
     const fill = await other.locator("svg").evaluate((e) => getComputedStyle(e.querySelector("path,circle,polygon") ?? e).fill)
-    expect(fill, "icone contour").toBe("none")
+    if ((idx + 1) % 4 !== 2) expect(fill, "icone contour").toBe("none") // Favoris : etoile toujours pleine (decision Ali 05:30)
     await expect(other.locator(".ag-nav-bar")).toHaveCSS("opacity", "0")
   })
 }
@@ -50,4 +50,20 @@ test("nav en arabe : rtl, ordre inverse, memes etats", async ({ page }) => {
 test("cibles tactiles de la barre >= 44 px", async ({ page }) => {
   await page.goto("/fr/")
   for (const a of await page.locator(".ag-nav a").all()) { const b = await a.boundingBox(); expect(b!.height).toBeGreaterThanOrEqual(44); expect(b!.width).toBeGreaterThanOrEqual(44) }
+})
+
+test("actif : le trou du pin et l'aiguille de la boussole restent visibles (couleur de surface)", async ({ page }) => {
+  await page.goto("/fr/")
+  expect(await page.locator(".ag-nav a").nth(0).locator("svg circle").evaluate((e) => getComputedStyle(e).fill)).not.toBe(await page.locator(".ag-nav a").nth(0).evaluate((e) => getComputedStyle(e).color))
+  await page.goto("/fr/explorer/")
+  const st = await page.locator(".ag-nav a").nth(1).locator("svg circle + path").evaluate((e) => ({ f: getComputedStyle(e).fill, s: getComputedStyle(e).stroke }))
+  expect(st.f).toBe("rgb(255, 255, 255)"); expect(st.s).toBe("rgb(255, 255, 255)")
+})
+test("Favoris (decision Ali 05:30) : etoile pleine doree #C28A00 en actif ET inactif, ar compris", async ({ page }) => {
+  for (const path of ["/fr/", "/fr/favoris/", "/ar/", "/ar/favoris/"]) {
+    await page.goto(path)
+    const st = await page.locator(".ag-nav a").nth(2).locator("svg").evaluate((e) => { const c = getComputedStyle(e); return { fill: c.fill, color: c.color } })
+    expect(st.color, path).toBe("rgb(194, 138, 0)")
+    expect(st.fill, path).toBe("rgb(194, 138, 0)")
+  }
 })

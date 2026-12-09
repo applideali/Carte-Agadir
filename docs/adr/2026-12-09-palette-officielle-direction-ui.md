@@ -43,5 +43,5 @@ Le PRD v6.2 porte la mention « charte provisoire » sur chaque page. Les couleu
 - Actif : icone pleine (fill currentColor), Atlantic Blue, gras, barre arrondie 20x3 px sous l'icone (D7), icone relevee de 1 px. Details (trou du pin, aiguille, point) en couleur de surface pour rester lisibles.
 - Inactif : contour, #5C7A87 (4,58:1 sur blanc, mesure). Libelles conserves.
 - Transitions 200 ms (couleur, remplissage, barre) ; mouvement reduit : la regle globale de base.css les ramene a 0,01 ms (verifie par test).
-- Ecart a decider par Ali : Explorer (Atlantic) et Favoris (or D1) gardent leur couleur meme inactifs (decisions du 8 dec), alors que la guideline dit "inactif = gris bleute".
+- Ecart a D7 TRANCHE par Ali (vocal, 9 dec vers 05:30 UTC) : Explorer (Atlantic) et Favoris (or D1) restent colores meme inactifs. Le gris bleute #5C7A87 ne s'applique qu'a Carte et Plus. De plus, l'etoile Favoris de la barre du bas est REMPLIE (pas vide), tres visible car menu principal. Implementation : Youssef.
 - Tests : e2e/lot2-nav.spec.ts (12), rouge constate avant le code (10 en echec / 2 verts), vert apres ; suite complete 130 e2e (45+43+42) et Vitest 278.

@@ -86,7 +86,7 @@ Principe : une règle chiffrée n'est pas écrite comme si le code la respectait
 ## 5 bis. Palette officielle (direction UI du 9 déc 2026, ADR 2026-12-09)
 - U-50 (Auto) Palette officielle : Atlantic Blue #087F9C (principale), Turquoise #20B8A8, Sun Yellow #FFCA28, Coral Orange #F47745, Deep Blue #123F55, Background #F5F8F8, White #FFFFFF ; jetons de theme.css, test palette-agadir.test.ts.
 - U-51 (Auto) Couleurs de catégories (config/categories.json) : hébergement atlantique, restaurants corail, plages turquoise, culture jaune, nature turquoise (D2), pratique atlantique (D2), activités violet #7C5CBF préparée inactive (D3). Shopping non intégré (D6), Deep Blue réservé. Deux catégories peuvent partager une couleur : le pictogramme diffère (U-24).
-- U-52 (Auto) Clusters : Atlantic Blue, chiffres blancs, contour blanc. Icônes inactives de la navigation #5C7A87 (D7). Étoile des favoris dorée #C28A00 (D1), icône Maps bleu Google (D5), boussole Explorer atlantique (D4).
+- U-52 (Auto) Clusters : Atlantic Blue, chiffres blancs, contour blanc. Icônes inactives de la navigation #5C7A87 (D7), sauf Explorer (Atlantic) et Favoris (or) qui restent colorés même inactifs (écart à D7 tranché par Ali, 9 déc). Étoile des favoris dorée #C28A00 (D1), remplie (pas vide) dans la barre du bas, très visible car menu principal (décision d'Ali, 9 déc). Icône Maps bleu Google (D5), boussole Explorer atlantique (D4).
 - U-53 (Visuel) Fond de carte hors périmètre (décision du 9 déc) : seuls mer et terre suivent les jetons. Une seule couleur d'accent par écran, sauf la carte (catégories simultanées, F2.2).
 
 ## 10. Automatisation

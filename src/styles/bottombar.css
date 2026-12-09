@@ -6,7 +6,7 @@
 .ag-nav [aria-current="page"] { color: var(--brand); font-weight: 700; }
 /* actif = icone pleine ; les details (trou du pin, aiguille) restent lisibles en couleur de surface */
 .ag-nav [aria-current="page"] svg { fill: currentColor; transform: translateY(-1px); }
-.ag-nav [aria-current="page"] svg circle:not(:only-of-type), .ag-nav [aria-current="page"] svg polygon { fill: var(--surface); }
+.ag-nav [aria-current="page"] svg path + circle, .ag-nav [aria-current="page"] svg circle + path { fill: var(--surface); stroke: var(--surface); }
 .ag-nav a .ag-nav-bar { display: block; min-height: 0; position: absolute; bottom: 4px; inset-inline-start: 50%; width: 20px; height: 3px; margin-inline-start: -10px; border-radius: 3px; background: var(--brand); opacity: 0; transform: scaleX(0.4); transition: opacity 0.2s ease, transform 0.2s ease; }
 .ag-nav a[aria-current="page"] .ag-nav-bar { opacity: 1; transform: none; }
 .ag-nav [aria-disabled="true"] { opacity: 0.85; }
