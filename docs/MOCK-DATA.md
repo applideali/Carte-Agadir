@@ -17,3 +17,10 @@ GROQ : `*[_type=="place" && _id match "place-x-mock-*"]` à supprimer ; pour les
 
 ## Import
 `node scripts/import-mock.mjs` = essai à blanc. `SANITY_TOKEN_FILE=... node scripts/import-mock.mjs --write` = envoi. Le jeton (Editor) vient du coffre, le fichier est supprimé après.
+
+## Constat de mise en ligne (8-9 dec. 2026)
+- Import execute le 8 dec. : 12 documents (10 enrichis, 2 crees), 38 images, 12 lieux avec photos. Verifie en prod : fiche Oufella 5 images, CrocoParc 4 images, 0 requete en echec.
+- Photos servies en JPEG d'origine (URL nue) : voir PWA.md pour le poids et le parametre `?auto=format`.
+- resto-2 (Karen and Brad Emerson, CC BY 2.0) : page Commons non retrouvee, auteur et licence connus.
+- Le jeton Sanity (Editor) a ete utilise puis son fichier efface ; sa revocation par Ali n'est pas confirmee.
+- Effet de bord : osm-10 (Marina) a maintenant photos, telephone et site ; des tests e2e qui l'utilisaient comme fiche vide sont perimes.

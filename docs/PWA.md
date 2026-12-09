@@ -72,7 +72,7 @@ Les liens courts /q/agadir viennent de vercel.json, genere par scripts/sync-shor
 
 - Poids : +2,26 Mo telecharges une fois en arriere-plan par version de carte, meme par un visiteur qui n'ouvrira jamais la carte hors ligne. Deduit : sur 4G faible, possible concurrence avec le chargement de la carte a froid (non mesure).
 - L'archive garde le meme nom : sans incrementer MAP_VERSION, un changement de carte n'atteint pas les visiteurs deja installes.
-- Hors ligne partiel : noms de la carte (glyphes) seulement pour les zones deja vues ; polices arabe et tifinagh apres une premiere visite ; pas de photos distantes ; langue non visitee = repli sur l'accueil de la langue.
+- Hors ligne partiel : noms de la carte (glyphes) seulement pour les zones deja vues ; polices arabe et tifinagh apres une premiere visite ; photos distantes (Sanity) seulement celles deja ouvertes en ligne (voir la section Photos Sanity) ; fiche ou langue non visitee = repli sur l'accueil de la langue.
 - Un service worker mal publie persiste chez les visiteurs : d'ou la procedure de retour arriere.
 - Deploiement manuel : risque d'oubli ou d'ecart entre main et prod. Option non faite : relier Git a Vercel ou une GitHub Action.
 - Le domaine de production n'est pas protege par SSO ; les previsualisations le sont.
@@ -90,4 +90,27 @@ Les liens courts /q/agadir viennent de vercel.json, genere par scripts/sync-shor
 src/pwa/ (sw, register, mapCache, cachePolicy, langFallback), scripts/check-precache.mjs, scripts/lib/precacheCheck.mjs, tests-e2e/pwa-sw.mjs, docs/JOURNAL-PWA.md, docs/adr/2026-12-07-pwa-*.md, docs/adr/2026-12-08-pwa-prod-hors-ligne.md.
 
 ## Photos Sanity (mock data) et hors ligne
-Les photos des fiches viennent de cdn.sanity.io (voir MOCK-DATA.md). Elles ne sont pas précachées : cache à la demande `photos-sanity-v1` (CacheFirst, 60 entrées, 30 jours, réponses opaques acceptées). Hors ligne, seules les photos déjà ouvertes en ligne s'affichent. À mesurer sur prod après import.
+
+Constate = mesure sur la prod (Chrome reel, 8-9 dec. 2026, commit e6e6835). Deduit = raisonnement. Non prouve = pas teste.
+
+### Comportement
+- Les photos des fiches sont des assets Sanity (cdn.sanity.io), voir MOCK-DATA.md. Pas precachees : cache a la demande `photos-sanity-v1` (CacheFirst, 60 entrees max, 30 jours, reponses opaques acceptees), route dans src/pwa/sw.ts.
+- Constate : apres l'ouverture d'une fiche en ligne, 3 photos en cache (seules les images chargees sont mises en cache : les suivantes sont en chargement differe). Hors ligne, cette fiche s'affiche avec ses 3 photos.
+- Constate : une fiche JAMAIS ouverte en ligne n'est pas disponible hors ligne : repli sur l'accueil "Carte du Grand Agadir", 0 photo.
+- Constate : le contenu Sanity est fige au build ; une mise a jour de contenu exige un nouveau build et un deploiement manuel.
+
+### Quota (surcout des reponses opaques)
+- Constate : usage de stockage 6,0 Mo apres la carte, 21,9 Mo apres une fiche a 3 photos : environ 5,3 Mo comptes par photo alors que les fichiers pesent 0,1 a 0,3 Mo.
+- Deduit : Chrome compte une marge sur les reponses opaques (cross-origin sans CORS). 60 entrees = jusqu'a ~320 Mo comptes ; quota mesure sur Chrome bureau 10,7 Go, mobiles a quota bas non testes. Non prouve : le CORS de cdn.sanity.io pour nos requetes (non teste).
+
+### Images : taille d'origine, ni WebP ni redimensionnement
+- Constate (journal reseau Chrome sur la prod) : les images sont demandees SANS parametre (URL nue) et servies en image/jpeg, 122 420 / 284 381 / 216 715 octets pour 3 photos de la fiche Oufella.
+- Constate (meme en-tete Accept qu'un Chrome) : avec `?auto=format`, 63 834 (avif), 236 754 et 159 864 (webp) ; avec `?w=800&auto=format`, 28 860 (avif), 105 594 et 73 086 (webp), soit -63 a -76 %.
+- La conversion n'est PAS un reglage Sanity a activer : c'est un parametre d'URL (source : https://www.sanity.io/docs/apis-and-sdks/image-urls, "auto=format" selon l'en-tete Accept). Non fait : il faudrait l'ajouter au rendu (src/islands/Gallery.tsx) ; Sanity signale aussi que les images demandees sans optimisation peuvent entrainer des depassements d'usage (https://www.sanity.io/docs/apis-and-sdks/presenting-images).
+- Le WebP/AVIF reduit le telechargement, pas le quota compte (reponse opaque, voir ci-dessus).
+
+### Non couvert par un test
+Mise a jour d'un SW reel vers un nouveau, eviction a 60 entrees, quota bas, Safari iOS, hors ligne sur appareil reel. Les caches pages-v1, photos-sanity-v1, glyphes-v1 et polices-v1 portent un nom versionne mais SANS purge des anciennes versions (seule la carte a MAP_VERSION et une purge).
+
+### Etat des tests de bout en bout (9 dec., sur dist = code prod)
+106 tests, 95 OK, 11 KO : 1 regression reelle (fiche avec telephone : deux blocs `.fi-fields`, test "fiche hotel osm-2"), 2 tests perimes (osm-10 n'est plus une fiche vide depuis l'import), 8 ecarts de captures visuelles (fiches : attendu ; carte 1280 : cause non elucidee). Constate en prod : le telephone d'osm-2 est saisi "Telephone: +212 ... Reservations: ..." et s'affiche avec le libelle en double. Aucun correctif applique a ce jour.
