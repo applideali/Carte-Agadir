@@ -14,18 +14,20 @@
 .fi-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding-inline: 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--surface-warm); color: var(--text); }
 .fi-pill-ok { background: var(--ok-bg); color: var(--ok); }
 .fi-pill-unknown { background: var(--surface-muted); color: var(--text); }
-.fi-pill-cat { color: var(--text); background: var(--surface-muted); }
+.fi-pill-cat { color: var(--deep-blue); background: color-mix(in srgb, var(--pill, var(--brand)) 16%, var(--surface)); }
 .fi-title { margin: 12px 0 4px; font-size: 28px; line-height: 1.15; font-weight: 800; }
 .fi-sub { margin: 0 0 12px; color: var(--text-muted); font-size: 16px; }
 .fi-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-block: 16px 24px; }
 .fi-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; border: 2px solid var(--brand); }
-.fi-btn-primary { background: var(--brand); color: var(--brand-foreground); }
+.fi-btn { transition: transform 120ms ease, box-shadow 120ms ease; }
+.fi-btn:active { transform: scale(0.98); }
+.fi-btn-primary { background: var(--brand); color: var(--brand-foreground); box-shadow: 0 2px 8px var(--shadow); }
 .fi-btn-outline { background: var(--surface); color: var(--brand); }
 .fi-btn[aria-disabled="true"] { opacity: 0.6; }
 .fi-h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
 .fi-sections { list-style: none; margin: 0; padding: 0; }
 .fi-section { display: flex; gap: 14px; padding-block: 14px; border-block-end: 1px solid var(--line); }
-.fi-section svg { flex: none; color: var(--brand); }
+.fi-section-ico { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: color-mix(in srgb, var(--brand) 12%, var(--surface)); color: var(--brand); }
 .fi-section h3 { margin: 0; font-size: 16px; font-weight: 700; }
 .fi-section p { margin: 2px 0 0; color: var(--text-muted); font-size: 15px; line-height: 1.4; }
 .fi-hero-missing { background: var(--surface-muted); }

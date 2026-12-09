@@ -52,3 +52,10 @@ Le PRD v6.2 porte la mention « charte provisoire » sur chaque page. Les couleu
 - Ajout : `clusterSize(count)` (src/islands/map/clusterSize.ts), 4 paliers 44 / 48 / 54 / 60 px (2-9, 10-49, 50-199, 200+), jamais sous 44 px (cible tactile), transition 120 ms. Éclatement progressif à l'agrandissement : comportement MapLibre existant (clusterRadius 44, clusterMaxZoom 14), inchangé.
 - Tests : clusterSize.test.ts (2, rouge constaté puis vert) ; e2e/lot3-marqueurs.spec.ts (2, fr + ar, écrits après le code : pas de rouge constaté). Vitest 280/280, Playwright 134/134 (45+45+44).
 - Hors périmètre : fond de carte non touché.
+
+## Mise en oeuvre du lot 4 : fiche lieu
+
+- Structure inchangée (héros, pastille, titre, Y aller / Partager, sections). Constaté avant : titre Deep Blue 28 px, boutons 52 px, favori doré (rempli une fois ajouté).
+- Ajouts : pastille de catégorie teintée (16 % de la couleur de la catégorie sur blanc, texte Deep Blue ; contraste mesuré 9,11 à 10,49:1 sur les 6 couleurs) ; icônes de section dans une pastille ronde 36 px (12 % Atlantic) ; bouton primaire avec ombre légère et retour tactile 120 ms (scale 0,98 ; mouvement réduit couvert par base.css).
+- Photo : inchangée (le lieu de test n'a pas de photo, repli "Photo non communiquée" conservé). Aucune photo ajoutée.
+- Tests : e2e/lot4-fiche.spec.ts (8, fr + ar) ; rouge constaté 6 échecs / 2 verts (favori déjà conforme), puis vert 8/8. Vitest 280/280, Playwright 142/142 (59+41+42). Un test hors-ligne (hors-ligne-lot) a échoué une fois sous charge en shard 2, vert seul et au second passage : instabilité préexistante supposée, non prouvée.

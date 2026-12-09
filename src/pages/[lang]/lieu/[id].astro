@@ -68,7 +68,7 @@ const phone = p.phone ? firstPhone(p.phone) : null
       <div class="fi-card">
         {fiche.model3d?.url && <a class="fi-3d" href={fiche.model3d.url}>{t(lang, "view3d")}</a>}
         <div class="fi-chips">
-          <span class="fi-pill fi-pill-cat"><CategoryDot id={def!.id} icon={def!.icon as string} size={20} />{cat}</span>
+          <span class="fi-pill fi-pill-cat" style={`--pill: var(--cat-${def!.id})`}><CategoryDot id={def!.id} icon={def!.icon as string} size={20} />{cat}</span>
           {statusText && <span class={`fi-pill ${fiche.statusKind === "open" ? "fi-pill-ok" : "fi-pill-unknown"}`}><Check size={16} aria-hidden="true" />{statusText}</span>}
         </div>
         <h1 class="fi-title">{nameIsLatinInArabicPage(p, lang) ? <bdi dir="ltr" lang={DEFAULT_LANG}>{fiche.name}</bdi> : fiche.name}</h1>
@@ -101,7 +101,7 @@ const phone = p.phone ? firstPhone(p.phone) : null
             const Icon = icons[s.key]
             return (
               <li class="fi-section">
-                <Icon size={24} aria-hidden="true" />
+                <span class="fi-section-ico"><Icon size={20} aria-hidden="true" /></span>
                 <div>
                   <h3>{t(lang, keyLabel[s.key])}</h3>
                   <p>{s.text ?? `${t(lang, "hoursMissing")}. ${t(lang, "hoursMissingText")}`}</p>
