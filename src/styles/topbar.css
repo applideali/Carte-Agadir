@@ -8,3 +8,9 @@
 .ag-chips { display: flex; gap: 8px; overflow-x: auto; margin-inline: -12px; padding: 2px 12px 6px; scrollbar-width: none; }
 .ag-chips::-webkit-scrollbar { display: none; }
 .ag-chip { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: var(--tap); padding-inline: 6px 14px; background: var(--surface); border-radius: 999px; box-shadow: 0 1px 6px var(--shadow); font-size: 13px; font-weight: 700; color: var(--text); }
+
+/* lot 5 : composants communs, transitions courtes et etats coherents (Atlantic Blue) */
+.ag-search { transition: box-shadow 150ms ease; }
+.ag-search:focus-within { box-shadow: 0 0 0 2px var(--brand), 0 2px 10px var(--shadow); }
+.ag-chip, .ag-listbtn, .ag-locate { transition: background-color 150ms ease, color 150ms ease, transform 120ms ease, box-shadow 150ms ease; }
+.ag-chip:active, .ag-listbtn:active, .ag-locate:active { transform: scale(0.97); }

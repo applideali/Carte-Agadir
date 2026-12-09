@@ -59,3 +59,10 @@ Le PRD v6.2 porte la mention « charte provisoire » sur chaque page. Les couleu
 - Ajouts : pastille de catégorie teintée (16 % de la couleur de la catégorie sur blanc, texte Deep Blue ; contraste mesuré 9,11 à 10,49:1 sur les 6 couleurs) ; icônes de section dans une pastille ronde 36 px (12 % Atlantic) ; bouton primaire avec ombre légère et retour tactile 120 ms (scale 0,98 ; mouvement réduit couvert par base.css).
 - Photo : inchangée (le lieu de test n'a pas de photo, repli "Photo non communiquée" conservé). Aucune photo ajoutée.
 - Tests : e2e/lot4-fiche.spec.ts (8, fr + ar) ; rouge constaté 6 échecs / 2 verts (favori déjà conforme), puis vert 8/8. Vitest 280/280, Playwright 142/142 (59+41+42). Un test hors-ligne (hors-ligne-lot) a échoué une fois sous charge en shard 2, vert seul et au second passage : instabilité préexistante supposée, non prouvée.
+
+## Mise en oeuvre du lot 5 : composants communs
+
+- Constaté avant : barre de recherche, pastilles, boutons liste/position, feuille et cartes déjà aux couleurs de la charte (lots 1-4) ; focus clavier global Atlantic Blue 2 px (base.css) déjà conforme.
+- Ajouts (src/styles/topbar.css) : transitions 120-150 ms (couleur, ombre, échelle) sur pastilles, bouton liste, bouton position ; retour tactile scale 0,97 ; anneau Atlantic Blue 2 px sur la barre de recherche au focus. Mouvement réduit : règle globale base.css.
+- Non touchés : feuille (déjà 20 px de rayon, ombre), cartes de liste, états vide/chargement (StateNotice) : conformes aux guidelines à la lecture, aucune modification (non prouvé par mesure autre que la lecture).
+- Tests : e2e/lot5-composants.spec.ts (6, fr + ar) ; rouge constaté 4 échecs / 2 verts (focus déjà conforme), puis vert 6/6. Vitest 280/280, Playwright 148/148 (59+41+48).
