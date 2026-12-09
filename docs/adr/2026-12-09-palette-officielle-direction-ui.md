@@ -37,3 +37,11 @@ Le PRD v6.2 porte la mention « charte provisoire » sur chaque page. Les couleu
 - Contrastes mesurés (calcul WCAG) : blanc sur Atlantic 4,64 ; Deep Blue sur turquoise 4,54, jaune 7,35, corail 4,05 ; texte Deep Blue sur blanc 11,24, sur #F5F8F8 10,53 ; nav inactive sur blanc 4,58. Atlantic en texte sur #F5F8F8 : 4,34 (sous 4,5 : ne pas l'utiliser en petit texte sur fond de page). Corail 4,05 : accepté pour un pictogramme (3:1), À CONFIRMER par Ali.
 - Écarts à connaître : plages = nature (turquoise) et hébergement = pratique (Atlantic) (D2), distingués par l'icône et le libellé seulement ; icônes PNG de l'app (apple-touch 180, 192, 512, maskable 512) gardent l'ancienne couleur de marque, à régénérer au lot 6.
 - Intégration : deux versions du lot 1 existaient (Grey et Youssef) ; fusionnées sur une seule branche. Choix gardés : champ onColor (hex) de Grey au lieu du champ glyph de Youssef, jetons nommés comme les guidelines, catégorie Activités préparée inactive.
+
+## Mise en oeuvre du lot 2 : barre du bas
+
+- Actif : icone pleine (fill currentColor), Atlantic Blue, gras, barre arrondie 20x3 px sous l'icone (D7), icone relevee de 1 px. Details (trou du pin, aiguille, point) en couleur de surface pour rester lisibles.
+- Inactif : contour, #5C7A87 (4,58:1 sur blanc, mesure). Libelles conserves.
+- Transitions 200 ms (couleur, remplissage, barre) ; mouvement reduit : la regle globale de base.css les ramene a 0,01 ms (verifie par test).
+- Ecart a decider par Ali : Explorer (Atlantic) et Favoris (or D1) gardent leur couleur meme inactifs (decisions du 8 dec), alors que la guideline dit "inactif = gris bleute".
+- Tests : e2e/lot2-nav.spec.ts (12), rouge constate avant le code (10 en echec / 2 verts), vert apres ; suite complete 130 e2e (45+43+42) et Vitest 278.

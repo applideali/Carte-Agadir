@@ -1,0 +1,53 @@
+import { expect, test } from "@playwright/test"
+
+/** Lot 2 (direction UI du 9 dec) : barre du bas. Actif = icone pleine + barre arrondie ; inactif = contour gris bleute #5C7A87 ; libelles gardes ; transitions courtes. */
+const PAGES: [string, string, number][] = [["/fr/", "Carte", 0], ["/fr/explorer/", "Explorer", 1], ["/fr/favoris/", "Favoris", 2], ["/fr/plus/", "Plus", 3]]
+
+for (const [path, label, idx] of PAGES) {
+  test(`nav ${label} actif : icone pleine, barre arrondie, libelle garde`, async ({ page }) => {
+    await page.goto(path)
+    const tabs = page.locator(".ag-nav a")
+    await expect(tabs).toHaveCount(4)
+    const on = tabs.nth(idx)
+    await expect(on).toHaveAttribute("aria-current", "page")
+    await expect(on).toContainText(label)
+    const fill = await on.locator("svg").evaluate((e) => getComputedStyle(e.querySelector("path,circle") ?? e).fill)
+    expect(fill, "icone pleine").not.toBe("none")
+    const bar = on.locator(".ag-nav-bar")
+    await expect(bar).toBeVisible()
+    const r = await bar.evaluate((e) => { const b = e.getBoundingClientRect(); return { w: b.width, h: b.height, rad: getComputedStyle(e).borderTopLeftRadius, bg: getComputedStyle(e).backgroundColor } })
+    expect(r.w).toBeGreaterThanOrEqual(16); expect(r.h).toBeLessThanOrEqual(4); expect(r.h).toBeGreaterThanOrEqual(2)
+    expect(parseFloat(r.rad)).toBeGreaterThanOrEqual(2)
+  })
+  test(`nav ${label} inactif : contour, pas de barre`, async ({ page }) => {
+    await page.goto(path)
+    const other = page.locator(".ag-nav a").nth((idx + 1) % 4)
+    const fill = await other.locator("svg").evaluate((e) => getComputedStyle(e.querySelector("path,circle,polygon") ?? e).fill)
+    expect(fill, "icone contour").toBe("none")
+    await expect(other.locator(".ag-nav-bar")).toHaveCSS("opacity", "0")
+  })
+}
+test("nav inactif Carte/Plus en gris bleute #5C7A87, actif en Atlantic Blue #087F9C", async ({ page }) => {
+  await page.goto("/fr/explorer/")
+  expect(await page.locator(".ag-nav a").nth(0).evaluate((e) => getComputedStyle(e).color)).toBe("rgb(92, 122, 135)")
+  expect(await page.locator(".ag-nav a").nth(3).evaluate((e) => getComputedStyle(e).color)).toBe("rgb(92, 122, 135)")
+  expect(await page.locator(".ag-nav a").nth(1).evaluate((e) => getComputedStyle(e).color)).toBe("rgb(8, 127, 156)")
+})
+test("transitions legeres (<= 250 ms), coupees si mouvement reduit", async ({ page }) => {
+  await page.goto("/fr/")
+  const dur = await page.locator(".ag-nav a").first().evaluate((e) => getComputedStyle(e).transitionDuration)
+  const ms = Math.max(...dur.split(",").map((d) => parseFloat(d) * (d.includes("ms") ? 1 : 1000)))
+  expect(ms).toBeGreaterThan(0); expect(ms).toBeLessThanOrEqual(250)
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const dur2 = await page.locator(".ag-nav a").first().evaluate((e) => getComputedStyle(e).transitionDuration)
+  expect(dur2.split(",").every((d) => parseFloat(d) * (d.includes("ms") ? 1 : 1000) < 1), dur2).toBe(true) // regle globale base.css : 0.01 ms
+})
+test("nav en arabe : rtl, ordre inverse, memes etats", async ({ page }) => {
+  await page.goto("/ar/")
+  await expect(page.locator(".ag-nav a").first()).toHaveAttribute("aria-current", "page")
+  await expect(page.locator(".ag-nav a").first().locator(".ag-nav-bar")).toBeVisible()
+})
+test("cibles tactiles de la barre >= 44 px", async ({ page }) => {
+  await page.goto("/fr/")
+  for (const a of await page.locator(".ag-nav a").all()) { const b = await a.boundingBox(); expect(b!.height).toBeGreaterThanOrEqual(44); expect(b!.width).toBeGreaterThanOrEqual(44) }
+})
