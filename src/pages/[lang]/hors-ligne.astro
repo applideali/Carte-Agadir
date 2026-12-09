@@ -1,4 +1,5 @@
 ---
+import { WifiOff } from "lucide-react"
 import { LANGS } from "../../config/languages"
 import type { Lang } from "../../domain/types"
 import Base from "../../layouts/Base.astro"
@@ -8,9 +9,21 @@ export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang 
 const lang = Astro.params.lang as Lang
 ---
 <Base lang={lang} title={`${t(lang, "offlineTitle")} · ${t(lang, "appName")}`}>
-  <main class="fav">
-    <h1>{t(lang, "offlineTitle")}</h1>
-    <p>{t(lang, "offlineBody")}</p>
-    <p><a href={`/${lang}/`}>{t(lang, "offlineBack")}</a></p>
+  <main class="off">
+    <span class="off-icon"><WifiOff size={40} aria-hidden="true" className="off-svg" /></span>
+    <h1 class="off-title">{t(lang, "offlineTitle")}</h1>
+    <p class="off-text">{t(lang, "offlineBody")}</p>
+    <a class="fi-btn fi-btn-primary off-btn" href={`/${lang}/`}>{t(lang, "offlineBack")}</a>
   </main>
+  <script>
+    // web.dev (offline-fallback-page) : au retour du reseau, recharger l'adresse demandee (le SW l'a remplacee par ce repli).
+    window.addEventListener("online", () => location.reload())
+  </script>
 </Base>
+<style>
+  .off { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; background: var(--surface); color: var(--text); }
+  .off-icon { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 999px; background: var(--surface-muted); color: var(--brand); }
+  .off-title { font-size: 24px; font-weight: 700; margin: 0; }
+  .off-text { max-width: 32ch; margin: 0; color: var(--text-muted); font-size: 16px; line-height: 1.5; }
+  .off-btn { width: 100%; max-width: 320px; padding-inline: 24px; }
+</style>
