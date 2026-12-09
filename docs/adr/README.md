@@ -34,3 +34,4 @@ Documents voisins : ../ARCHITECTURE.md (structure stable), ../ETAT.md (etat chif
 - [2026-12-09-hors-ligne-lot.md](2026-12-09-hors-ligne-lot.md) : 2026-12-09 : lot hors ligne (repli, photos, enregistrement SW, doublon Telephone). Statut : ACCEPTE et IMPLEMENTE (9f01e53, prod 9 dec.).
 
 Documentation d'ensemble de la PWA : [../PWA.md](../PWA.md).
+- [2026-12-09-ui-lot1-jetons.md](2026-12-09-ui-lot1-jetons.md) : 2026-12-09 : refonte UI, lot 1 (jetons de palette). Statut : IMPLEMENTE sur branche, en attente du oui d'Ali.
