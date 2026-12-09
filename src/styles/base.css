@@ -13,7 +13,7 @@
 @media (min-width: 1024px) { :root { --panel-w: 420px; } }
 
 html, body { height: 100%; margin: 0; }
-body { background: var(--surface); color: var(--text); }
+body { background: var(--page-bg); color: var(--text); }
 
 .ag-app { position: fixed; inset: 0; overflow: hidden; background: var(--map-sea); }
 .ag-app .ag-map { position: absolute; inset: 0; width: auto; height: auto; z-index: var(--z-map); }

@@ -10,6 +10,8 @@ export interface CategoryDef {
   short: Localized
   full: Localized
   color?: string
+  /** couleur du pictogramme sur la couleur de categorie : "dark" (Deep Blue) pour les teintes claires, "light" (blanc, defaut) sinon */
+  glyph?: "light" | "dark"
   icon?: string
   /** nom pluriel pour "Voir N <categorie>" (F2.5/T2) ; absent = libelle "lieux" generique */
   countLabel?: Localized
@@ -37,9 +39,10 @@ export function parseCategories(raw: unknown, opts: { langs: readonly Lang[]; ic
     if (c.active) {
       for (const kind of ["short", "full"] as const) for (const l of opts.langs) if (!c[kind]?.[l]?.trim()) throw new CategoryConfigError(`${where} : libelle ${kind} manquant en ${l}`)
       if (!c.color || !HEX.test(c.color)) throw new CategoryConfigError(`${where} : couleur invalide (attendu #rrggbb)`)
+      if (c.glyph !== undefined && c.glyph !== "light" && c.glyph !== "dark") throw new CategoryConfigError(`${where} : glyph invalide (light ou dark)`)
       if (!c.icon || !opts.icons.includes(c.icon)) throw new CategoryConfigError(`${where} : icone inconnue "${c.icon ?? ""}" (connues : ${opts.icons.join(", ")})`)
     }
-    return { id: c.id, order: c.order as number, active: c.active, sourceLabels: c.sourceLabels ?? [], short: c.short ?? {}, full: c.full ?? {}, ...(c.color ? { color: c.color } : {}), ...(c.icon ? { icon: c.icon } : {}), ...(c.countLabel ? { countLabel: c.countLabel } : {}), ...(c.ficheFields ? { ficheFields: c.ficheFields } : {}) }
+    return { id: c.id, order: c.order as number, active: c.active, sourceLabels: c.sourceLabels ?? [], short: c.short ?? {}, full: c.full ?? {}, ...(c.color ? { color: c.color } : {}), ...(c.glyph ? { glyph: c.glyph } : {}), ...(c.icon ? { icon: c.icon } : {}), ...(c.countLabel ? { countLabel: c.countLabel } : {}), ...(c.ficheFields ? { ficheFields: c.ficheFields } : {}) }
   })
   return out.sort((a, b) => a.order - b.order)
 }

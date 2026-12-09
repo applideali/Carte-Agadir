@@ -21,7 +21,7 @@
         "pl": "Noclegi",
         "ar": "الإقامة"
       },
-      "color": "#4848a8",
+      "color": "#087F9C",
       "icon": "bed-double",
       "countLabel": {
         "fr": "hébergements",
@@ -53,14 +53,15 @@
         "pl": "Restauracje",
         "ar": "المطاعم"
       },
-      "color": "#d86028",
+      "color": "#F47745",
       "icon": "utensils-crossed",
       "countLabel": {
         "fr": "restaurants",
         "en": "restaurants",
         "pl": "restauracje",
         "ar": "مطاعم"
-      }
+      },
+      "glyph": "dark"
     },
     {
       "id": "plages",
@@ -81,14 +82,15 @@
         "pl": "Plaże i rozrywka",
         "ar": "الشواطئ والترفيه"
       },
-      "color": "#1898a8",
+      "color": "#20B8A8",
       "icon": "waves",
       "countLabel": {
         "fr": "plages",
         "en": "beaches",
         "pl": "plaże",
         "ar": "شواطئ"
-      }
+      },
+      "glyph": "dark"
     },
     {
       "id": "culture",
@@ -109,14 +111,15 @@
         "pl": "Kultura i dziedzictwo",
         "ar": "الثقافة والتراث"
       },
-      "color": "#883858",
+      "color": "#FFCA28",
       "icon": "landmark",
       "countLabel": {
         "fr": "lieux de culture",
         "en": "cultural sights",
         "pl": "miejsca kultury",
         "ar": "أماكن ثقافية"
-      }
+      },
+      "glyph": "dark"
     },
     {
       "id": "nature",
@@ -137,14 +140,15 @@
         "pl": "Natura i parki",
         "ar": "الطبيعة والمتنزهات"
       },
-      "color": "#287848",
+      "color": "#20B8A8",
       "icon": "tree-pine",
       "countLabel": {
         "fr": "lieux nature",
         "en": "nature spots",
         "pl": "miejsca natury",
         "ar": "أماكن طبيعية"
-      }
+      },
+      "glyph": "dark"
     },
     {
       "id": "pratique",
@@ -165,7 +169,7 @@
         "pl": "Praktyczne",
         "ar": "معلومات عملية"
       },
-      "color": "#385060",
+      "color": "#087F9C",
       "icon": "info",
       "countLabel": {
         "fr": "adresses pratiques",

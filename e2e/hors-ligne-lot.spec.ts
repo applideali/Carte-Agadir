@@ -17,7 +17,7 @@ test("hors ligne : fiche jamais visitee = page de repli, fiche visitee = contenu
   await page.reload()
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30_000 })
   await page.goto("/fr/lieu/osm-2/")
-  await page.waitForTimeout(1500)
+  await page.waitForFunction(async () => !!(await caches.match("/fr/lieu/osm-2/")), null, { timeout: 15_000 })
   await context.setOffline(true)
   await page.goto("/fr/lieu/osm-9/").catch(() => {})
   await expect(page.locator("h1")).toHaveText("Hors ligne")
@@ -33,7 +33,7 @@ for (const lang of ["fr", "en", "ar", "de", "ru", "pl", "zgh"]) {
     await expect(page.locator("main svg").first()).toBeVisible()
     const btn = page.locator("a.fi-btn.fi-btn-primary")
     await expect(btn).toHaveAttribute("href", `/${lang}/`)
-    expect(await btn.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(12, 60, 76)")
+    expect(await btn.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(8, 127, 156)")
     expect(await btn.evaluate((e) => e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44)
   })
 }

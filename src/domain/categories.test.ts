@@ -79,7 +79,9 @@ describe("categories : donnees, pas code", () => {
     for (const f of files) {
       if (f.includes("/i18n/")) continue // textes d'interface generiques, verifies ci-dessous
       const text = readFileSync(f, "utf8").toLowerCase()
-      for (const n of needles) if (text.includes(n.toLowerCase())) hits.push(`${f.replace(root, "src/")} : ${n}`)
+      // theme.css est la source des couleurs de marque : Atlantic Blue y est aussi la couleur de deux categories (decision d'Ali, lot 1)
+      const themeFile = f.endsWith("/styles/theme.css")
+      for (const n of needles) if (!(themeFile && n.startsWith("#")) && text.includes(n.toLowerCase())) hits.push(`${f.replace(root, "src/")} : ${n}`)
     }
     expect(hits).toEqual([])
     for (const f of files.filter((x) => x.includes("/i18n/"))) {

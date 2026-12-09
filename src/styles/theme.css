@@ -3,23 +3,26 @@
    Les couleurs de categorie sont "Propose" au PRD (decision C4). */
 :root {
   /* marque */
-  --brand: #0c3c4c;
+  --brand: #087f9c;
+  --brand-deep: #123f55;
   --favori: #c28a00;
   --gmaps-blue: #4285f4;
-  --explorer-blue: #1a73e8;
+  --explorer-blue: var(--brand);
   --brand-foreground: #ffffff;
   --moment-arrive: #b05438;
-  --moment-trouve: #0c3c4c;
+  --moment-trouve: var(--brand);
   --moment-decide: #885c0c;
   --moment-part: #b05438;
   --moment-garde: #1c5830;
   /* surfaces */
   --surface: #ffffff;
   --surface-muted: #e8ecf0;
+  --page-bg: #f5f8f8;
+  --nav-inactive: #5c7a87;
   --surface-warm: #f8f4e8;
   --on-color: #ffffff;
   --shadow: rgb(16 24 28 / 0.22);
-  --text: #10181c;
+  --text: var(--brand-deep);
   --text-muted: #5c6870;
   --line: #dce0e4;
   --ok: #1c5830;
@@ -30,8 +33,8 @@
   /* fond de carte de secours (mer, terre) */
   --map-sea: #a8d0dc;
   --map-land: #e0dcc8;
-  /* clusters : gris ardoise du PRD T1 */
-  --cluster: #3c4850;
+  /* clusters : Atlantic Blue (decision d'Ali du 9 dec, chiffres et contour blancs) */
+  --cluster: var(--brand);
   /* couleurs --cat-<id> : injectees depuis config/categories.json (Base.astro) */
 
   /* jetons shadcn mappes sur la charte */
@@ -39,7 +42,7 @@
   /* U-45 : echelle de z-index, aucun numerique isole. */
   --z-map: 0; --z-under: 2; --z-ui: 3; --z-sheet: 4; --z-legend: 5; --z-banner: 15; --z-nav: 20; --z-overlay: 25; --z-toast: 30; --z-full: 60;
   /* U-23 : voiles de la galerie plein ecran. */
-  --scrim: rgba(0, 0, 0, 0.92); --scrim-btn: rgba(255, 255, 255, 0.15);
+  --scrim: rgba(0, 0, 0, 0.92); --scrim-soft: rgba(0, 0, 0, 0.1); --scrim-btn: rgba(255, 255, 255, 0.15);
   --foreground: var(--text);
   --card: var(--surface);
   --card-foreground: var(--text);
