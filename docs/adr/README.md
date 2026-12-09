@@ -34,4 +34,6 @@ Documents voisins : ../ARCHITECTURE.md (structure stable), ../ETAT.md (etat chif
 - [2026-12-09-hors-ligne-lot.md](2026-12-09-hors-ligne-lot.md) : 2026-12-09 : lot hors ligne (repli, photos, enregistrement SW, doublon Telephone). Statut : ACCEPTE et IMPLEMENTE (9f01e53, prod 9 dec.).
 - [2026-12-09-palette-officielle-direction-ui.md](2026-12-09-palette-officielle-direction-ui.md) : 2026-12-09 : palette officielle et direction UI, decisions D1-D7, lot 1 jetons. Statut : DECIDE par Ali ; lot 1 IMPLEMENTE sur branche, EN ATTENTE de sa validation sur captures avant prod.
 
+- [2026-12-09-pmtiles-range-vercel.md](2026-12-09-pmtiles-range-vercel.md) : 2026-12-09 : réponses 416 sur agadir.pmtiles en prod (CDN). Statut : PROPOSE, correctif validé en preview seulement, prod EN ATTENTE du go d Ali.
+
 Documentation d'ensemble de la PWA : [../PWA.md](../PWA.md).
