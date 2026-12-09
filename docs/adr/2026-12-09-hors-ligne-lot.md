@@ -78,6 +78,17 @@ Mesures en prod (Chrome réel, https://carte-agadir.vercel.app) :
 
 NON PROUVÉ : test sur iPhone/Android réels ; rechargement automatique d'un onglet ouvert lors d'une mise à jour du SW (non testé) ; stabilité des snapshots de fiches qui chargent des photos distantes (cdn.sanity.io).
 
+## 8. Correctif : page de repli stylée (9 déc. 2026, go d'Ali, commit de936a0, déploiement carte-agadir-5oogl5zax)
+
+Constat (mesuré) : la première version de la page `/<lang>/hors-ligne/` était nue (classe sans style, titre 16 px, pas de bouton), la feuille de style étant pourtant chargée. Cause : aucune règle dédiée, contrôle visuel absent.
+
+Lecture de la doc avant le code : Workbox managing-fallback-responses et precaching-dos-and-donts (fallback précaché + matchPrecache : conforme), web.dev offline-fallback-page (ressources de la page en cache, rechargement au retour du réseau), MDN Offline and background operation (conforme), Astro styling (styles scopés par défaut). Aucune contradiction avec le choix du fallback. Écart gardé : `handlerDidError` du NetworkFirst au lieu d'un `setCatchHandler` global (même effet, prouvé par e2e). Écart corrigé : rechargement automatique au retour du réseau (`online` -> `location.reload()`).
+
+Changement : charte (titre 24 px gras, texte `--text-muted`, icône WifiOff dans un rond `--surface-muted`, bouton `fi-btn fi-btn-primary` « Retour à la carte », 52 px), styles scopés avec variables de theme.css (aucune couleur en dur), 7 langues. TDD : 9 tests rouges constatés avant le code (7 langues stylées, rechargement, capture fr/ar), puis verts. Vitest 236/236, Playwright 118/118 (40+40+38), captures fr/ar relues.
+
+Preuve prod (Chrome réel, hors ligne, fiche jamais visitée osm-9) : fr et ar affichent le repli, h1 24 px, bouton rgb(12, 60, 76) de 52 px, icône présente, dir rtl en arabe.
+NON PROUVÉ : iPhone/Android réels ; le rechargement au retour réseau est prouvé en e2e par l'événement `online` simulé, pas par une vraie coupure réseau.
+
 ## Annexe : sources officielles
 - Quota, réponses opaques (~7 Mo en Chrome), purgeOnQuotaError : https://developer.chrome.com/docs/workbox/understanding-storage-quota
 - ExpirationPlugin : https://developer.chrome.com/docs/workbox/modules/workbox-expiration

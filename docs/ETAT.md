@@ -4,10 +4,10 @@ Document volatile et chiffre. Mis a jour a chaque jalon. Derniere mise a jour : 
 
 ## Etat au 9 dec 2026 (chiffres reels, remplacent ceux du 7 dec ci-dessous)
 
-- Tests (passe du 9 dec sur 9f01e53) : Vitest 236/236 ; Playwright 109/109 (3 parties 39+34+36, 8 captures visuelles regenerees puis 18/18) ; build 499 pages, precache 43 entrees / 2 420 Ko.
+- Tests (passe du 9 dec sur 9f01e53) : Vitest 236/236 ; Playwright 118/118 (3 parties 40+40+38, captures visuelles regenerees) apres le correctif de la page de repli (de936a0) ; build 499 pages, precache 43 entrees / 2 420 Ko.
 - Jalons : 8 dec PWA en prod (7e50fe9) ; 8-9 dec donnees de demo Sanity en prod (e6e6835, 12 documents, 38 images, badges "Donnee de demo") ; 9 dec lot hors ligne en prod (9f01e53, deploiement carte-agadir-luvd5f81v) : page de repli 7 langues, photos 800/1600 (29-67 Ko mesures), purge quota, enregistrement par le plugin. ADR : docs/adr/2026-12-09-hors-ligne-lot.md.
 - Bug corrige : second bloc `ul.fi-fields` sur la fiche (doublon "Telephone"), un seul bloc desormais ; test e2e osm-2.
-- Ouvert : page "Hors ligne" sans mise en forme (mesure du 9 dec), CORS Sanity (photos opaques), nettoyage telephone osm-2 (accord d'Ali), palette vive non deployee, PRD transport en attente de validation, tests iPhone/Android reels.
+- Corrige le 9 dec : page "Hors ligne" stylee (ADR section 8). Ouvert : CORS Sanity (photos opaques), nettoyage telephone osm-2 (accord d'Ali), palette vive non deployee, PRD transport en attente de validation, tests iPhone/Android reels.
 
 ## Tests (derniere passe complete, 7 dec apres les lots 3, 6, 9 et le premier lot guidelines UI)
 

@@ -1,6 +1,6 @@
 # PWA Carte Agadir : documentation complete
 
-Mise a jour : 9 decembre 2026 (Youssef). Etat : EN PRODUCTION sur https://carte-agadir.vercel.app/ depuis le 8 dec 2026 ; code en prod = commit 9f01e53 (lot hors ligne), deploiement Vercel carte-agadir-luvd5f81v (7e50fe9 / jbcd2n32a = premiere mise en prod du 8 dec). Decision d'Ali (vocaux du 8 dec, 18:10 a 18:35 UTC) : PWA sur main, ouverte a tous, installable, carte hors ligne, documentee.
+Mise a jour : 9 decembre 2026 (Youssef). Etat : EN PRODUCTION sur https://carte-agadir.vercel.app/ depuis le 8 dec 2026 ; code en prod = commit de936a0 (lot hors ligne + page de repli stylee), deploiement Vercel carte-agadir-5oogl5zax (7e50fe9 / jbcd2n32a = premiere mise en prod du 8 dec). Decision d'Ali (vocaux du 8 dec, 18:10 a 18:35 UTC) : PWA sur main, ouverte a tous, installable, carte hors ligne, documentee.
 
 Convention : constate = lu ou mesure ; deduit = raisonnement ; non prouve = jamais teste dans les conditions reelles.
 
@@ -120,3 +120,4 @@ Mise a jour d'un SW reel vers un nouveau, eviction a 60 entrees, quota bas, Safa
 - Photos Sanity : miniature `?w=800&auto=format`, plein ecran `?w=1600&auto=format` (`src/lib/sanityImage.ts`) ; cache `photos-sanity-v1`, 60 entrees, 30 j, `purgeOnQuotaError: true`. Reponses opaques (CORS Sanity refuse Origin : 403).
 - Enregistrement du SW par `virtual:pwa-register` (`registerSW({immediate:true})`).
 - Fiche : un seul bloc de champs ; telephone = premier numero extrait (`src/lib/phone.ts`).
+- Page de repli stylee (de936a0) : charte, icone, bouton primaire, rechargement au retour du reseau (`online`). Sources : docs Workbox managing-fallback-responses, web.dev offline-fallback-page.
