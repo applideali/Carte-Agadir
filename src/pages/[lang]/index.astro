@@ -9,6 +9,9 @@ import Base from "../../layouts/Base.astro"
 import { mapLabels, toMapPlaces } from "../../lib/mapProps"
 import { t } from "../../i18n"
 import MapScreen from "../../islands/MapScreen"
+import Splash from "../../components/Splash.astro"
+import InstallInvite from "../../islands/InstallInvite"
+import { INVITE_TEXTS } from "../../config/inviteTexts"
 import { dirOf } from "../../domain/language"
 
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })) }
@@ -17,5 +20,7 @@ const places = toMapPlaces(inActiveCategories(await placeRepository.all(), CATEG
 ---
 <Base lang={lang} title={t(lang, "appName")}>
   <MapScreen client:only="react" lang={lang} dir={dirOf(lang, LANGUAGES)} places={places} labels={mapLabels(lang, ACTIVE_CATEGORIES, Astro.url.pathname)} pmtilesUrl="/agadir.pmtiles" langDefs={LANGUAGES.all} />
+  {INVITE_TEXTS[lang] && <InstallInvite client:only="react" texts={INVITE_TEXTS[lang]} dir={dirOf(lang, LANGUAGES)} />}
   <BottomNav lang={lang} />
+  <Splash />
 </Base>

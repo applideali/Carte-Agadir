@@ -1,4 +1,5 @@
 ---
+import { IOS_SPLASH, splashFile, splashMedia } from "../config/iosSplash"
 import "../styles/global.css"
 import "../styles/app.css"
 import type { Lang } from "../domain/types"
@@ -20,6 +21,7 @@ const PWA_THEME_COLOR = readThemeToken(themeCss, "--brand")
     <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    {IOS_SPLASH.map((d) => <link rel="apple-touch-startup-image" href={`/splash/${splashFile(d)}`} media={splashMedia(d)} />)}
     <meta name="theme-color" content={PWA_THEME_COLOR} />
     <title>{title}</title>
     <style set:html={categoryCssVars(CATEGORY_DEFS)}></style>

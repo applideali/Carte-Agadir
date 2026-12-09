@@ -1,0 +1,12 @@
+/* Invitation a installer : bandeau bas d'ecran, non modal, au-dessus de la barre du bas. */
+.ag-invite { position: fixed; inset-inline: 12px; bottom: calc(var(--nav-h) + 12px); z-index: var(--z-banner); display: flex; align-items: flex-start; gap: 12px; padding: 12px var(--tap) 12px 12px; border-radius: 16px; background: var(--surface-muted); color: var(--text); box-shadow: 0 4px 18px var(--shadow); }
+.ag-invite[dir="rtl"] { padding: 12px 12px 12px var(--tap); }
+.ag-invite-logo { flex: none; width: 32px; height: auto; }
+.ag-invite-body { flex: 1; min-width: 0; }
+.ag-invite-title { margin: 0 0 2px; font-weight: 700; font-size: 16px; }
+.ag-invite-sub { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.4; }
+.ag-invite-actions { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+.ag-invite-primary, .ag-invite-link, .ag-invite-close { font: inherit; cursor: pointer; border: 0; }
+.ag-invite-primary { min-height: var(--tap); padding-inline: 24px; border-radius: 999px; background: var(--brand); color: var(--surface); font-weight: 700; }
+.ag-invite-link { min-height: var(--tap); padding-inline: 4px; background: transparent; color: var(--brand); font-weight: 700; }
+.ag-invite-close { position: absolute; inset-block-start: 0; inset-inline-end: 0; width: var(--tap); height: var(--tap); background: transparent; color: var(--text-muted); font-size: 16px; }

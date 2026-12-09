@@ -1,0 +1,25 @@
+---
+/** Voile de lancement (mode installe seulement, voir splash.css). Retire des que la carte est prete, jamais avant la fin de l'animation. */
+---
+<div class="ag-splash" id="ag-splash" aria-hidden="true">
+  <div class="ag-splash-logo"><img src="/icons/pictogramme-v9-1-blanc.svg" alt="" width="150" height="212" /></div>
+</div>
+<script is:inline>
+  (function () {
+    var el = document.getElementById("ag-splash")
+    if (!el) return
+    if (!window.matchMedia("(display-mode: standalone)").matches) { el.remove(); return }
+    var t0 = performance.now()
+    function done() { el.classList.add("is-out"); setTimeout(function () { el.remove() }, 200) }
+    function tick() {
+      var age = performance.now() - t0
+      var ready = window.__map && window.__map.loaded && window.__map.loaded()
+      if ((ready && age >= 400) || age >= 2500) done(); else requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+  })()
+</script>
+<script is:inline>
+  // beforeinstallprompt peut arriver avant l'hydratation de l'ilot : on le garde pour le bandeau.
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.__installEvent = e })
+</script>
