@@ -36,4 +36,6 @@ Documents voisins : ../ARCHITECTURE.md (structure stable), ../ETAT.md (etat chif
 
 - [2026-12-09-pmtiles-range-vercel.md](2026-12-09-pmtiles-range-vercel.md) : 2026-12-09 : réponses 416 sur agadir.pmtiles en prod (CDN). Statut : PROPOSE, correctif validé en preview seulement, prod EN ATTENTE du go d Ali.
 
+- [2026-12-09-logo-v9-1.md](2026-12-09-logo-v9-1.md) : 2026-12-09 : logo V9-1 (icônes PWA, favicon). Statut : DECIDE par Ali, implémenté sur branche, prod après contrôle Grey.
+
 Documentation d'ensemble de la PWA : [../PWA.md](../PWA.md).
